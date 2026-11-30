@@ -78,7 +78,7 @@ export async function StopPage({ c }: { c: StopConfig }) {
         "@type": "BreadcrumbList",
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
-          { "@type": "ListItem", position: 2, name: "Through time", item: abs("/#through-time") },
+          { "@type": "ListItem", position: 2, name: "Blog", item: abs("/blog") },
           { "@type": "ListItem", position: 3, name: c.crumb, item: abs(`/through-time/${c.slug}`) },
         ],
       },
@@ -100,7 +100,7 @@ export async function StopPage({ c }: { c: StopConfig }) {
       <style dangerouslySetInnerHTML={{ __html: toneCss(c.x) }} />
       <SiteHeader />
       <main className="mx-auto max-w-[1200px] px-4 pt-6 sm:px-6">
-        <Crumbs items={[{ label: "Home", href: "/" }, { label: "Through time", href: "/#through-time" }, { label: c.crumb }]} />
+        <Crumbs items={[{ label: "Home", href: "/" }, { label: "Blog", href: "/blog" }, { label: c.crumb }]} />
 
         {/* above the fold, for people: the words and the button, and the change itself (Marcin, 30.11.2026) */}
         <header className="mt-6 grid items-center gap-8 md:grid-cols-[1fr_1.15fr] md:gap-12">

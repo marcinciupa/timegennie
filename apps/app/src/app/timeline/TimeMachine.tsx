@@ -692,7 +692,8 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
     const p = pos.current;
     const prev = lastPos.current;
     lastPos.current = p;
-    if (prev !== null && prev !== p && typeof navigator !== "undefined" && "vibrate" in navigator) {
+    // only once the person has touched the page: a glide from a ?stop= link would only log "blocked" warnings
+    if (prev !== null && prev !== p && typeof navigator !== "undefined" && "vibrate" in navigator && navigator.userActivation?.hasBeenActive !== false) {
       const lo = Math.min(prev, p);
       const hi = Math.max(prev, p);
       const now = performance.now();

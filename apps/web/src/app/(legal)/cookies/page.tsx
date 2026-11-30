@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_CARD } from "@/seo";
 import { LegalPage } from "@/legal/LegalPage";
 import { legalDoc } from "@/legal/company";
 import source from "@/legal/docs/cookies.md";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/cookies" },
-  openGraph: { title, description, url: "/cookies" },
+  openGraph: { title, description, url: "/cookies", images: [SITE_CARD] },
 };
 
 export default function CookiesPage() {

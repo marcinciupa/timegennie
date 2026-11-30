@@ -5,6 +5,8 @@ import type { PublicPricing } from "./pricing";
 // One place for URLs, page titles and per-effect copy, so pages, sitemap and schema agree.
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://timegennie.ai";
+/** The site's share card (the layout's og.png): for a page that sets its own openGraph, which drops the layout's images */
+export const SITE_CARD = { url: "/og.png", width: 1200, height: 630, alt: "TimeGennie" };
 export const abs = (path: string) => (/^https?:\/\//.test(path) ? path : `${SITE}${path}`);
 
 /** What the effect examples were rendered with, as the app names models (apps/app/src/lib/modelNames.ts DEMO_MODELS):
@@ -21,6 +23,8 @@ export function groupBySlug(slug: string): EffectGroup | undefined {
   return EFFECT_GROUPS.find((g) => groupSlug(g) === slug);
 }
 
+// The skeleton's video effect copy below (effectHeading, the effect FAQ): no TimeGennie page uses it while photo
+// animation is paused (Marcin, 30.11.2026: "it will come back"). Kept for then; do not call it from a picture page.
 /** H1 and title phrase — how people search ("AI tornado video generator", "AI action figure generator"). */
 const KEEP = new Set(["FPV", "3D", "ASMR", "AI"]);
 const titleCase = (t: string) => t.split(" ").map((w) => (KEEP.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(" ");

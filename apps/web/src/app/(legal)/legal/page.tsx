@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_CARD } from "@/seo";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/Chrome";
 import { Crumbs } from "@/components/Crumbs";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/legal" },
-  openGraph: { title, description, url: "/legal" },
+  openGraph: { title, description, url: "/legal", images: [SITE_CARD] },
 };
 
 const ABOUT: Record<string, string> = {
@@ -40,7 +41,7 @@ export default function LegalIndex() {
         <Crumbs items={[{ label: "Home", href: "/" }, { label: "Legal" }]} />
         <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-5xl">Legal information</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">
-          TimeGennie is an AI video generator run by {COMPANY.name}, a company registered in Malta. The same company runs deAPI, the AI
+          TimeGennie is an AI time machine for your photo, run by {COMPANY.name}, a company registered in Malta. The same company runs deAPI, the AI
           platform TimeGennie is built on.
         </p>
 

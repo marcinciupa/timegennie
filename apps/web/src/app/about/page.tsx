@@ -8,7 +8,7 @@ import { COMPANY } from "@/legal/company";
 // Only facts the legal pages already state; prices come from the app like everywhere on the site.
 
 export const metadata: Metadata = {
-  title: "About TimeGennie",
+  title: "About TimeGennie: the AI Time Machine for Your Photo",
   description: "TimeGennie is an AI time machine for your photo: your own face as a picture of any time, from a cave wall to the far future. Run by CoinAxe Ltd in Malta, built on deAPI.",
   alternates: { canonical: "/about" },
 };

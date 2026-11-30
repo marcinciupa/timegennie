@@ -4,6 +4,13 @@ import { publicPricing, type PublicPricing } from "@/pricing";
 import { PREVIEW_COOKIE, previewDate } from "@/seasonPreview";
 import { stageSeason } from "@/seasons";
 import { promoOf } from "@/components/promos";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { abs } from "@/seo";
+import { STOP_POSTS } from "@/stopPages";
+
+// the home page's own canonical (the layout has none, SEO audit 30.11.2026)
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // TimeGennie's landing (Marcin, 30.11.2026: "create the rest of the pages"). The skeleton's starter rewritten around the
 // product: the headline carries the search phrase (applamp rule), one person seen across the timeline, then the three
@@ -67,6 +74,9 @@ const faqOf = (p: PublicPricing) => [
 const jsonLdOf = (FAQ: ReturnType<typeof faqOf>) => ({
   "@context": "https://schema.org",
   "@graph": [
+    // the site's name and logo in results (SEO audit 30.11.2026, finding 6)
+    { "@type": "Organization", "@id": abs("/#org"), name: "TimeGennie", url: abs("/"), logo: abs("/icon-512.png"), parentOrganization: { "@type": "Organization", name: "CoinAxe Ltd" } },
+    { "@type": "WebSite", "@id": abs("/#site"), name: "TimeGennie", url: abs("/"), publisher: { "@id": abs("/#org") } },
     {
       "@type": "SoftwareApplication",
       name: "TimeGennie",
@@ -221,6 +231,30 @@ export default async function Home() {
               </p>
             </div>
           </div>
+        </section>
+
+        {/* the stop pages, from the home page (SEO audit 30.11.2026, finding 1: no page links to them) */}
+        <section id="stories" aria-labelledby="stories-h" className="mx-auto max-w-[1200px] scroll-mt-20 px-4 pt-24 sm:px-6">
+          <div className="flex items-end justify-between gap-4">
+            <h2 id="stories-h" className="text-hero-title sm:text-display">Stories from the timeline</h2>
+            <Link href="/blog" className="shrink-0 text-sm font-semibold text-ink underline underline-offset-4 pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center">
+              All stories
+            </Link>
+          </div>
+          <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {STOP_POSTS.slice(0, 4).map((p) => (
+              <li key={p.slug}>
+                <Link href={`/through-time/${p.slug}`} className="group block h-full overflow-hidden rounded-lg bg-panel transition hover:bg-raised">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.img} alt={p.alt} width={600} height={800} loading="lazy" className="aspect-[4/3] w-full object-cover object-[50%_22%]" />
+                  <span className="block p-3">
+                    <span className="block font-mono text-[11px] uppercase tracking-wide text-muted">{p.tag}</span>
+                    <span className="mt-1 block text-sm font-semibold leading-snug">{p.title}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section id="pricing" className="mx-auto max-w-[800px] scroll-mt-20 px-4 pt-24 sm:px-6">

@@ -4,14 +4,14 @@ import { abs } from "@/seo";
 import { STOP_POSTS } from "@/stopPages";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
+  // the day the pages last changed, not the request's (SEO audit 30.11.2026): move it when the home, About or the blog change
+  const now = new Date("2026-11-30T00:00:00Z");
   return [
     { url: abs("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: abs("/mcp"), lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: abs("/about"), lastModified: now, changeFrequency: "monthly", priority: 0.4 },
     { url: abs("/blog"), lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     // the stops' own search pages (stopPages.ts)
-    ...STOP_POSTS.map((p) => ({ url: abs(`/through-time/${p.slug}`), lastModified: now, changeFrequency: "monthly" as const, priority: p.stop === "now" ? 0.8 : 0.7 })),
+    ...STOP_POSTS.map((p) => ({ url: abs(`/through-time/${p.slug}`), lastModified: new Date(`${p.updated}T00:00:00Z`), changeFrequency: "monthly" as const, priority: p.stop === "now" ? 0.8 : 0.7 })),
     { url: abs("/legal"), lastModified: now, changeFrequency: "yearly", priority: 0.2 },
     ...LEGAL_DOCS.map((d) => ({ url: abs(`/${d.slug}`), lastModified: new Date(`${d.updated}T00:00:00Z`), changeFrequency: "yearly" as const, priority: 0.2 })),
   ];

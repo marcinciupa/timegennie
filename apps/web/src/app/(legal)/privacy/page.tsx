@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_CARD } from "@/seo";
 import { LegalPage } from "@/legal/LegalPage";
 import { legalDoc } from "@/legal/company";
 import source from "@/legal/docs/privacy.md";
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/privacy" },
-  openGraph: { title, description, url: "/privacy" },
+  openGraph: { title, description, url: "/privacy", images: [SITE_CARD] },
 };
 
 export default function PrivacyPage() {

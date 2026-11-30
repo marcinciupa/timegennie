@@ -22,7 +22,7 @@ export const IMAGE_MODEL_LINKS: FooterLink[] = [];
 
 export const PLATFORM_LINKS: FooterLink[] = [
   { label: "Exhibition", note: "made by people", to: "app", path: "/explore" }, // what people shared as Public (#T1553)
-  { label: "In Claude & ChatGPT", to: "site", path: "/mcp" },
+  // "In Claude & ChatGPT" (/mcp) comes back with its page (SEO audit 30.11.2026: the page is gone, the link was a 404)
   { label: "API for developers", note: "deAPI", to: "out", path: "https://deapi.ai" },
 ];
 
@@ -30,6 +30,7 @@ export const PLATFORM_LINKS: FooterLink[] = [
 export const COMPANY_LINKS: FooterLink[] = [
   { label: "Pricing", to: "site", path: "/#pricing" },
   { label: "FAQ", to: "site", path: "/#faq" },
+  { label: "Blog", note: "stories from the timeline", to: "site", path: "/blog" }, // SEO audit 30.11.2026, finding 1
   { label: "About", to: "site", path: "/about" },
   { label: "Contact", to: "out", path: "mailto:hello@timegennie.ai" },
 ];
