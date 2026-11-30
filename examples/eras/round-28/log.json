@@ -1,0 +1,16 @@
+[
+  {
+    "era": "megapixel-digicam",
+    "preset": "megapixel-digicam-midnight",
+    "tile": true,
+    "test": "Millennium midnight: fireworks, party glasses, no text, nobody else.",
+    "who": "man2",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late 1990s one-megapixel compact digital camera snapshot: small built-in flash, purple fringing along bright edges, blown white highlights, oversharpened edges, mild blotchy color noise in shadows, slightly cool flash-lit skin, a dim apartment party falling into darkness behind, plain painted walls and a white fridge door holding only a few small snapshot photos, clearly visible. Dressed and styled for the time: turn-of-the-millennium parties. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Keep the person's expression. It is the very last midnight of the millennium: the person outdoors on a city street at night wearing glittery party glasses with plain unlettered star shapes, fireworks bursting in the dark sky behind, the street behind them empty, harsh flash. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 324893546,
+    "cost": 0.04975876,
+    "seconds": 49,
+    "file": "examples/eras/round-28/megapixel-digicam-man2-midnight.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T11:15:24.118Z"
+  }
+]

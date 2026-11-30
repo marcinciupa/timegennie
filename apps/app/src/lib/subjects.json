@@ -1,0 +1,6 @@
+[
+  { "id": "man", "label": "Man", "name": "Leo", "age": 30 },
+  { "id": "woman", "label": "Woman", "name": "Mira", "age": 30 },
+  { "id": "man2", "label": "Man", "name": "Samuel", "age": 50 },
+  { "id": "woman2", "label": "Woman", "name": "Ivy", "age": 25 }
+]

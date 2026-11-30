@@ -1,0 +1,8 @@
+{
+  "$comment": "Round 10 (30.11.2026): after comparing Marcin's own try (street chrome, badlands, aged to 55) with the source: the street chrome refresh on its fixed prompt, and the orbital elite reframed to head and shoulders.",
+  "round": 10,
+  "items": [
+    { "era": "street-chrome", "who": "woman", "retry": true, "test": "Chrome at the temple and neck, the jawline and own hair kept, a cropped techwear jacket." },
+    { "era": "ring-elite", "who": "woman", "retry": true, "test": "Head and shoulders on a garden terrace: no exoskeleton." }
+  ]
+}

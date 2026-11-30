@@ -1,0 +1,16 @@
+[
+  {
+    "era": "jazz-lawn",
+    "preset": "jazz-lawn-midnight",
+    "tile": true,
+    "who": "woman",
+    "test": "No glass in hand.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Jazz-age 1920s party portrait as a dazzling modern film gilds it, a film still, photographed, not drawn, head and shoulders, warm gold light, falling confetti and soft bokeh of a thousand party lights, glossy champagne, black and pale jade palette with geometric gold deco lines behind, a beaded drop-waist dress with a long strand of pearls and finger-waved hair, or a cream tailored suit with slicked hair, glitter catching the light, euphoric dreamy expression. Dressed and styled for the time: beaded drop-waist dresses with long pearl strands, finger-waved bobs and jeweled headbands, cream tailored suits with slicked hair. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Keep the person's expression. It is New Year's Eve at the stroke of midnight: gold paper streamers and confetti falling around the person, a paper party crown, both hands out of the picture, warm glittering party light, a night sky with a few distant fireworks. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1272031044,
+    "cost": 0.04975876,
+    "seconds": 27,
+    "file": "examples/eras/round-30/jazz-lawn-woman-midnight.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T11:19:28.008Z"
+  }
+]

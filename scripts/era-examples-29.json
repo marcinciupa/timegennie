@@ -1,0 +1,48 @@
+{
+ "$comment": "Round 29 (30.11.2026): the other seven New Year midnights (Marcin: make the other 7 demos).",
+ "round": 29,
+ "items": [
+  {
+   "era": "jazz-lawn",
+   "preset": "jazz-lawn-midnight",
+   "tile": true,
+   "test": "Midnight in this decade: party hat, confetti or fireworks, no text, nobody else."
+  },
+  {
+   "era": "press-flash",
+   "preset": "press-flash-midnight",
+   "tile": true,
+   "test": "Midnight in this decade: party hat, confetti or fireworks, no text, nobody else."
+  },
+  {
+   "era": "booth-strip",
+   "preset": "booth-strip-midnight",
+   "tile": true,
+   "test": "Midnight in this decade: party hat, confetti or fireworks, no text, nobody else."
+  },
+  {
+   "era": "instant-square",
+   "preset": "instant-square-midnight",
+   "tile": true,
+   "test": "Midnight in this decade: party hat, confetti or fireworks, no text, nobody else."
+  },
+  {
+   "era": "flash-date",
+   "preset": "flash-date-midnight",
+   "tile": true,
+   "test": "Midnight in this decade: party hat, confetti or fireworks, no text, nobody else."
+  },
+  {
+   "era": "y2k-digicam",
+   "preset": "y2k-digicam-midnight",
+   "tile": true,
+   "test": "Midnight in this decade: party hat, confetti or fireworks, no text, nobody else."
+  },
+  {
+   "era": "street-chrome",
+   "preset": "street-chrome-midnight",
+   "tile": true,
+   "test": "Midnight in this decade: party hat, confetti or fireworks, no text, nobody else."
+  }
+ ]
+}

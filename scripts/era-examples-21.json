@@ -1,0 +1,195 @@
+{
+ "$comment": "Round 21 (prepared 30.11.2026, to run after the deAPI top-up): what the empty balance stopped (10 audit fixes, 21 past-fiction stops, the two fantasy stops) and the six still close after rounds 18 and 19 on fixed prompts. Second pair of sample people. Hits go straight onto the timeline.",
+ "round": 21,
+ "items": [
+  {
+   "era": "green-simulation",
+   "preset": "green-simulation-city",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "misty-marches",
+   "test": "Mist, bogs and worn leather: the game without its hero's look?"
+  },
+  {
+   "era": "fellowship-hills",
+   "test": "Green hills and a green-gold grade: the trilogy without its marks?"
+  },
+  {
+   "era": "hover-2015",
+   "preset": "hover-2015-square",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "gothic-empire",
+   "preset": "gothic-empire-nave",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "tempera-profile",
+   "preset": "profile-sky",
+   "source": "profile",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "northern-oil",
+   "preset": "northern-ledge",
+   "age": 60,
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "panorama-film",
+   "preset": "panorama-print",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "square-filter",
+   "preset": "faded-square",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "beauty-filter",
+   "preset": "airbrushed",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "red-mars-colony",
+   "preset": "red-mars-colony-colony",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "borrowed-body-noir",
+   "preset": "borrowed-body-noir-street",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "ember-parlor",
+   "preset": "ember-parlor-parlor",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "quake-island-2013",
+   "preset": "quake-island-2013-boulevard",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "neon-bay",
+   "preset": "neon-bay-drive",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "rain-corridor",
+   "preset": "rain-corridor-stair",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "bronze-stand",
+   "preset": "bronze-stand-pass",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "silla-gold",
+   "retry": true,
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "mirror-palace",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "muted-palace-silk",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "candle-georgian",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "rose-shoujo",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "candy-regency",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "sun-scorched-duel",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "meiji-wanderer",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "drought-village",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "crimson-gothic",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "hanseong",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "haveli",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "maiden-voyage",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "jazz-lawn",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "lantern-court",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "pink-hotel",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "precinct-noir",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "drowned-deco",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "madison-smoke",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "silver-court",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "flashlight",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "green-gold-cafe",
+   "test": "Reads as its source from the look alone, without its marks?"
+  }
+ ]
+}

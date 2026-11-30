@@ -1,0 +1,889 @@
+@import "tailwindcss";
+/* Tokens come from design-system/ (generated theme.css). Edit design-system/tokens, then `npm run sync`. */
+@import "./theme.css";
+
+/* Patryk's heart colour for likes (Explore, 12.11.2026). Not in the design system yet: Marcin decides whether it
+   becomes a token in design-system/tokens; until then it lives here so the hearts keep their colour. */
+@theme {
+  --color-heart: #ff5d7a;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+
+/* No focus rings anywhere (decided 05.11.2026): the browser default drew a white box on inputs. */
+:focus,
+:focus-visible {
+  outline: none;
+}
+
+/* Buttons (the starter's): one set of metrics, two sizes, both rounded rectangles.
+   Small (default): 32 px tall, 14 px text, 18 px icon, 8 px to the text, 16 px sides, radius 12.
+   Large (.btn-lg): 48 px tall, 16 px text, 22 px icon, 8 px to the text, 24 px sides, radius 16.
+   Spacing scale (09.11.2026): 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, nothing in between.
+   Icon-only (.btn-icon): a 32 px square. Call sites add only layout (w-full, mt-*), never px/py/text-*. */
+.btn-primary,
+.btn-ghost,
+.btn-tint,
+.btn-light,
+.btn-gold,
+.btn-wish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+}
+:is(.btn-primary, .btn-ghost, .btn-light, .btn-gold, .btn-wish) > svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.btn-lg {
+  min-height: 48px;
+  padding: 0 24px;
+  gap: 8px;
+  font-size: 16px;
+  border-radius: var(--radius-lg);
+}
+.btn-lg > svg {
+  width: 22px;
+  height: 22px;
+}
+.btn-icon {
+  width: 32px;
+  padding: 0;
+}
+
+/* The starter's main button: a plain solid fill in the cta color with dark ink. Each app draws its own (family rule:
+   every design system clearly its own; Genniefer's is a glowing rounded key, GennieCut's a shop sign). */
+.btn-primary {
+  background: var(--color-cta);
+  color: var(--color-accent-ink);
+  transition: filter 0.12s ease, transform 0.12s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-primary:disabled {
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+  filter: none;
+  cursor: not-allowed;
+}
+
+/* Gold button: "Get Moments". Dark text on gold, like dark text on the gradient. */
+.btn-gold {
+  background: var(--gradient-cta);
+  color: var(--color-accent-ink);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: filter 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+.btn-gold:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), var(--glow-cta);
+}
+.btn-gold:active:not(:disabled) {
+  transform: translateY(1px);
+}
+/* Disabled: the same rule as .btn-primary, the same button dimmed to 45 %. */
+.btn-gold:disabled {
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+  filter: none;
+  cursor: not-allowed;
+}
+
+/* "Create": the star glyph + label. Ready, it is the primary button, the same as the large buttons on the landing.
+   When Moments is short it becomes the large gold "Get Moments" (.btn-gold .btn-lg), so the button says what
+   it does and gold means Moments, as everywhere else (decided 09.11.2026). */
+.btn-wish {
+}
+
+/* No outlines on buttons (Marcin, 09.11.2026), only the gold Moments ones keep theirs: ghost is a filled raised surface. */
+.btn-ghost {
+  background: var(--color-raised);
+  color: var(--color-ink);
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+/* Pill variant for badges and the currency chip (design system: currency badge = pill). */
+.btn-pill {
+  border-radius: 999px;
+}
+.btn-ghost:hover {
+  background: color-mix(in srgb, var(--color-raised) 80%, white 6%);
+}
+.btn-ghost:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* The profile's preview of a shared page's byline: a hairline of the logo gradient around it. */
+.profile-preview {
+  background: var(--gradient);
+}
+
+/* Next steps beside a creation (Make another, Reuse prompt, HD): lit with the accent so they read as things to do,
+   still quieter than the one bright .btn-primary (Patryk 10.11: "dać tym niebieskim naszym, żeby nie były szare").
+   Merged into the button system (13.11): the shared metrics above, no outline, the accent tint of a chosen tab. */
+.btn-tint {
+  background: color-mix(in srgb, var(--color-accent) 20%, var(--color-panel));
+  color: color-mix(in srgb, var(--color-accent) 30%, var(--color-ink));
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+.btn-tint:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-accent) 32%, var(--color-panel));
+  color: var(--color-ink);
+}
+.btn-tint:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-tint:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Links in the top bar: the app header's tabs (small button metrics: 32 px, 14 px semibold, 14 px sides, radius 12).
+   The page you are on takes the brand tint, as the active tab in the app. */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 0 16px;
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--color-muted);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.nav-link:hover {
+  background: color-mix(in srgb, var(--color-raised) 60%, transparent);
+  color: var(--color-ink);
+}
+.nav-link[aria-current="page"] {
+  background: var(--color-select);
+  color: var(--color-select-ink);
+}
+
+/* Media tile: no frame around the picture. A hairline is drawn above it and takes the accent on hover. */
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg); /* media inside the 32 px Create boxes (16 px padding) */
+  background: var(--color-raised);
+}
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+  transition: box-shadow 0.12s ease;
+}
+.tile:hover::after {
+  box-shadow: inset 0 0 0 1.5px var(--color-accent);
+}
+
+/* Label on top of a picture: stays readable on any frame without competing with it. */
+.chip-media {
+  border-radius: var(--radius-sm); /* 8 px in from a 16 px corner */
+  background: rgba(0, 0, 0, 0.55);
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+/* A label and its text field read as one box; the whole box answers focus. */
+.field {
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.field:focus-within {
+  border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+.field textarea:focus {
+  box-shadow: none;
+}
+.field textarea:focus-visible {
+  outline: none;
+}
+
+/* Headlines in Instrument Serif, which has one weight (400): never a faked bold. Size carries them. */
+h1 {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+/* in the panel h2 stays in the text font (only h1 takes the title font) */
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Titles in the title font (--font-display: the app's --font-title, else the text font). */
+h1 {
+  font-family: var(--font-display);
+  /* the title font has one weight: a font-semibold on a shared page must not fake a bold */
+  font-synthesis-weight: none;
+  line-height: 1.1;
+}
+/* A page title in the panel (an h1 in the title font, Instrument Serif: one weight, 400). */
+.page-title {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+@media (min-width: 640px) {
+  .page-title {
+    font-size: 40px;
+  }
+}
+
+/* A video takes the focus when its dialog opens, and the ring showed as a stray blue line beside it. */
+dialog video:focus-visible {
+  outline: none;
+}
+
+/* Text fields: a soft ring in the accent, so the field you are typing in is obvious. */
+textarea:focus,
+select:focus,
+input:not([type="checkbox"]):not([type="radio"]):focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+/* A field inside a selectable tile (Get Moments, custom amount): the tile shows the selection, the field draws no ring. */
+input.no-ring:not([type="checkbox"]):not([type="radio"]):focus,
+input.no-ring:focus-visible {
+  box-shadow: none;
+}
+
+/* Account button: the logo gradient, the same dark ink as primary buttons. A photo sits inside it, so the gradient stays as a thin edge. */
+.avatar {
+  --avatar-radius: 11px;
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient);
+  color: var(--color-accent-ink);
+  border-radius: var(--avatar-radius);
+  transition: filter 0.15s ease, box-shadow 0.15s ease;
+}
+.avatar:hover {
+  filter: brightness(1.08) saturate(1.05);
+}
+.avatar[aria-expanded="true"] {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+.avatar > img {
+  position: absolute;
+  inset: 1.5px;
+  width: calc(100% - 3px);
+  height: calc(100% - 3px);
+  object-fit: cover;
+  border-radius: calc(var(--avatar-radius) - 1.5px);
+}
+.avatar-lg {
+  --avatar-radius: 14px;
+}
+
+/* What is left of the day's free images. Fills from the left when the menu opens. */
+@keyframes meter-in {
+  from { transform: scaleX(0); }
+}
+.meter-fill {
+  background: var(--gradient);
+  transform-origin: left;
+  animation: meter-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .meter-fill { animation: none; }
+}
+
+/* One clip, big (components/ClipView.tsx): its blurred picture comes up behind it once, as it opens. */
+@keyframes clip-backdrop {
+  from { opacity: 0; }
+}
+.clip-backdrop {
+  animation: clip-backdrop 0.6s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .clip-backdrop { animation: none; }
+}
+
+/* Back from paying: the confirmation comes in once (app/credits/CreditsPage.tsx). */
+@keyframes paid-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.99); }
+}
+.paid-in {
+  animation: paid-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .paid-in { animation: none; }
+}
+
+/* A menu that answers a click. */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+}
+.pop-in {
+  transform-origin: top right;
+  animation: pop-in 0.14s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pop-in { animation: none; }
+}
+
+/* Sign in, for visitors: the one light button in the top bar, so the gradient stays on the main action. */
+.btn-light {
+  background: var(--color-ink);
+  color: var(--color-bg);
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+.btn-light:hover {
+  background: #fff;
+}
+.btn-light:active {
+  transform: translateY(1px);
+}
+
+/* A setting: its name, its value, a short list on click. */
+.value-tile {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  min-height: 3.25rem;
+  padding: 8px 12px;
+  text-align: left;
+  color: var(--color-ink);
+  background: var(--color-raised);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-md);
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+button.value-tile:hover {
+  background: #222834;
+  border-color: #5a6470;
+}
+button.value-tile[aria-expanded="true"] {
+  border-color: var(--color-accent);
+}
+.value-tile[data-locked="true"] {
+  background: transparent;
+  border-color: var(--color-line);
+  color: var(--color-muted);
+}
+
+/* Phones: the bottom tab bar (Header) floats over the page, so the page ends above it. */
+@media (max-width: 47.99rem) {
+  body:has(.tabbar) {
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Segmented control */
+.seg {
+  display: inline-flex;
+  padding: 4px;
+  gap: 2px;
+  border-radius: var(--radius-md);
+  background: var(--color-low);
+}
+/* Buttons that change what is on the page, or links to another view of it (Explore's New / Top / Liked). */
+.seg > button,
+.seg > a {
+  border-radius: var(--radius-sm); /* 12 outer, 4 padding */
+  padding: 8px 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.seg > button:hover,
+.seg > a:hover {
+  color: var(--color-ink);
+}
+.seg > button[aria-pressed="true"],
+.seg > a[aria-current="page"] {
+  background: var(--color-select);
+  color: var(--color-select-ink);
+}
+
+/* Explore's wall (#T1553): what people made, each close to its own shape. A vertical clip stands two rows tall, a
+   wide one lies across two columns, a square picture takes one cell; later tiles fill the gaps (dense), and a tile
+   never moves when more are added below, as columns would make it. Rows are as tall as a column is wide, which the
+   box around the wall measures (cqw). On a phone it is the library's wall: three even tiles, hairline gaps. */
+.explore-box {
+  container-type: inline-size;
+}
+.explore-wall {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+.explore-wall > li {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .explore-wall {
+    --cols: 4;
+    --gap: 0.75rem;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols));
+    grid-auto-flow: dense;
+    gap: var(--gap);
+  }
+  .explore-wall > li {
+    aspect-ratio: auto;
+  }
+  .explore-wall > li[data-shape="9:16"] {
+    grid-row: span 2;
+  }
+  .explore-wall > li[data-shape="16:9"] {
+    grid-column: span 2;
+  }
+}
+@media (min-width: 900px) {
+  .explore-wall {
+    --cols: 5;
+  }
+}
+@media (min-width: 1200px) {
+  .explore-wall {
+    --cols: 6;
+  }
+}
+
+/* The Stage frame — the one bold element. */
+.stage-frame {
+  position: relative;
+  border-radius: 24px;
+  background: var(--color-panel);
+}
+.stage-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 25px;
+  padding: 1px;
+  background: var(--gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.stage-frame[data-busy="true"]::before {
+  opacity: 1;
+  background: conic-gradient(from var(--sweep, 0deg), #d2f000, #eeff2e, #faff8a, transparent 60%, #d2f000);
+  animation: sweep 2.4s linear infinite;
+}
+.stage-glow {
+  box-shadow:
+    0 30px 80px -30px rgba(255, 179, 219, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+@property --sweep {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes sweep {
+  to {
+    --sweep: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-frame[data-busy="true"]::before {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+/* Login wall: poster columns drift slowly; each column holds its list twice, so -50% loops seamlessly. */
+@keyframes login-drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+.login-col {
+  animation: login-drift 60s linear infinite;
+  will-change: transform;
+}
+.login-col--down {
+  animation-direction: reverse;
+  margin-top: -40%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-col { animation: none; }
+}
+
+/* ScrollRow: fade the edge where more cards wait (data-more is set by the component). */
+.fade-row {
+  --fade-l: 0px;
+  --fade-r: 0px;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+}
+.fade-row[data-more~="left"] {
+  --fade-l: 48px;
+}
+.fade-row[data-more~="right"] {
+  --fade-r: 88px;
+}
+
+/* Page atmosphere: close to black, with a faint glow in the logo colors at the top.
+   A fixed layer behind everything, so it does not repaint on scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* the page pattern (theme.css --page-pattern; none in the starter), over the page color */
+  background: var(--page-pattern) 0 -32px / 128px 128px repeat, var(--page-middle);
+}
+/* the faint glow at the top, over the pattern */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 12% -8%, var(--page-glow-a), transparent 65%),
+    radial-gradient(760px 460px at 92% -4%, var(--page-glow-b), transparent 65%);
+}
+
+/* html carries the base color; body stays transparent so the atmosphere layer shows. */
+body {
+  background: transparent;
+}
+
+/* ─── Render in progress (RenderProgress) ─── */
+.render-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--sweep, 0deg), #d2f000, #eeff2e, #faff8a, transparent 55%, #d2f000);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: sweep 2.4s linear infinite;
+  pointer-events: none;
+}
+@keyframes render-kenburns {
+  from { transform: scale(1.12) translate(0, 0); }
+  to { transform: scale(1.22) translate(-2%, -3%); }
+}
+.render-kenburns { animation: render-kenburns 14s ease-in-out infinite alternate; }
+.render-mesh {
+  background:
+    radial-gradient(40% 35% at 25% 30%, rgba(236, 61, 156, 0.45), transparent 70%),
+    radial-gradient(45% 40% at 75% 65%, rgba(255, 179, 219, 0.35), transparent 70%),
+    radial-gradient(35% 30% at 60% 20%, color-mix(in srgb, var(--color-brand) 30%, transparent), transparent 70%);
+  filter: blur(20px);
+  animation: render-kenburns 10s ease-in-out infinite alternate;
+}
+@keyframes render-scan {
+  from { top: -35%; }
+  to { top: 100%; }
+}
+.render-scan {
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--color-brand) 14%, transparent) 50%, transparent);
+  animation: render-scan 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes render-line {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.render-line { animation: render-line 0.45s ease-out both; }
+.render-dots::after {
+  content: "";
+  animation: render-dots 1.2s steps(4, end) infinite;
+}
+@keyframes render-dots {
+  0% { content: ""; }
+  25% { content: "."; }
+  50% { content: ".."; }
+  75% { content: "..."; }
+}
+/* Finished: the result opens like an iris, a light flash and a ring of logo-colored sparks. */
+@keyframes render-iris {
+  from { clip-path: circle(0% at 50% 50%); filter: brightness(1.6); }
+  to { clip-path: circle(75% at 50% 50%); filter: none; }
+}
+.render-reveal > :first-child { animation: render-iris 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes render-flash {
+  0% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+.render-flash {
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.9), color-mix(in srgb, var(--color-brand) 35%, transparent) 40%, transparent 70%);
+  animation: render-flash 0.9s ease-out both;
+}
+@keyframes render-sparks {
+  0% { opacity: 1; transform: scale(0.4); }
+  100% { opacity: 0; transform: scale(1.35); }
+}
+.render-sparks {
+  background:
+    radial-gradient(circle at 50% 8%, #ffb3db 0 3px, transparent 4px),
+    radial-gradient(circle at 88% 30%, #ec3d9c 0 3px, transparent 4px),
+    radial-gradient(circle at 92% 70%, #f772bc 0 2px, transparent 3px),
+    radial-gradient(circle at 50% 94%, #ffb3db 0 3px, transparent 4px),
+    radial-gradient(circle at 10% 70%, #ec3d9c 0 2px, transparent 3px),
+    radial-gradient(circle at 12% 28%, #f772bc 0 3px, transparent 4px);
+  animation: render-sparks 1.1s ease-out 0.15s both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .render-frame::before, .render-kenburns, .render-mesh, .render-scan, .render-line, .render-dots::after,
+  .render-reveal > :first-child, .render-flash, .render-sparks {
+    animation: none;
+  }
+  .render-flash, .render-sparks { display: none; }
+}
+
+/* Admin side sheet (New campaign): slides in from the right. */
+@keyframes sheet-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+dialog.sheet[open] { animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet[open] { animation: none; }
+}
+
+/* The phone's clip view (components/ClipView.tsx): "Swipe up for the next one" rises twice and stays, until the first swipe. */
+@keyframes feed-hint {
+  0%, 100% { transform: translateY(0); opacity: 0.95; }
+  50% { transform: translateY(-14px); opacity: 1; }
+}
+.feed-hint {
+  animation: feed-hint 1.4s ease-in-out 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed-hint { animation: none; }
+}
+
+/* A heart as it is given: it swells past its size and settles. Answering the tap, so it runs once. */
+@keyframes heart-on {
+  0% { transform: scale(0.6); }
+  55% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+.heart-on {
+  animation: heart-on 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transform-origin: 50% 60%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart-on { animation: none; }
+}
+
+/* TimeGennie's speech bubbles (Marcin, 23.11.2026): the tail is part of the bubble. One white shape with one shadow
+   (a drop-shadow over bubble and tail together, the same soft berry shadow as before), the tail a curved point
+   that grows out of the edge instead of a turned square sticking out. Used by TimeGennieSays, the hero, the Create
+   steps, a studio. Its point sits on the middle of what she says it to: below or above the bubble's middle,
+   or on the left side's middle. In a layer, so a utility (top-[..]) can still move a tail. */
+@layer components {
+  .say-bubble {
+    position: relative;
+    background: #fff;
+    filter: drop-shadow(0 10px 14px rgba(74, 5, 53, 0.3));
+  }
+  .say-tail {
+    position: absolute;
+    width: 22px;
+    height: 11px;
+    background: #fff;
+    clip-path: path("M0 0C6 0 8.6 9.4 11 10.8C13.4 9.4 16 0 22 0Z");
+    pointer-events: none;
+  }
+  .say-tail-bottom { top: calc(100% - 1px); left: 50%; transform: translateX(-50%); }
+  .say-tail-top { bottom: calc(100% - 1px); left: 50%; transform: translateX(-50%) rotate(180deg); }
+  /* turned a quarter: the 22 x 11 box stands 11 x 22, its point to the left, 1 px inside the bubble's edge */
+  .say-tail-left { top: 50%; left: -15.5px; transform: translateY(-50%) rotate(90deg); }
+  /* the same, pointing right: the bubble on the left of her face (Marcin 24.11.2026) */
+  .say-tail-right { top: 50%; right: -15.5px; transform: translateY(-50%) rotate(-90deg); }
+}
+
+/* TimeGennie checks in when nothing happens for a while (components/useNudge.ts): a little shake of her face */
+.genie-shake { animation: genie-shake 1.1s ease-in-out 1; transform-origin: 50% 90%; }
+/* gentle (Marcin, 25.11.2026: "the shake is too strong"): a few degrees, once */
+@keyframes genie-shake {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-4deg); }
+  40% { transform: rotate(3deg); }
+  60% { transform: rotate(-2deg); }
+  80% { transform: rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) { .genie-shake { animation: none; } }
+
+/* The currency (the balance, Get Moments, prices, packs): the palette's gold tint with dark ink, so everything about
+   money reads as one thing. An app gives it its own look here (a texture, a shine), from its tokens only. */
+.currency {
+  color: var(--color-accent-ink);
+  background-color: var(--color-gold);
+}
+.currency .text-ink, .currency .text-muted, .currency .text-gold, .currency .text-accent, .currency .text-danger { color: var(--color-accent-ink); }
+.currency svg[aria-label="Moments"] { color: var(--color-accent-ink); }
+.currency .text-muted { opacity: 0.75; }
+.currency .text-danger { font-weight: 700; }
+.btn-currency {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+.btn-currency:hover:not(:disabled) { filter: brightness(1.06) saturate(1.1); }
+.btn-currency:active:not(:disabled) { transform: translateY(1px); }
+.btn-currency:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-currency.btn-lg { min-height: 48px; font-size: 16px; padding: 0 24px; border-radius: var(--radius-lg); }
+
+
+/* TimeGennie (Marcin, 30.11.2026): Develop shimmers while it is ready, a light sweep across the tile every few seconds
+   and a breathing glow. */
+.tg-develop { position: relative; overflow: hidden; }
+.tg-develop[data-live]::after {
+  content: "";
+  position: absolute;
+  inset: -20% auto -20% -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+  transform: skewX(-18deg);
+  animation: tg-sweep 5.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes tg-sweep { 0%, 55% { left: -60%; } 85%, 100% { left: 130%; } }
+@keyframes tg-breathe { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.04); } }
+@media (prefers-reduced-motion: reduce) {
+  .tg-develop[data-live], .tg-develop[data-live]::after { animation: none; }
+}
+
+/* While Develop waits for a photo, the shimmer moves to the slot's primary button (Marcin, 30.11.2026): Gallery on wide
+   screens, Camera on phones */
+@media (min-width: 768px) {
+  .tg-develop[data-live-md]::after { content: ""; position: absolute; inset: -20% auto -20% -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent); transform: skewX(-18deg); animation: tg-sweep 5.5s ease-in-out infinite; pointer-events: none; }
+}
+@media (max-width: 767px) {
+  .tg-develop[data-live-sm]::after { content: ""; position: absolute; inset: -20% auto -20% -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.16), transparent); transform: skewX(-18deg); animation: tg-sweep 5.5s ease-in-out infinite; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tg-develop[data-live-md], .tg-develop[data-live-md]::after, .tg-develop[data-live-sm], .tg-develop[data-live-sm]::after { animation: none; }
+}
+
+/* the timeline at Now sways a few pixels left and right every few seconds, a quiet "drag me" (Marcin, 30.11.2026) */
+/* the ruler's "drag me" sway, gentle (Marcin, 30.11.2026: softer): one slow breath to the left and back, a third of the
+   old reach, and less often */
+.tg-nudge { animation: tg-nudge 6s ease-in-out 1.2s infinite; }
+@keyframes tg-nudge { 0%, 72%, 100% { translate: 0 0; } 82% { translate: -6px 0; } 91% { translate: 2px 0; } }
+.tg-nudge-once { animation: tg-nudge 1.8s ease-in-out -1.3s 1; }
+@media (prefers-reduced-motion: reduce) { .tg-nudge, .tg-nudge-once { animation: none; } }
+
+/* pointing at a waiting Develop lights the step that comes first (Marcin, 30.11.2026): a soft halo on the main photo
+   button, a slightly brighter edge on the other one, both fading in together, the shimmer left running so nothing restarts */
+.tg-develop { transition: box-shadow .25s ease, border-color .25s ease; }
+@media (min-width: 768px) {
+  [data-hint] [data-live-md] { box-shadow: 0 0 30px color-mix(in srgb, var(--color-cta) 75%, transparent) !important; }
+}
+@media (max-width: 767px) {
+  [data-hint] [data-live-sm] { box-shadow: 0 0 30px color-mix(in srgb, var(--color-cta) 75%, transparent) !important; }
+}
+
+/* the hint's other half (Marcin, 30.11.2026: no color on the secondary): everything else in the empty slot steps back,
+   so both ways in stand out by contrast, the main one also with its halo */
+[data-hint] > :not(div) { opacity: 0.35; transition: opacity .25s ease; }
+[data-hint] ~ div { opacity: 0.35; transition: opacity .25s ease; }
+[data-hint] > *, [data-hint] ~ div { transition: opacity .25s ease; }
+
+/* the campaign bar above the header takes its height off the one-screen pages, so nothing scrolls (Marcin, 30.11.2026) */
+@media (min-width: 768px) { .has-promo { --promo-h: 34px; } }
+
+/* the campaign's backdrop (applamp rule: every campaign brings its backgrounds): on New Year's Eve's stage a few soft
+   gold and champagne bursts glow at the top of every page, over the page color and under everything else */
+.tg-season-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+/* Christmas's stage: soft evergreen and candle glows at the top, and a few cranberry lights, over the page color */
+.tg-season-christmas {
+  background:
+    radial-gradient(150px 110px at 12% 7%, rgba(239, 123, 126, 0.13), transparent 70%),
+    radial-gradient(120px 90px at 32% 13%, rgba(246, 231, 200, 0.10), transparent 70%),
+    radial-gradient(190px 130px at 80% 5%, rgba(246, 231, 200, 0.12), transparent 70%),
+    radial-gradient(110px 80px at 93% 15%, rgba(239, 123, 126, 0.10), transparent 70%),
+    radial-gradient(900px 300px at 50% -10%, rgba(29, 90, 63, 0.42), transparent 70%);
+}
+.tg-season-new-year {
+  background:
+    radial-gradient(160px 120px at 14% 6%, rgba(233, 196, 106, 0.16), transparent 70%),
+    radial-gradient(120px 90px at 30% 14%, rgba(246, 234, 200, 0.10), transparent 70%),
+    radial-gradient(200px 140px at 78% 4%, rgba(233, 196, 106, 0.14), transparent 70%),
+    radial-gradient(110px 80px at 92% 16%, rgba(246, 234, 200, 0.09), transparent 70%),
+    radial-gradient(900px 300px at 50% -10%, rgba(28, 42, 90, 0.45), transparent 70%);
+}
+
+/* The title face follows time (Marcin, 30.11.2026): the serif for the past and now, Saira Condensed for the future. The
+   timeline sets --font-title and --title-adjust as it moves (lib/timeTone.ts); a stop page sets them for its place.
+   The future face has no italic, so none is faked. */
+:root {
+  --font-title: var(--font-title-past);
+  --title-adjust: none;
+}
+h1,
+h2,
+.font-display,
+[class*="text-display"],
+[class*="text-hero-title"] {
+  font-size-adjust: var(--title-adjust);
+  font-synthesis-style: none;
+}

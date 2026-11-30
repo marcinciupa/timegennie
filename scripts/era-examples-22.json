@@ -1,0 +1,366 @@
+{
+ "$comment": "Round 22 (30.11.2026): one example for each preset that has none, for the preset tiles (Marcin), starting with the hooks and the stops nearest now; 60 at most. Second pair of sample people.",
+ "round": 22,
+ "items": [
+  {
+   "era": "deco-machine-2026",
+   "preset": "deco-machine-2026-machine",
+   "test": "Preset tile: Clock machine room",
+   "tile": true
+  },
+  {
+   "era": "deco-machine-2026",
+   "preset": "deco-machine-2026-garden",
+   "test": "Preset tile: Deco garden",
+   "tile": true
+  },
+  {
+   "era": "film-sim",
+   "preset": "mono-grain",
+   "test": "Preset tile: Mono grain",
+   "tile": true
+  },
+  {
+   "era": "acid-rain-2019",
+   "preset": "acid-rain-2019-blocks",
+   "test": "Preset tile: Apartment wall",
+   "tile": true
+  },
+  {
+   "era": "acid-rain-2019",
+   "preset": "acid-rain-2019-flat",
+   "test": "Preset tile: Smoky apartment",
+   "tile": true
+  },
+  {
+   "era": "hover-2015",
+   "preset": "hover-2015-cafe",
+   "test": "Preset tile: Screen cafe",
+   "tile": true
+  },
+  {
+   "era": "hover-2015",
+   "preset": "hover-2015-roof",
+   "test": "Preset tile: Rooftop pad",
+   "tile": true
+  },
+  {
+   "era": "street-chrome",
+   "preset": "street-chrome-tower",
+   "test": "Preset tile: Megablock hallway",
+   "tile": true
+  },
+  {
+   "era": "street-chrome",
+   "preset": "street-chrome-desert",
+   "test": "Preset tile: Badlands highway",
+   "tile": true
+  },
+  {
+   "era": "y2k-digicam",
+   "preset": "digicam-lcd",
+   "test": "Preset tile: On the camera screen",
+   "tile": true
+  },
+  {
+   "era": "belle-2000",
+   "preset": "belle-2000-barber",
+   "test": "Preset tile: Machine barber",
+   "tile": true
+  },
+  {
+   "era": "belle-2000",
+   "preset": "belle-2000-sea",
+   "test": "Preset tile: Underwater lawn",
+   "tile": true
+  },
+  {
+   "era": "disposable",
+   "preset": "disposable-beach",
+   "test": "Preset tile: Beach roll",
+   "tile": true
+  },
+  {
+   "era": "flash-date",
+   "preset": "flash-date-clean",
+   "test": "Preset tile: Sunday snapshot",
+   "tile": true
+  },
+  {
+   "era": "school-portrait",
+   "preset": "school-yearbook",
+   "test": "Preset tile: Yearbook blue",
+   "tile": true
+  },
+  {
+   "era": "school-portrait",
+   "preset": "school-folder",
+   "test": "Preset tile: In the folder",
+   "tile": true
+  },
+  {
+   "era": "plastic-home-1986",
+   "preset": "plastic-home-1986-kitchen",
+   "test": "Preset tile: Push-button kitchen",
+   "tile": true
+  },
+  {
+   "era": "plastic-home-1986",
+   "preset": "plastic-home-1986-pod",
+   "test": "Preset tile: Pod in a garden",
+   "tile": true
+  },
+  {
+   "era": "instant-square",
+   "preset": "instant-party",
+   "test": "Preset tile: Instant flash party",
+   "tile": true
+  },
+  {
+   "era": "grey-exodus",
+   "preset": "grey-exodus-school",
+   "test": "Preset tile: Empty school",
+   "tile": true
+  },
+  {
+   "era": "grey-exodus",
+   "preset": "grey-exodus-shore",
+   "test": "Preset tile: Ash shore",
+   "tile": true
+  },
+  {
+   "era": "gilded-augment",
+   "preset": "gilded-augment-clinic",
+   "test": "Preset tile: Underground clinic",
+   "tile": true
+  },
+  {
+   "era": "gilded-augment",
+   "preset": "gilded-augment-roof",
+   "test": "Preset tile: Rainy rooftop",
+   "tile": true
+  },
+  {
+   "era": "harbor-cyborg",
+   "preset": "harbor-cyborg-roof",
+   "test": "Preset tile: Above the bay",
+   "tile": true
+  },
+  {
+   "era": "harbor-cyborg",
+   "preset": "harbor-cyborg-lab",
+   "test": "Preset tile: White lab cradle",
+   "tile": true
+  },
+  {
+   "era": "machine-war-night",
+   "preset": "machine-war-night-bunker",
+   "test": "Preset tile: Bunker",
+   "tile": true
+  },
+  {
+   "era": "machine-war-night",
+   "preset": "machine-war-night-tunnel",
+   "test": "Preset tile: Flooded tunnel",
+   "tile": true
+  },
+  {
+   "era": "glass-lodge-test",
+   "preset": "glass-lodge-test-red",
+   "test": "Preset tile: Red-light corridor",
+   "tile": true
+  },
+  {
+   "era": "glass-lodge-test",
+   "preset": "glass-lodge-test-valley",
+   "test": "Preset tile: Glacier valley",
+   "tile": true
+  },
+  {
+   "era": "frost-train",
+   "preset": "frost-train-dining",
+   "test": "Preset tile: Dining car",
+   "tile": true
+  },
+  {
+   "era": "dust-scavenger-2024",
+   "preset": "dust-scavenger-2024-town",
+   "test": "Preset tile: Buried town",
+   "tile": true
+  },
+  {
+   "era": "dust-scavenger-2024",
+   "preset": "dust-scavenger-2024-bunker",
+   "test": "Preset tile: Gutted bunker",
+   "tile": true
+  },
+  {
+   "era": "pastel-pacifist",
+   "preset": "pastel-pacifist-home",
+   "test": "Preset tile: Soft-lit home",
+   "tile": true
+  },
+  {
+   "era": "scorched-highway",
+   "preset": "scorched-highway-yard",
+   "test": "Preset tile: Scrap fortress",
+   "tile": true
+  },
+  {
+   "era": "scorched-highway",
+   "preset": "scorched-highway-storm",
+   "test": "Preset tile: Sandstorm",
+   "tile": true
+  },
+  {
+   "era": "white-mountain-city",
+   "preset": "white-mountain-city-ruin",
+   "test": "Preset tile: Bombed town",
+   "tile": true
+  },
+  {
+   "era": "white-mountain-city",
+   "preset": "white-mountain-city-gantry",
+   "test": "Preset tile: Launch gantry",
+   "tile": true
+  },
+  {
+   "era": "dual-camera",
+   "preset": "dual-snap",
+   "test": "Preset tile: Dual snap",
+   "tile": true
+  },
+  {
+   "era": "green-ration-2022",
+   "preset": "green-ration-2022-stairs",
+   "test": "Preset tile: Crowded stairwell",
+   "tile": true
+  },
+  {
+   "era": "green-ration-2022",
+   "preset": "green-ration-2022-queue",
+   "test": "Preset tile: Ration line",
+   "tile": true
+  },
+  {
+   "era": "porcelain-android",
+   "preset": "porcelain-android-showroom",
+   "test": "Preset tile: White showroom",
+   "tile": true
+  },
+  {
+   "era": "porcelain-android",
+   "preset": "porcelain-android-flat",
+   "test": "Preset tile: Glass apartment",
+   "tile": true
+  },
+  {
+   "era": "data-courier-2021",
+   "preset": "data-courier-2021-hotel",
+   "test": "Preset tile: Border hotel",
+   "tile": true
+  },
+  {
+   "era": "data-courier-2021",
+   "preset": "data-courier-2021-bridge",
+   "test": "Preset tile: Bridge squat",
+   "tile": true
+  },
+  {
+   "era": "neon-grid",
+   "preset": "neon-grid-tower",
+   "test": "Preset tile: Data spire",
+   "tile": true
+  },
+  {
+   "era": "neon-grid",
+   "preset": "neon-grid-sea",
+   "test": "Preset tile: Sea of light",
+   "tile": true
+  },
+  {
+   "era": "biker-capital-2019",
+   "preset": "biker-capital-2019-skyline",
+   "test": "Preset tile: Crater skyline",
+   "tile": true
+  },
+  {
+   "era": "biker-capital-2019",
+   "preset": "biker-capital-2019-bar",
+   "test": "Preset tile: Arcade bar",
+   "tile": true
+  },
+  {
+   "era": "visor-stacks",
+   "preset": "visor-stacks-den",
+   "test": "Preset tile: Cable den",
+   "tile": true
+  },
+  {
+   "era": "gene-perfect-modern",
+   "preset": "gene-perfect-modern-launch",
+   "test": "Preset tile: Launch field",
+   "tile": true
+  },
+  {
+   "era": "gene-perfect-modern",
+   "preset": "gene-perfect-modern-solar",
+   "test": "Preset tile: Solar mirror field",
+   "tile": true
+  },
+  {
+   "era": "arena-2018",
+   "preset": "arena-2018-lounge",
+   "test": "Preset tile: Executive lounge",
+   "tile": true
+  },
+  {
+   "era": "booth-strip",
+   "preset": "booth-color",
+   "test": "Preset tile: Color booth",
+   "tile": true
+  },
+  {
+   "era": "amber-haze",
+   "preset": "amber-haze-rain",
+   "test": "Preset tile: Neon rain street",
+   "tile": true
+  },
+  {
+   "era": "amber-haze",
+   "preset": "amber-haze-room",
+   "test": "Preset tile: Brutalist room",
+   "tile": true
+  },
+  {
+   "era": "gameshow-2017",
+   "preset": "gameshow-2017-zone",
+   "test": "Preset tile: Neon zone",
+   "tile": true
+  },
+  {
+   "era": "gameshow-2017",
+   "preset": "gameshow-2017-tunnel",
+   "test": "Preset tile: Backstage",
+   "tile": true
+  },
+  {
+   "era": "green-commons",
+   "preset": "green-commons-balcony",
+   "test": "Preset tile: Timber balcony",
+   "tile": true
+  },
+  {
+   "era": "green-commons",
+   "preset": "green-commons-tram",
+   "test": "Preset tile: Tree-lined tram street",
+   "tile": true
+  },
+  {
+   "era": "ember-parlor",
+   "preset": "ember-parlor-street",
+   "test": "Preset tile: Night bonfire",
+   "tile": true
+  }
+ ]
+}

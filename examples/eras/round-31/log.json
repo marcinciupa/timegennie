@@ -1,0 +1,30 @@
+[
+  {
+    "era": "desert-nobility",
+    "preset": "desert-nobility-sand-sea",
+    "tile": true,
+    "test": "A vast sand sea under a pale moon, without the film.",
+    "who": "man2",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Portrait of a noble of a feudal star empire on a vast desert planet tens of thousands of years from now, head and shoulders: a hooded flowing sand-colored robe of fine heavy linen over a high-collared tunic of deep indigo cloth with a thin gold edge, the face open to the light, sun-narrowed eyes, brutal low sun, wind-blown sand, endless ochre dunes, a brutalist stone palace in the distance, muted desaturated sand palette, epic restrained grandeur. Dressed and styled for the time: hooded desert robes over dark bodysuits, sun-narrowed eyes. The image fills the frame, seen flat and straight on. Keep the person's expression. The background is a vast sea of golden sand dunes at dusk under a huge pale moon low in the sky, wind lifting fine sand from the crests, instead of the one described above. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1815437325,
+    "cost": 0.04980728,
+    "seconds": 26,
+    "file": "examples/eras/round-31/desert-nobility-man2-sand-sea.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T11:38:32.339Z"
+  },
+  {
+    "era": "studio-glamour",
+    "preset": "studio-glamour-awards-night",
+    "tile": true,
+    "test": "Red carpet and flashes, no trophy, no logo.",
+    "who": "woman",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. A 1930s studio portrait on a large film negative: one hard spotlight high in front casting a crisp shadow under the nose and cheekbones, a bright rim of hair light, deep velvety blacks, glossy silvery highlights, smooth retouched skin, soft lens glow, a plain dark background with a pool of light behind the head. Smooth retouched skin with its own fine texture just visible. Dressed and styled for the time: body turned three-quarters, face toward the light, chin lifted, eyes just past the lens; sculpted waves or sleek pomaded hair; satin, or a dark suit and tie. Lit by a high butterfly key light. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Intense and composed, lips closed, eyes just past the lens. The person in formal evening wear on a red carpet at night, a blurred wall of photographers' flashes behind them, warm gold light, glamorous and composed. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 88877786,
+    "cost": 0.04980728,
+    "seconds": 26,
+    "file": "examples/eras/round-31/studio-glamour-woman-awards-night.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T11:38:32.496Z"
+  }
+]

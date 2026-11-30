@@ -1,0 +1,7 @@
+{
+  "$comment": "Round 37 (30.11.2026): Leo at 55, a middle step for the older-and-younger page (Mira at 20 failed twice: a face at 30 hardly de-ages).",
+  "round": 37,
+  "items": [
+    { "era": "now", "who": "man", "age": 55, "preset": "now-older-55", "tile": true, "test": "Older, 30 to 55: middle age, the photo otherwise kept." }
+  ]
+}

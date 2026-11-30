@@ -1,0 +1,8 @@
+{
+  "$comment": "Round 25 (30.11.2026): face lens and beauty filter made by the model itself (Marcin: the code-look versions looked odd), the lens with the stickers asked for in the prompt.",
+  "round": 25,
+  "items": [
+    { "era": "face-lens", "test": "Puppy ears and nose drawn by the model as a phone lens, tracked to the head." },
+    { "era": "beauty-filter", "test": "The model's own beauty retouch, no code look on top." }
+  ]
+}

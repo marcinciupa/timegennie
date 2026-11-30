@@ -1,0 +1,201 @@
+/* TimeGennie theme: GENERATED from design-system/tokens by scripts/export-css.ts. Do not edit by hand. */
+@theme {
+  /* bg ladder (colors.bg) */
+  --color-bg: #F3EFE6;
+  --color-low: #F7F4EC;
+  --color-panel: #FBF9F4;
+  --color-raised: #FFFFFF;
+  /* lines (colors.surface) */
+  --color-line: #DCD5C6;
+  --color-line-strong: #C6BDAA;
+  --color-muted-surface: #9C9384;
+  --color-light-surface: #FFFDF8;
+  /* text (colors.text) */
+  --color-ink: #1B1A17;
+  --color-muted: #5F594E;
+  --color-faint: rgba(95, 89, 78, 0.5);
+  --color-accent-ink: #FFFFFF;
+  --color-danger: #B42318;
+  --color-success: #2F7D4F;
+  /* brand (colors.brand) */
+  --color-brand: #CC3B21;
+  --color-accent: #2F5D8C;
+  --color-blue: #2F5D8C;
+  --color-cyan: #1B1A17;
+  /* accents (colors.accent) */
+  --color-gold: #B8862A;
+  --color-purple: #6E5BA6;
+  --color-cta: #CC3B21;
+  /* the selected tab or option (colors.select) */
+  --color-select: #1B1A17;
+  --color-select-ink: #F3EFE6;
+  /* radius scale (radius) */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-3xl: 28px;
+  --radius-pill: 999px;
+  /* spacing (spacing) — matches the Tailwind 4 px grid */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-24: 96px;
+  --spacing-0_5: 2px;
+  /* typography (typography) — utilities: text-hero, text-h1, text-body… */
+  --text-display-lg: 64px;
+  --text-display-lg--line-height: 64px;
+  --text-display-lg--font-weight: 400;
+  --text-display: 48px;
+  --text-display--line-height: 50px;
+  --text-display--font-weight: 400;
+  --text-hero-title: 36px;
+  --text-hero-title--line-height: 40px;
+  --text-hero-title--font-weight: 400;
+  --text-h1: 28px;
+  --text-h1--line-height: 32px;
+  --text-h1--font-weight: 400;
+  --text-h1-medium: 22px;
+  --text-h1-medium--line-height: 28px;
+  --text-h1-medium--font-weight: 500;
+  --text-h2: 18px;
+  --text-h2--line-height: 24px;
+  --text-h2--font-weight: 600;
+  --text-button-lg: 16px;
+  --text-button-lg--line-height: 20px;
+  --text-button-lg--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body-lg--font-weight: 400;
+  --text-body-lg-medium: 16px;
+  --text-body-lg-medium--line-height: 24px;
+  --text-body-lg-medium--font-weight: 500;
+  --text-body: 14px;
+  --text-body--line-height: 20px;
+  --text-body--font-weight: 500;
+  --text-body-regular: 14px;
+  --text-body-regular--line-height: 20px;
+  --text-body-regular--font-weight: 400;
+  --text-button-md: 14px;
+  --text-button-md--line-height: 18px;
+  --text-button-md--font-weight: 600;
+  --text-counter: 14px;
+  --text-counter--line-height: 18px;
+  --text-counter--font-weight: 500;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+  --text-caption--font-weight: 500;
+  --text-label: 12px;
+  --text-label--line-height: 15px;
+  --text-label--font-weight: 600;
+  --text-username: 11px;
+  --text-username--line-height: 14px;
+  --text-username--font-weight: 500;
+  --text-tab-label: 10px;
+  --text-tab-label--line-height: 13px;
+  --text-tab-label--font-weight: 500;
+  --text-tiny-label: 10px;
+  --text-tiny-label--line-height: 14px;
+  --text-tiny-label--font-weight: 400;
+  --text-tiny-semibold: 10px;
+  --text-tiny-semibold--line-height: 14px;
+  --text-tiny-semibold--font-weight: 600;
+  --text-micro: 9px;
+  --text-micro--line-height: 11px;
+  --text-micro--font-weight: 500;
+  --text-year: 28px;
+  --text-year--line-height: 31px;
+  --text-year--font-weight: 700;
+  --text-era-title: 20px;
+  --text-era-title--line-height: 24px;
+  --text-era-title--font-weight: 400;
+  --text-tick: 11px;
+  --text-tick--line-height: 13px;
+  --text-tick--font-weight: 500;
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-title), ui-serif, Georgia, serif;
+  --font-mono: var(--font-mono-face), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --gradient-180: linear-gradient(180deg, #1B1A17, #2F5D8C, #CC3B21);
+  --gradient-135: linear-gradient(135deg, #E35A3D, #CC3B21, #A82E17);
+  --gradient-270: linear-gradient(270deg, #1B1A17, #2F5D8C, #CC3B21);
+  --gradient-90: linear-gradient(90deg, #CC3B21, #2F5D8C, #1B1A17);
+  --gradient-254: linear-gradient(233deg, #1B1A17, #2F5D8C, #CC3B21);
+  --gradient-180tight: linear-gradient(180deg, #1B1A17 28%, #2F5D8C 64%, #CC3B21 100%);
+  --gradient: var(--gradient-270);
+  --glow-primary: 0 0 20px rgba(204, 59, 33, 0.5);
+  --glow-primary-strong: 0 0 20px rgba(204, 59, 33, 1);
+  --gradient-cta: linear-gradient(135deg, #E35A3D, #CC3B21 55%, #A82E17);
+  --glow-cta: 0 0 20px rgba(204, 59, 33, 0.5);
+  --glow-gold: 0 0 10px rgba(184, 134, 42, 0.5);
+  --page-top: #F6F2EA;
+  --page-middle: #F3EFE6;
+  --page-bottom: #EEE9DD;
+  --page-glow-a: rgba(255, 255, 255, 0.5);
+  --page-glow-b: rgba(204, 59, 33, 0.04);
+  --page-patternColor: #E2DBCB;
+  --page-pattern: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'96'%20height%3D'96'%3E%3Cg%20fill%3D'%23E2DBCB'%3E%3Crect%20x%3D'0'%20y%3D'0'%20width%3D'1'%20height%3D'10'%2F%3E%3Crect%20x%3D'12'%20y%3D'0'%20width%3D'1'%20height%3D'4'%2F%3E%3Crect%20x%3D'24'%20y%3D'0'%20width%3D'1'%20height%3D'4'%2F%3E%3Crect%20x%3D'36'%20y%3D'0'%20width%3D'1'%20height%3D'4'%2F%3E%3Crect%20x%3D'48'%20y%3D'0'%20width%3D'1'%20height%3D'4'%2F%3E%3Crect%20x%3D'60'%20y%3D'0'%20width%3D'1'%20height%3D'4'%2F%3E%3Crect%20x%3D'72'%20y%3D'0'%20width%3D'1'%20height%3D'4'%2F%3E%3Crect%20x%3D'84'%20y%3D'0'%20width%3D'1'%20height%3D'4'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
+
+/* The second palette: <html data-theme="dark">, set by the header switch. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  /* bg ladder (colors.bg) */
+  --color-bg: #14120F;
+  --color-low: #1B1915;
+  --color-panel: #221F1A;
+  --color-raised: #2B2721;
+  /* lines (colors.surface) */
+  --color-line: #3A352D;
+  --color-line-strong: #4A443A;
+  --color-muted-surface: #6B6457;
+  --color-light-surface: #EDE7DA;
+  /* text (colors.text) */
+  --color-ink: #EFE9DC;
+  --color-muted: #B3AA99;
+  --color-faint: rgba(179, 170, 153, 0.5);
+  --color-accent-ink: #14120F;
+  --color-danger: #F2795F;
+  --color-success: #6FCF97;
+  /* brand (colors.brand) */
+  --color-brand: #FF5F45;
+  --color-accent: #7FA7CF;
+  --color-blue: #7FA7CF;
+  --color-cyan: #EFE9DC;
+  /* accents (colors.accent) */
+  --color-gold: #D9A845;
+  --color-purple: #A898DA;
+  --color-cta: #FF5F45;
+  /* the selected tab or option (colors.select) */
+  --color-select: #EFE9DC;
+  --color-select-ink: #14120F;
+  --gradient-180: linear-gradient(180deg, #EFE9DC, #7FA7CF, #FF5F45);
+  --gradient-135: linear-gradient(135deg, #E35A3D, #FF5F45, #A82E17);
+  --gradient-270: linear-gradient(270deg, #EFE9DC, #7FA7CF, #FF5F45);
+  --gradient-90: linear-gradient(90deg, #FF5F45, #7FA7CF, #EFE9DC);
+  --gradient-254: linear-gradient(233deg, #EFE9DC, #7FA7CF, #FF5F45);
+  --gradient-180tight: linear-gradient(180deg, #EFE9DC 28%, #7FA7CF 64%, #FF5F45 100%);
+  --gradient: var(--gradient-270);
+  --glow-primary: 0 0 20px rgba(255, 95, 69, 0.5);
+  --glow-primary-strong: 0 0 20px rgba(255, 95, 69, 1);
+  --gradient-cta: linear-gradient(135deg, #FF8268, #FF5F45 55%, #E0472B);
+  --glow-cta: 0 0 20px rgba(255, 95, 69, 0.5);
+  --glow-gold: 0 0 10px rgba(217, 168, 69, 0.5);
+  --page-top: #17150F;
+  --page-middle: #14120F;
+  --page-bottom: #100E0C;
+  --page-glow-a: rgba(255, 255, 255, 0.03);
+  --page-glow-b: rgba(255, 95, 69, 0.07);
+  --page-patternColor: ;
+  --page-pattern: none;
+}

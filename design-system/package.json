@@ -1,0 +1,14 @@
+{
+  "name": "timegennie-design-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "TimeGennie design tokens: one source for apps/app, apps/web and apps/mobile",
+  "scripts": {
+    "build": "tsx scripts/export-css.ts",
+    "sync": "npm run build && tsx scripts/sync.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.5"
+  }
+}

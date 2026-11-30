@@ -1,0 +1,87 @@
+{
+ "$comment": "Round 24 (30.11.2026, Marcin: fill every stop with no example): the four stubborn ones on craft-only prompts, and every code-look stop rendered plainly with its look then applied by scripts/code-looks.mjs.",
+ "round": 24,
+ "items": [
+  {
+   "era": "northern-oil",
+   "test": "Craft words without the genre word that pulls the famous picture."
+  },
+  {
+   "era": "tempera-profile",
+   "source": "profile",
+   "test": "Craft words without the genre word that pulls the famous picture."
+  },
+  {
+   "era": "gothic-empire",
+   "test": "Craft words without the genre word that pulls the famous picture."
+  },
+  {
+   "era": "overgrown-android",
+   "test": "Craft words without the genre word that pulls the famous picture."
+  },
+  {
+   "era": "salt-print",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "stereo-card",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "round-snapshot",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "blueprint-print",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "photo-postcard",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "first-digicam",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "scanned-print",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "home-edit",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "booth-effects",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "face-lens",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "beauty-filter",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "vertical-video",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "color-dots",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "panorama-film",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "profile-angle",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  },
+  {
+   "era": "dual-camera",
+   "test": "Plain render; the code look is applied after (scripts/code-looks.mjs)."
+  }
+ ]
+}

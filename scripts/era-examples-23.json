@@ -1,0 +1,589 @@
+{
+ "$comment": "Round 23 (30.11.2026, Marcin: 100 renders): first the stops with no example that the model can do, then preset tiles from the hooks and the stops nearest now. Second pair of sample people.",
+ "round": 23,
+ "items": [
+  {
+   "era": "rock-shelter",
+   "test": "First example (none on the timeline yet)."
+  },
+  {
+   "era": "neoclassical-oil",
+   "test": "First example (none on the timeline yet)."
+  },
+  {
+   "era": "prism-drawing",
+   "test": "First example (none on the timeline yet)."
+  },
+  {
+   "era": "first-light-plate",
+   "test": "First example (none on the timeline yet)."
+  },
+  {
+   "era": "meiji-wanderer",
+   "test": "First example (none on the timeline yet)."
+  },
+  {
+   "era": "frontier",
+   "test": "First example (none on the timeline yet)."
+  },
+  {
+   "era": "quake-island-2013",
+   "test": "First example (none on the timeline yet)."
+  },
+  {
+   "era": "ring-elite",
+   "test": "First example (none on the timeline yet)."
+  },
+  {
+   "era": "court-miniature",
+   "source": "profile",
+   "test": "First example (none on the timeline yet)."
+  },
+  {
+   "era": "film-sim",
+   "preset": "mono-grain",
+   "test": "Preset tile: Mono grain",
+   "tile": true
+  },
+  {
+   "era": "hover-2015",
+   "preset": "hover-2015-roof",
+   "test": "Preset tile: Rooftop pad",
+   "tile": true
+  },
+  {
+   "era": "belle-2000",
+   "preset": "belle-2000-barber",
+   "test": "Preset tile: Machine barber",
+   "tile": true
+  },
+  {
+   "era": "belle-2000",
+   "preset": "belle-2000-sea",
+   "test": "Preset tile: Underwater lawn",
+   "tile": true
+  },
+  {
+   "era": "dual-camera",
+   "preset": "dual-snap",
+   "test": "Preset tile: Dual snap",
+   "tile": true
+  },
+  {
+   "era": "green-ration-2022",
+   "preset": "green-ration-2022-queue",
+   "test": "Preset tile: Ration line",
+   "tile": true
+  },
+  {
+   "era": "amber-haze",
+   "preset": "amber-haze-rain",
+   "test": "Preset tile: Neon rain street",
+   "tile": true
+  },
+  {
+   "era": "amber-haze",
+   "preset": "amber-haze-room",
+   "test": "Preset tile: Brutalist room",
+   "tile": true
+  },
+  {
+   "era": "ember-parlor",
+   "preset": "ember-parlor-woods",
+   "test": "Preset tile: Snowy river woods",
+   "tile": true
+  },
+  {
+   "era": "frontier-park",
+   "preset": "frontier-park-lab",
+   "test": "Preset tile: White lab",
+   "tile": true
+  },
+  {
+   "era": "frontier-park",
+   "preset": "frontier-park-mesa",
+   "test": "Preset tile: Red mesa",
+   "tile": true
+  },
+  {
+   "era": "gesture-glass",
+   "preset": "gesture-glass-mall",
+   "test": "Preset tile: Mall of personal ads",
+   "tile": true
+  },
+  {
+   "era": "gesture-glass",
+   "preset": "gesture-glass-motorway",
+   "test": "Preset tile: Vertical motorway",
+   "tile": true
+  },
+  {
+   "era": "afro-future",
+   "preset": "afro-future-savanna",
+   "test": "Preset tile: Savanna at dusk",
+   "tile": true
+  },
+  {
+   "era": "afro-future",
+   "preset": "afro-future-hall",
+   "test": "Preset tile: Council hall",
+   "tile": true
+  },
+  {
+   "era": "quake-island-2013",
+   "preset": "quake-island-2013-boulevard",
+   "test": "Preset tile: Ruined boulevard",
+   "tile": true
+  },
+  {
+   "era": "quake-island-2013",
+   "preset": "quake-island-2013-surf",
+   "test": "Preset tile: Flooded beach",
+   "tile": true
+  },
+  {
+   "era": "quake-island-2013",
+   "preset": "quake-island-2013-wall",
+   "test": "Preset tile: Island wall",
+   "tile": true
+  },
+  {
+   "era": "frozen-engineer",
+   "preset": "frozen-engineer-under",
+   "test": "Preset tile: Underground city",
+   "tile": true
+  },
+  {
+   "era": "frozen-engineer",
+   "preset": "frozen-engineer-engine",
+   "test": "Preset tile: Engine horizon",
+   "tile": true
+  },
+  {
+   "era": "push-button-sky",
+   "preset": "push-button-sky-kitchen",
+   "test": "Preset tile: Push-button kitchen",
+   "tile": true
+  },
+  {
+   "era": "contact-2010",
+   "preset": "contact-2010-port",
+   "test": "Preset tile: Observation port",
+   "tile": true
+  },
+  {
+   "era": "mars-drifter",
+   "preset": "mars-drifter-hangar",
+   "test": "Preset tile: Ship hangar",
+   "tile": true
+  },
+  {
+   "era": "mars-drifter",
+   "preset": "mars-drifter-gate",
+   "test": "Preset tile: Star highway",
+   "tile": true
+  },
+  {
+   "era": "studio-glamour",
+   "preset": "glamour-lowkey",
+   "test": "Preset tile: Low-key",
+   "tile": true
+  },
+  {
+   "era": "studio-glamour",
+   "preset": "glamour-selenium",
+   "test": "Preset tile: Selenium toned",
+   "tile": true
+  },
+  {
+   "era": "atomic-vault",
+   "preset": "atomic-vault-shelter",
+   "test": "Preset tile: Shelter corridor",
+   "tile": true
+  },
+  {
+   "era": "profile-angle",
+   "preset": "angle-glitter",
+   "test": "Preset tile: Profile angle",
+   "tile": true
+  },
+  {
+   "era": "profile-angle",
+   "preset": "angle-selective",
+   "test": "Preset tile: One color",
+   "tile": true
+  },
+  {
+   "era": "red-mars-colony",
+   "preset": "red-mars-colony-surface",
+   "test": "Preset tile: Red surface",
+   "tile": true
+  },
+  {
+   "era": "red-mars-colony",
+   "preset": "red-mars-colony-clinic",
+   "test": "Preset tile: Memory clinic",
+   "tile": true
+  },
+  {
+   "era": "tube-city-2003",
+   "preset": "tube-city-2003-lab",
+   "test": "Preset tile: Science lab",
+   "tile": true
+  },
+  {
+   "era": "tube-city-2003",
+   "preset": "tube-city-2003-river",
+   "test": "Preset tile: Riverside",
+   "tile": true
+  },
+  {
+   "era": "orbit-scrapper",
+   "preset": "orbit-scrapper-yard",
+   "test": "Preset tile: Junkyard in orbit",
+   "tile": true
+  },
+  {
+   "era": "orbit-scrapper",
+   "preset": "orbit-scrapper-ring",
+   "test": "Preset tile: Habitat window",
+   "tile": true
+  },
+  {
+   "era": "white-orbit-2001",
+   "preset": "white-orbit-2001-wheel",
+   "test": "Preset tile: Centrifuge corridor",
+   "tile": true
+  },
+  {
+   "era": "white-orbit-2001",
+   "preset": "white-orbit-2001-briefing",
+   "test": "Preset tile: Moon briefing room",
+   "tile": true
+  },
+  {
+   "era": "gilded-utopia-2000",
+   "preset": "gilded-utopia-2000-boulevard",
+   "test": "Preset tile: Covered boulevard",
+   "tile": true
+  },
+  {
+   "era": "gilded-utopia-2000",
+   "preset": "gilded-utopia-2000-music",
+   "test": "Preset tile: Music room",
+   "tile": true
+  },
+  {
+   "era": "red-star-2000",
+   "preset": "red-star-2000-taiga",
+   "test": "Preset tile: Monorail over the taiga",
+   "tile": true
+  },
+  {
+   "era": "red-star-2000",
+   "preset": "red-star-2000-station",
+   "test": "Preset tile: Orbital station",
+   "tile": true
+  },
+  {
+   "era": "capsule-expo-2000",
+   "preset": "capsule-expo-2000-frame",
+   "test": "Preset tile: Under the space frame",
+   "tile": true
+  },
+  {
+   "era": "capsule-expo-2000",
+   "preset": "capsule-expo-2000-plaza",
+   "test": "Preset tile: Pavilion plaza",
+   "tile": true
+  },
+  {
+   "era": "moonbase-1999",
+   "preset": "moonbase-1999-surface",
+   "test": "Preset tile: Lunar surface",
+   "tile": true
+  },
+  {
+   "era": "moonbase-1999",
+   "preset": "moonbase-1999-pad",
+   "test": "Preset tile: Landing pad",
+   "tile": true
+  },
+  {
+   "era": "bay-mech-1999",
+   "preset": "bay-mech-1999-hangar",
+   "test": "Preset tile: Hangar",
+   "tile": true
+  },
+  {
+   "era": "bay-mech-1999",
+   "preset": "bay-mech-1999-alley",
+   "test": "Preset tile: Old alley",
+   "tile": true
+  },
+  {
+   "era": "memory-tapes-1999",
+   "preset": "memory-tapes-1999-club",
+   "test": "Preset tile: Seedy club",
+   "tile": true
+  },
+  {
+   "era": "memory-tapes-1999",
+   "preset": "memory-tapes-1999-roof",
+   "test": "Preset tile: Rooftop fireworks",
+   "tile": true
+  },
+  {
+   "era": "tower-block-sprawl",
+   "preset": "tower-block-sprawl-desert",
+   "test": "Preset tile: Radioactive desert",
+   "tile": true
+  },
+  {
+   "era": "tower-block-sprawl",
+   "preset": "tower-block-sprawl-hall",
+   "test": "Preset tile: Tower-block hall",
+   "tile": true
+  },
+  {
+   "era": "glass-roof-london",
+   "preset": "glass-roof-london-vanes",
+   "test": "Preset tile: Wind-vane ridge",
+   "tile": true
+  },
+  {
+   "era": "glass-roof-london",
+   "preset": "glass-roof-london-hall",
+   "test": "Preset tile: Marble great hall",
+   "tile": true
+  },
+  {
+   "era": "panorama-film",
+   "preset": "panorama-print",
+   "test": "Preset tile: Panorama print",
+   "tile": true
+  },
+  {
+   "era": "walled-island-1997",
+   "preset": "walled-island-1997-wall",
+   "test": "Preset tile: Walled waterfront",
+   "tile": true
+  },
+  {
+   "era": "walled-island-1997",
+   "preset": "walled-island-1997-theater",
+   "test": "Preset tile: Gutted theater",
+   "tile": true
+  },
+  {
+   "era": "green-gold-cafe",
+   "preset": "green-gold-cafe-grocer",
+   "test": "Preset tile: Corner grocer",
+   "tile": true
+  },
+  {
+   "era": "green-gold-cafe",
+   "preset": "green-gold-cafe-steps",
+   "test": "Preset tile: Steps below the basilica",
+   "tile": true
+  },
+  {
+   "era": "hue-scan",
+   "preset": "hue-scan-flat",
+   "test": "Preset tile: Hologram apartment",
+   "tile": true
+  },
+  {
+   "era": "hue-scan",
+   "preset": "hue-scan-bureau",
+   "test": "Preset tile: Bureau office",
+   "tile": true
+  },
+  {
+   "era": "used-future",
+   "preset": "used-future-cryo",
+   "test": "Preset tile: Cryo bay",
+   "tile": true
+  },
+  {
+   "era": "used-future",
+   "preset": "used-future-engine",
+   "test": "Preset tile: Engine corridor",
+   "tile": true
+  },
+  {
+   "era": "sunlight-pilot",
+   "preset": "sunlight-pilot-hangar",
+   "test": "Preset tile: Hangar",
+   "tile": true
+  },
+  {
+   "era": "sunlight-pilot",
+   "preset": "sunlight-pilot-hull",
+   "test": "Preset tile: Rock hull",
+   "tile": true
+  },
+  {
+   "era": "neon-bay",
+   "preset": "neon-bay-causeway",
+   "test": "Preset tile: Palm causeway",
+   "tile": true
+  },
+  {
+   "era": "neon-bay",
+   "preset": "neon-bay-club",
+   "test": "Preset tile: Mirrored nightclub",
+   "tile": true
+  },
+  {
+   "era": "telescreen-1984",
+   "preset": "telescreen-1984-ministry",
+   "test": "Preset tile: Ministry hall",
+   "tile": true
+  },
+  {
+   "era": "telescreen-1984",
+   "preset": "telescreen-1984-street",
+   "test": "Preset tile: Bombed street",
+   "tile": true
+  },
+  {
+   "era": "flashlight",
+   "preset": "flashlight-den",
+   "test": "Preset tile: Wood-paneled den",
+   "tile": true
+  },
+  {
+   "era": "flashlight",
+   "preset": "flashlight-arcade",
+   "test": "Preset tile: Small-town arcade",
+   "tile": true
+  },
+  {
+   "era": "ring-elite",
+   "preset": "ring-elite-ring",
+   "test": "Preset tile: The ring",
+   "tile": true
+  },
+  {
+   "era": "ring-elite",
+   "preset": "ring-elite-ground",
+   "test": "Preset tile: The ground",
+   "tile": true
+  },
+  {
+   "era": "glow-jungle",
+   "preset": "glow-jungle-peaks",
+   "test": "Preset tile: Floating peaks",
+   "tile": true
+  },
+  {
+   "era": "glow-jungle",
+   "preset": "glow-jungle-station",
+   "test": "Preset tile: Research station",
+   "tile": true
+  },
+  {
+   "era": "skyways-1980",
+   "preset": "skyways-1980-ledge",
+   "test": "Preset tile: Aero parking",
+   "tile": true
+  },
+  {
+   "era": "skyways-1980",
+   "preset": "skyways-1980-lounge",
+   "test": "Preset tile: Deco lounge",
+   "tile": true
+  },
+  {
+   "era": "star-officer",
+   "preset": "star-officer-promenade",
+   "test": "Preset tile: White promenade",
+   "tile": true
+  },
+  {
+   "era": "star-officer",
+   "preset": "star-officer-colony",
+   "test": "Preset tile: Alien-sky colony",
+   "tile": true
+  },
+  {
+   "era": "green-simulation",
+   "preset": "green-simulation-real",
+   "test": "Preset tile: The real world",
+   "tile": true
+  },
+  {
+   "era": "green-simulation",
+   "preset": "green-simulation-rooftop",
+   "test": "Preset tile: Rainy rooftop",
+   "tile": true
+  },
+  {
+   "era": "silver-court",
+   "preset": "silver-court-avenue",
+   "test": "Preset tile: Busy avenue",
+   "tile": true
+  },
+  {
+   "era": "silver-court",
+   "preset": "silver-court-beach",
+   "test": "Preset tile: Beach at dusk",
+   "tile": true
+  },
+  {
+   "era": "rocket-1970",
+   "preset": "rocket-1970-alien",
+   "test": "Preset tile: Misty alien land",
+   "tile": true
+  },
+  {
+   "era": "rocket-1970",
+   "preset": "rocket-1970-field",
+   "test": "Preset tile: Launch field",
+   "tile": true
+  },
+  {
+   "era": "pageant-capital",
+   "preset": "pageant-capital-coal",
+   "test": "Preset tile: Coal town",
+   "tile": true
+  },
+  {
+   "era": "pageant-capital",
+   "preset": "pageant-capital-arena",
+   "test": "Preset tile: Wild arena",
+   "tile": true
+  },
+  {
+   "era": "candy-sky-traffic",
+   "preset": "candy-sky-traffic-capsule",
+   "test": "Preset tile: Capsule flat",
+   "tile": true
+  },
+  {
+   "era": "candy-sky-traffic",
+   "preset": "candy-sky-traffic-liner",
+   "test": "Preset tile: Space-liner hall",
+   "tile": true
+  },
+  {
+   "era": "gel-light-frontier",
+   "preset": "gel-light-frontier-corridor",
+   "test": "Preset tile: Gel-lit corridor",
+   "tile": true
+  },
+  {
+   "era": "gel-light-frontier",
+   "preset": "gel-light-frontier-deck",
+   "test": "Preset tile: Push-button deck",
+   "tile": true
+  },
+  {
+   "era": "dome-of-youth",
+   "preset": "dome-of-youth-ruin",
+   "test": "Preset tile: Overgrown capital",
+   "tile": true
+  }
+ ]
+}

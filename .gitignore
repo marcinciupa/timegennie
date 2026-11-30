@@ -1,0 +1,23 @@
+node_modules
+.next
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+/data
+# old demo renders, not used anywhere
+/examples/effects/_old/
+*.tsbuildinfo
+__pycache__/
+# Windows download marks (copied in from Explorer)
+*:Zone.Identifier
+
+# local preview of the example clips from ./examples
+docker-compose.override.yml
+
+# review rounds: the renders and their contact sheets stay local (the curated copies live in apps/app/public/examples);
+# each round's log.json is kept (prompts, seeds, costs, ages)
+/examples/eras/round-*/*.jpg
+/examples/eras/round-*/*.png
+/examples/eras/round-*/*.html

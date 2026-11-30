@@ -1,0 +1,196 @@
+{
+ "$comment": "Round 8 (Marcin, 30.11.2026): every vision on the future side and the never-came lane that has no example yet, with the new source hints as the yardstick: a fan should recognize the source in the picture alone. A random sample person per stop.",
+ "round": 8,
+ "items": [
+  {
+   "era": "gilded-augment",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "frost-train",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "pastel-pacifist",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "porcelain-android",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "visor-stacks",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "gesture-glass",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "push-button-sky",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "orbit-scrapper",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "hue-scan",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "ring-elite",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "wasteland-2287",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "frontier-spacer",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "bunker-habitat",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "melted-city",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "mythic-megacity",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "retro-3000",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "admiral-portrait",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "monastic-dawn",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "overgrown-android",
+   "test": "Retry: a high-collared outfit with silver trim and a clearly visible seam."
+  },
+  {
+   "era": "capital-world",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "old-sun-citadel",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "night-redoubt",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "pocket-universe",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "neptune-choir",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "firebird-rebirth",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "last-continent",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "farewell-orbit",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "red-star-twilight",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "hundred-divine-years",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "wandering-world",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "proton-dusk",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "last-glow",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "starless-dark",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "motorway-1960",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "rocket-1970",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "skyways-1980",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "walled-island-1997",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "bay-mech-1999",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "memory-tapes-1999",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "gilded-utopia-2000",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "tube-city-2003",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "contact-2010",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "gameshow-2017",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "arena-2018",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "data-courier-2021",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "green-ration-2022",
+   "test": "First example: does it read as its source at a glance (docs: the hint in lib/eras/inspired.ts)?"
+  },
+  {
+   "era": "bridge-portrait",
+   "who": "woman",
+   "retry": true,
+   "test": "Refresh: the prompt lost its named negative (insignia)."
+  }
+ ]
+}

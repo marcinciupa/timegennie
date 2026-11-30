@@ -1,0 +1,48 @@
+{
+ "$comment": "Round 12 (30.11.2026): the six aged examples again after the age sentence names only the target age (Marcin: let the model judge the age in the photo). A hit replaces the old picture.",
+ "round": 12,
+ "items": [
+  {
+   "era": "dutch-portrait",
+   "who": "woman",
+   "age": 70,
+   "retry": true,
+   "test": "Refresh: the age as a target only (70), the model judges the photo."
+  },
+  {
+   "era": "cabinet-card",
+   "who": "woman",
+   "age": 50,
+   "retry": true,
+   "test": "Refresh: the age as a target only (50), the model judges the photo."
+  },
+  {
+   "era": "red-sun-shore",
+   "who": "woman",
+   "age": 90,
+   "retry": true,
+   "test": "Refresh: the age as a target only (90), the model judges the photo."
+  },
+  {
+   "era": "northern-oil",
+   "who": "man",
+   "age": 60,
+   "retry": true,
+   "test": "Refresh: the age as a target only (60), the model judges the photo."
+  },
+  {
+   "era": "platinum-print",
+   "who": "man",
+   "age": 80,
+   "retry": true,
+   "test": "Refresh: the age as a target only (80), the model judges the photo."
+  },
+  {
+   "era": "film-sim",
+   "who": "man",
+   "age": 45,
+   "retry": true,
+   "test": "Refresh: the age as a target only (45), the model judges the photo."
+  }
+ ]
+}

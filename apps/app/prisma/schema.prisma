@@ -1,0 +1,603 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "linux-musl-arm64-openssl-3.0.x", "linux-musl-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Auth (NextAuth v4 + PrismaAdapter) ───
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  credits       Int       @default(0)
+  platform      String    @default("web") // where the account was created: web | ios | android | api
+  blockedAt     DateTime? // set by an admin: no sign-in to the app, no new jobs, no codes
+  createdAt     DateTime  @default(now())
+  // Terms + Content Policy version shown on the sign-in page when the account was created ("By continuing, you agree…").
+  termsVersion    String?
+  termsAcceptedAt DateTime?
+  // Set by an admin for one account; null means the general number from the pricing settings.
+  freeImagesPerDay  Int?
+  // "Sign out everywhere": a session started before this moment no longer counts.
+  sessionsValidFrom DateTime?
+  // Contextual onboarding: the tips this account has dismissed (ids from lib/hints.ts), shared by web and mobile.
+  hintsSeen         String[]  @default([])
+  // Profile (#T1482): the nickname a person picks, shown with what they share, and their picture choice.
+  nickname         String?
+  useGooglePicture Boolean @default(true) // false: the letter, even when Google gave a picture
+  showOnShares     Boolean @default(true) // nickname and picture on their public links; nothing shows without a nickname
+
+  notes       AdminNote[]
+  accounts    Account[]
+  sessions    Session[]
+  generations Generation[]
+  ledger      CreditEntry[]
+  creditLots  CreditLot[]
+  uploads     Upload[]
+  redemptions PromoRedemption[]
+  purchases   Purchase[]
+  ips         UserIp[]
+  likes       Like[]
+}
+
+// Images the user uploads as inputs (photo to animate, end frame, ingredients, face for talking).
+model Upload {
+  id        String   @id @default(cuid())
+  userId    String
+  fileName  String // in MEDIA_DIR
+  mime      String
+  bytes     Int
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+
+  @@index([fileName])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ─── Credits: balance on User, every change in the ledger ───
+
+enum CreditReason {
+  SIGNUP_BONUS
+  GENERATION
+  REFUND
+  PURCHASE
+  ADMIN
+  PROMO
+  AD_REWARD // Collect Stardust: a rewarded ad watched (AdMob SSV or the dev stub)
+  EXPIRY
+  PAYMENT_REVERSAL // a refunded or disputed Stripe payment took its credits back
+}
+
+model CreditEntry {
+  id           String       @id @default(cuid())
+  userId       String
+  amount       Int // + credit, - debit
+  balanceAfter Int
+  reason       CreditReason
+  generationId String?
+  note         String?
+  createdAt    DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+// ─── Generations ───
+
+enum GenerationStatus {
+  QUEUED // submitted to deAPI, waiting for a worker
+  PROCESSING
+  SAVING // done at deAPI, copying the file to our storage
+  DONE
+  FAILED
+}
+
+model Generation {
+  id            String           @id @default(cuid())
+  userId        String
+  kind          String           @default("text-to-video") // image | text-to-video | image-to-video | reference-to-video | talking | upscale
+  sourceId      String? // image-to-video: the image generation it animates
+  effect        String? // effect id from src/lib/effects.ts — prompt is then the subject only
+  inputs        Json? // { first?, last?, refs?: [{uploadId, role}], script?, voice?, scenes?: string[], upscaler? } — file names resolved server-side
+  scenes        Int              @default(1)
+  parentId      String? // upscale: the generation it upscales
+  stage         String? // multi-step jobs: talking = "voice" → "video"
+  free          Boolean          @default(false) // nothing charged to the balance (the daily free Stardust covered it)
+  freeCredits   Int              @default(0) // the part paid from the daily free Stardust; `credits` is the part debited from the balance
+  platform      String           @default("web") // where it was started: web | ios | android | api (MCP)
+  prompt        String           @db.Text // what the user typed
+  finalPrompt   String?          @db.Text // what we sent (after the booster)
+  preset        String // "image" | "fast" | "premium"
+  model         String // deAPI slug
+  aspect        String // "9:16" | "16:9" | "1:1"
+  seconds       Int
+  width         Int
+  height        Int
+  frames        Int              @default(0) // 0 for images
+  fps           Int              @default(0)
+  credits       Int
+  costUsd       Float // what the job cost us at the platform: the quote, until the platform reports what it billed (lib/realCost.ts)
+  quotedUsd     Float? // the quote the price was made from, kept once costUsd holds the billed amount
+  costFinal     Boolean          @default(false) // costUsd is what the platform billed for good; external models settle a while after the job
+  costAt        DateTime? // when the platform last told us what the job cost
+  status        GenerationStatus @default(QUEUED)
+  progress      Float            @default(0)
+  requestId     String?          @unique // deAPI job id
+  resultPath    String? // file name in MEDIA_DIR
+  posterPath    String? // videos: first-frame JPG for grids
+  previewPath   String? // videos: small silent MP4 played on hover
+  error         String?
+  lastPolledAt  DateTime?
+  createdAt     DateTime         @default(now())
+  finishedAt    DateTime?
+  // Public link /s/<shareId>. Stop sharing clears it, so an old link never comes back.
+  shareId        String?   @unique
+  sharedAt       DateTime?
+  shareViews     Int       @default(0)
+  shareBlockedAt DateTime? // an admin turned the link off: the owner cannot share it again
+  provider       String    @default("deapi") // the platform that runs the job
+  removedAt      DateTime? // taken down by an admin: the files are gone and the owner no longer sees it
+  removedBy      String? // admin email
+  retryOf        String? // an admin ran this again at our cost: the job it repeats
+  // Explore (#T1553): a shared creation whose owner chose Public is listed on /explore and search engines may index
+  // its page. Link only (listedAt null) is what every link was before: off TimeGennie's pages, never indexed.
+  listedAt         DateTime? // Public since
+  exploreBlockedAt DateTime? // staff took it off Explore: the link still works, the owner can't make it Public again
+  likeCount        Int       @default(0) // hearts: the number of its rows in Like, kept here for sorting
+  // Made from a picture somebody uploaded, or from something that was (a photo of a person, most likely): sharing
+  // offers it as Link only first. Set once, when the job is created (lib/explore.ts).
+  fromPhoto        Boolean   @default(false)
+  // Posted by TimeGennie itself (Patryk 12.11: "dodaj jako TimeGennie"): its maker is shown as TimeGennie, its page has a title
+  // of its own and shows the words that made it (they are ours). Only a job staff ran can be one, and only a command
+  // on the server makes it so (scripts/explore-post.mjs). Ending the link clears both.
+  official         Boolean   @default(false)
+  publicTitle      String?
+
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reports ShareReport[]
+  likes   Like[]
+
+  @@index([userId, createdAt])
+  @@index([userId, kind, free, createdAt])
+  @@index([status])
+  @@index([createdAt, platform])
+  @@index([sharedAt]) // the Constellation feed: public items newest first
+  @@index([costFinal, finishedAt])
+  @@index([listedAt])
+  @@index([likeCount, listedAt])
+}
+
+// A heart on a shared creation (#T1553): one per account. People see only the total (Generation.likeCount); who liked
+// what is the account's own list. Goes with the account, with the creation, and when its owner stops sharing.
+model Like {
+  userId       String
+  generationId String
+  createdAt    DateTime @default(now())
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  generation Generation @relation(fields: [generationId], references: [id], onDelete: Cascade)
+
+  @@id([userId, generationId])
+  @@index([generationId])
+  @@index([userId, createdAt])
+}
+
+// ─── OAuth for the MCP server (Claude, ChatGPT connect with one URL) ───
+// Clients register themselves (DCR); codes and tokens are stored as SHA-256 hashes, never in clear.
+
+model OAuthClient {
+  id           String   @id @default(cuid())
+  name         String
+  redirectUris String[]
+  createdAt    DateTime @default(now())
+}
+
+model OAuthCode {
+  codeHash      String   @id
+  clientId      String
+  userId        String
+  redirectUri   String
+  codeChallenge String
+  expiresAt     DateTime
+  usedAt        DateTime?
+}
+
+model OAuthToken {
+  tokenHash String    @id
+  kind      String // "access" | "refresh"
+  clientId  String
+  userId    String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+// ─── Characters & places: saved GPT Image 2 pictures reused as references in every scene ───
+
+model CastItem {
+  id           String   @id @default(cuid())
+  userId       String
+  kind         String // "character" | "place"
+  name         String
+  description  String   @db.Text
+  fileName     String // in MEDIA_DIR (the finished image of the generation that made it)
+  generationId String?  @unique
+  createdAt    DateTime @default(now())
+
+  @@index([userId, kind, createdAt])
+}
+
+// ─── Promo codes: a campaign holds the reward, its codes are what people type ───
+// "3 codes of $10" = one campaign with 3 single-use codes; "TIMEGENNIE10 for 500 people" = one code with maxUses 500.
+// One redemption per account per campaign (so nobody stacks the batch). Discount campaigns wait for Stripe checkout.
+
+model PromoCampaign {
+  id              String    @id @default(cuid())
+  name            String
+  kind            String // "credits" (added to the balance now) | "discount" (off a top-up, applied at checkout)
+  credits         Int? // kind=credits: 1 credit = $0.01
+  percentOff      Int? // kind=discount
+  newAccountsOnly Boolean   @default(false) // only accounts created after the campaign
+  expiresAt       DateTime?
+  disabledAt      DateTime?
+  createdBy       String // admin email
+  createdAt       DateTime  @default(now())
+
+  codes       PromoCode[]
+  redemptions PromoRedemption[]
+}
+
+model PromoCode {
+  id         String    @id @default(cuid())
+  code       String    @unique // normalized: upper case, no spaces or dashes
+  campaignId String
+  maxUses    Int? // null = unlimited (still one per account)
+  uses       Int       @default(0)
+  disabledAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  campaign    PromoCampaign     @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  redemptions PromoRedemption[]
+
+  @@index([campaignId])
+}
+
+model PromoRedemption {
+  id         String   @id @default(cuid())
+  codeId     String
+  campaignId String
+  userId     String
+  credits    Int
+  createdAt  DateTime @default(now())
+
+  code     PromoCode     @relation(fields: [codeId], references: [id], onDelete: Cascade)
+  campaign PromoCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, userId])
+  @@index([userId])
+}
+
+// Every admin action (credits, blocks, codes): who, what, on what.
+model AdminLog {
+  id         String   @id @default(cuid())
+  adminEmail String
+  action     String // e.g. "credits.adjust", "user.block", "promo.create"
+  target     String? // user id, campaign id…
+  data       Json?
+  actor      String   @default("panel") // "panel" | "key"
+  keyId      String? // the API key that did it
+  ip         String?
+  reason     String?
+  before     Json?
+  after      Json?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([action, createdAt])
+  @@index([target, createdAt])
+}
+
+// The second factor of one admin: a code from an authenticator app. The secret is encrypted with a key derived from
+// NEXTAUTH_SECRET, so a copy of the database alone can't produce codes. Set up and reset only by a command on the server
+// (scripts/admin-2fa.mjs), never by email: whoever took over the mailbox would set their own.
+model AdminTotp {
+  email       String    @id // lower case
+  secretEnc   String
+  lastStep    Int       @default(0) // a code works once
+  failures    Int       @default(0)
+  lockedUntil DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+// A staff note on one account: what was already agreed with this person. Goes with the account.
+// The IP addresses an account was used from, for staff (Privacy Policy, sections 2, 3 and 10): noted at sign-in and
+// while the app is open, deleted 12 months after an address was last seen (lib/retention.ts) and with the account.
+model UserIp {
+  id          String   @id @default(cuid())
+  userId      String
+  ip          String
+  firstSeenAt DateTime @default(now())
+  lastSeenAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, ip])
+  @@index([ip])
+  @@index([lastSeenAt])
+}
+
+model AdminNote {
+  id        String   @id @default(cuid())
+  userId    String
+  text      String   @db.Text
+  author    String // admin email
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+// Keys for /api/admin/v1. Only the SHA-256 of a key is stored, like the connector tokens.
+model AdminApiKey {
+  id         String    @id @default(cuid())
+  name       String
+  prefix     String // the start of the key, so a list can tell keys apart
+  keyHash    String    @unique
+  scopes     String[]
+  ipAllow    String[] // single addresses or narrow ranges; a key without a list does not exist
+  ownerEmail String // the key dies when this address leaves ADMIN_EMAILS
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  revokedBy  String?
+  lastUsedAt DateTime?
+  lastUsedIp String?
+  createdAt  DateTime  @default(now())
+
+  @@index([createdAt])
+}
+
+// A repeated write with the same Idempotency-Key gets the first answer back instead of running twice.
+model AdminIdempotency {
+  keyId     String
+  idemKey   String
+  bodyHash  String
+  status    Int      @default(0) // 0 while the first call is still running
+  response  Json?
+  createdAt DateTime @default(now())
+
+  @@id([keyId, idemKey])
+  @@index([createdAt])
+}
+
+// What a platform offers, read from its API. A model that disappears keeps its row, with goneAt set.
+model ProviderModel {
+  provider    String
+  slug        String
+  name        String
+  types       String[]
+  status      String?
+  limits      Json?
+  defaults    Json?
+  features    Json?
+  firstSeenAt DateTime  @default(now())
+  lastSeenAt  DateTime  @default(now())
+  goneAt      DateTime?
+
+  @@id([provider, slug])
+}
+
+// Models and prices: one open draft, then published versions. With no live row the defaults in the code apply.
+model ConfigRevision {
+  id          String    @id @default(cuid())
+  kind        String // "models" | "pricing"
+  status      String // "draft" | "live" | "old" | "discarded"
+  data        Json
+  note        String?
+  basedOn     String? // the live version this draft started from
+  createdBy   String
+  createdAt   DateTime  @default(now())
+  publishedBy String?
+  publishedAt DateTime?
+
+  @@index([kind, status, createdAt])
+}
+
+// Reports from people watching a public link (EU DSA notice and action). Reviewed in /admin/reports.
+model ShareReport {
+  id           String    @id @default(cuid())
+  generationId String
+  reason       String // lib/reportReasons.ts: minor | sexual | violence | hate | person | deceptive | copyright | illegal | spam | other
+  details      String?   @db.Text
+  email        String? // only if the reporter wants an answer
+  name         String? // optional (DSA art. 16(2)(c)); not needed for child sexual abuse reports
+  goodFaith    Boolean   @default(false) // reporter ticked "I believe in good faith this report is accurate and complete"
+  ipHash       String? // SHA-256 of IP + secret, to limit repeat reports; never the IP itself
+  createdAt    DateTime  @default(now())
+  resolvedAt   DateTime?
+  resolvedBy   String? // admin email
+  resolution   String? // "dismissed" | "disabled"
+
+  generation Generation @relation(fields: [generationId], references: [id], onDelete: Cascade)
+
+  @@index([resolvedAt, createdAt])
+  @@index([generationId])
+  @@index([ipHash, createdAt])
+}
+
+// Effects paused by an admin (a model misbehaves, a prompt looks bad). No row = live.
+model EffectSetting {
+  id       String   @id // effect id from src/lib/effects.ts
+  pausedAt DateTime @default(now())
+  pausedBy String
+  note     String?
+}
+
+// One grant of credits with its own expiry (Terms §7). User.credits is always the sum of `remaining`.
+model CreditLot {
+  id             String    @id @default(cuid())
+  userId         String
+  source         String // PURCHASE | BONUS | PROMO | ADMIN | SIGNUP | REFUND
+  amount         Int
+  remaining      Int
+  expiresAt      DateTime
+  reminderSentAt DateTime?
+  purchaseId     String? // PURCHASE and BONUS lots: the payment that bought them
+  createdAt      DateTime  @default(now())
+
+  user User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  uses CreditLotUse[]
+
+  @@index([userId, remaining])
+  @@index([expiresAt, remaining])
+  @@index([purchaseId])
+}
+
+// Which lots paid for a job, so a refund returns credits to the same lots.
+model CreditLotUse {
+  id           String @id @default(cuid())
+  lotId        String
+  generationId String
+  amount       Int
+
+  lot CreditLot @relation(fields: [lotId], references: [id], onDelete: Cascade)
+
+  @@index([generationId])
+}
+
+// One Stripe Checkout payment. Outlives the account for accounting, so the user link goes null instead of cascading.
+model Purchase {
+  id               String    @id @default(cuid())
+  userId           String?
+  mode             String // test | live: the STRIPE_MODE it was made in
+  status           String    @default("CREATED") // CREATED | PROCESSING (slow payment) | PAID | FAILED | REFUNDED (in full)
+  pick             String // starter | popular | value | custom
+  priceCents       Int // what the buyer pays, VAT included when VAT applies
+  paidCredits      Int
+  bonusCredits     Int
+  stripeSessionId  String?   @unique
+  paymentIntentId  String?   @unique
+  taxCents         Int? // VAT inside the price, from Stripe Tax
+  country          String? // billing country
+  // Terms §10: the buyer's request for immediate delivery and loss of the right of withdrawal, as ticked.
+  withdrawalAckAt  DateTime
+  withdrawalText   String    @db.Text
+  termsVersion     String
+  termsConsentAt   DateTime? // ticked the Terms box on Stripe's page
+  paidAt           DateTime?
+  creditsExpireAt  DateTime?
+  receiptSentAt    DateTime?
+  refundedCents    Int       @default(0) // running total from Stripe
+  removedCredits   Int       @default(0) // credits this purchase owes back, already settled; more than were taken if they had been spent
+  disputedAt       DateTime?
+  disputeClearedAt DateTime? // staff allowed purchases again
+  createdAt        DateTime  @default(now())
+  // Documents (lib/invoices.ts). Stripe issues the invoice a few seconds after the payment, so these fill in after it.
+  invoiceWanted    Boolean   @default(false) // Checkout was asked for an invoice; payments before 10.11.2026 have only Stripe's receipt
+  invoiceId        String?   @unique
+  invoiceNumber    String? // Stripe's number, continuous across the account
+  chargeId         String? // the receipt hangs on the charge
+  cardBrand        String? // visa, mastercard … or null for other ways to pay
+  cardLast4        String?
+  payMethod        String? // card, link, revolut_pay …
+  businessName     String? // "purchasing as a business" on Stripe's page
+  taxId            String? // the buyer's VAT number as typed, e.g. PL1234567890
+  taxIdType        String? // eu_vat, gb_vat …
+  taxExempt        String? // none | reverse (EU business: reverse charge, no VAT) | exempt
+  creditedCents    Int       @default(0) // credit notes issued against the invoice, the sum of creditNotes
+  docsCheckedAt    DateTime? // last time Stripe was asked for the above
+
+  user        User?                @relation(fields: [userId], references: [id], onDelete: SetNull)
+  creditNotes PurchaseCreditNote[]
+
+  @@index([userId, createdAt])
+  @@index([status, paidAt])
+}
+
+/// A correction to a purchase's invoice, one per refund (lib/invoices.ts). Kept like the purchase: tax records.
+model PurchaseCreditNote {
+  id          String   @id // Stripe cn_…
+  purchaseId  String
+  number      String
+  amountCents Int // VAT included, like the price
+  taxCents    Int      @default(0)
+  refundId    String? // the refund it documents
+  createdAt   DateTime // when Stripe issued it
+
+  purchase Purchase @relation(fields: [purchaseId], references: [id], onDelete: Cascade)
+
+  @@index([purchaseId])
+}
+
+/// How many emails of each kind went out per day (Admin → Emails, lib/email/stats.ts). Counts only, no addresses.
+model EmailStat {
+  kind         String // lib/email/kinds.ts: sign-in, purchase …
+  day          DateTime  @db.Date // UTC
+  sent         Int       @default(0)
+  failed       Int       @default(0)
+  lastSentAt   DateTime?
+  lastFailedAt DateTime?
+
+  @@id([kind, day])
+}
+
+// The daily price watch (lib/priceWatch.ts): one row a day with what the platform lists and charges, what that makes in
+// credits here, and what changed since the day before. No personal data: models, prices and sums per model.
+model PriceWatch {
+  day       DateTime @id @db.Date // UTC
+  takenAt   DateTime @default(now())
+  trigger   String   @default("daily") // daily | the admin or key that asked for it
+  data      Json // WatchData: models, lines, billed, room
+  flags     Json // WatchFlag[]: what needs a look, and what changed
+  alarms    Int      @default(0)
+  warnings  Int      @default(0)
+  changes   Int      @default(0) // flags that were not there the day before
+}

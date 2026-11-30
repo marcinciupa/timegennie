@@ -1,0 +1,1 @@
+{ "$comment": "Round 28 (30.11.2026): New Year one demo first (DEMOS=1 rule): the millennium midnight on the 2000 digicam.", "round": 28, "items": [ { "era": "megapixel-digicam", "preset": "megapixel-digicam-midnight", "tile": true, "test": "Millennium midnight: fireworks, party glasses, no text, nobody else." } ] }

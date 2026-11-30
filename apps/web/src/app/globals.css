@@ -1,0 +1,573 @@
+@import "tailwindcss";
+/* Tokens come from design-system/ (generated theme.css). Edit design-system/tokens, then `npm run sync`. */
+@import "./theme.css";
+
+/* Patryk's heart colour for likes (Explore, 12.11.2026). Not in the design system yet: Marcin decides whether it
+   becomes a token in design-system/tokens; until then it lives here so the hearts keep their colour. */
+@theme {
+  --color-heart: #ff5d7a;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 35%, transparent);
+}
+
+
+/* No focus rings anywhere (decided 05.11.2026): the browser default drew a white box on inputs. */
+:focus,
+:focus-visible {
+  outline: none;
+}
+
+/* Buttons (the starter's): one set of metrics, two sizes, both rounded rectangles.
+   Small (default): 32 px tall, 14 px text, 18 px icon, 8 px to the text, 16 px sides, radius 12.
+   Large (.btn-lg): 48 px tall, 16 px text, 22 px icon, 8 px to the text, 24 px sides, radius 16.
+   Spacing scale (09.11.2026): 2, 4, 8, 12, 16, 24, 32, 48, 64, 96, nothing in between.
+   Icon-only (.btn-icon): a 32 px square. Call sites add only layout (w-full, mt-*), never px/py/text-*. */
+.btn-primary,
+.btn-ghost,
+.btn-light,
+.btn-gold,
+.btn-wish {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+}
+:is(.btn-primary, .btn-ghost, .btn-light, .btn-gold, .btn-wish) > svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.btn-lg {
+  min-height: 48px;
+  padding: 0 24px;
+  gap: 8px;
+  font-size: 16px;
+  border-radius: var(--radius-lg);
+}
+.btn-lg > svg {
+  width: 22px;
+  height: 22px;
+}
+.btn-icon {
+  width: 32px;
+  padding: 0;
+}
+
+/* The starter's main button: a plain solid fill in the cta color with dark ink. Each app draws its own (family rule:
+   every design system clearly its own; Genniefer's is a glowing rounded key, GennieCut's a shop sign). */
+.btn-primary {
+  background: var(--color-cta);
+  color: var(--color-accent-ink);
+  transition: filter 0.12s ease, transform 0.12s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-primary:disabled {
+  background: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+  filter: none;
+  cursor: not-allowed;
+}
+
+/* No outlines on buttons, only the currency ones keep theirs: ghost is a filled raised surface. */
+.btn-ghost {
+  background: var(--color-raised);
+  color: var(--color-ink);
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+/* Pill variant for badges and the currency chip (design system: currency badge = pill). */
+.btn-pill {
+  border-radius: 999px;
+}
+.btn-ghost:hover {
+  background: color-mix(in srgb, var(--color-raised) 80%, white 6%);
+}
+.btn-ghost:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+/* Top bar action: light fill, so the gradient stays unique to the main action on the page. */
+.btn-light {
+  background: var(--color-ink);
+  color: var(--color-bg);
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+.btn-light:hover {
+  background: #fff;
+}
+.btn-light:active {
+  transform: translateY(1px);
+}
+
+/* Links in the top bars. The page you are on takes the accent. */
+/* Links in the top bar: the app header's tabs (small button metrics: 32 px, 14 px semibold, 14 px sides, radius 12).
+   The page you are on takes the brand tint, as the active tab in the app. */
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 0 16px;
+  white-space: nowrap;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--color-muted);
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.nav-link:hover {
+  background: color-mix(in srgb, var(--color-raised) 60%, transparent);
+  color: var(--color-ink);
+}
+.nav-link[aria-current="page"] {
+  background: var(--color-select);
+  color: var(--color-select-ink);
+}
+
+/* Media tile: no frame around the picture. A hairline is drawn above it and takes the accent on hover. */
+.tile {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-raised);
+}
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  pointer-events: none;
+  transition: box-shadow 0.12s ease;
+}
+.tile:hover::after {
+  box-shadow: inset 0 0 0 1.5px var(--color-accent);
+}
+
+/* Label on top of a picture: stays readable on any frame without competing with it. */
+.chip-media {
+  border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, 0.55);
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+  backdrop-filter: blur(6px);
+}
+
+/* A label and its text field read as one box; the whole box answers focus. */
+.field {
+  border: 1px solid var(--color-line-strong);
+  border-radius: 16px;
+  background: var(--color-bg);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.field:focus-within {
+  border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+.field textarea:focus {
+  box-shadow: none;
+}
+.field textarea:focus-visible {
+  outline: none;
+}
+
+/* Headlines in Instrument Serif, which has one weight (400): never a faked bold. Size carries them. */
+h1 {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+h2 {
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+/* Titles in the title font (--font-display: the app's --font-title, else the text font). */
+h1,
+h2 {
+  font-family: var(--font-display);
+  /* the title font has one weight: a font-semibold on a shared page must not fake a bold */
+  font-synthesis-weight: none;
+  line-height: 1.15;
+}
+/* the footer's small column headings stay in the text font */
+footer h2 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* A video takes the focus when its dialog opens, and the ring showed as a stray blue line beside it. */
+dialog video:focus-visible {
+  outline: none;
+}
+
+/* Text fields: a soft ring in the accent, so the field you are typing in is obvious. */
+textarea:focus,
+select:focus,
+input:not([type="checkbox"]):not([type="radio"]):focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent);
+}
+
+/* Segmented control */
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  gap: 2px;
+  border-radius: 999px;
+  background: var(--color-low);
+  border: 1px solid var(--color-line);
+}
+.seg > button,
+.seg > a {
+  border-radius: 999px;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.seg > button:hover,
+.seg > a:hover {
+  color: var(--color-ink);
+}
+.seg > button[aria-pressed="true"],
+.seg > a[aria-current="page"] {
+  background: color-mix(in srgb, var(--color-accent) 14%, var(--color-raised));
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+
+/* The Stage frame — the one bold element. */
+.stage-frame {
+  position: relative;
+  border-radius: 24px;
+  background: var(--color-panel);
+}
+.stage-frame::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 25px;
+  padding: 1px;
+  background: var(--gradient);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.stage-frame[data-busy="true"]::before {
+  opacity: 1;
+  background: conic-gradient(from var(--sweep, 0deg), #d2f000, #eeff2e, #faff8a, transparent 60%, #d2f000);
+  animation: sweep 2.4s linear infinite;
+}
+.stage-glow {
+  box-shadow:
+    0 30px 80px -30px rgba(255, 179, 219, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.02);
+}
+
+@property --sweep {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes sweep {
+  to {
+    --sweep: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-frame[data-busy="true"]::before {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+/* ScrollRow: fade the edge where more cards wait (data-more is set by the component). */
+.fade-row {
+  --fade-l: 0px;
+  --fade-r: 0px;
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent);
+}
+.fade-row[data-more~="left"] {
+  --fade-l: 48px;
+}
+.fade-row[data-more~="right"] {
+  --fade-r: 88px;
+}
+
+/* Page atmosphere: close to black, with a faint glow in the logo colors at the top.
+   A fixed layer behind everything, so it does not repaint on scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  /* the page pattern (theme.css --page-pattern; none in the starter), over the page color */
+  background: var(--page-pattern) 0 -32px / 128px 128px repeat, var(--page-middle);
+}
+/* the faint glow at the top, over the pattern */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(900px 520px at 12% -8%, var(--page-glow-a), transparent 65%),
+    radial-gradient(760px 460px at 92% -4%, var(--page-glow-b), transparent 65%);
+}
+
+/* html carries the base color; body stays transparent so the atmosphere layer shows. */
+body {
+  background: transparent;
+}
+
+/* Legal documents (/terms, /privacy, /cookies, /content-policy) — long-form text, rendered by src/legal/markdown.tsx. */
+.legal-prose {
+  color: color-mix(in srgb, var(--color-ink) 88%, var(--color-muted));
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.legal-prose > * + * {
+  margin-top: 1rem;
+}
+.legal-prose h2 {
+  margin-top: 3rem;
+  scroll-margin-top: 5rem;
+  font-size: 1.5rem;
+  line-height: 1.3;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.legal-prose h2 .anchor {
+  color: inherit;
+  text-decoration: none;
+}
+.legal-prose h3 {
+  margin-top: 2rem;
+  scroll-margin-top: 5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+.legal-prose strong {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+.legal-prose a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+.legal-prose a:hover {
+  color: var(--color-accent);
+}
+.legal-prose ul,
+.legal-prose ol {
+  padding-left: 1.4rem;
+}
+.legal-prose ul {
+  list-style: disc;
+}
+.legal-prose ol {
+  list-style: decimal;
+}
+.legal-prose li + li {
+  margin-top: 0.4rem;
+}
+.legal-prose li::marker {
+  color: var(--color-faint);
+}
+.legal-prose code {
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-xs);
+  background: var(--color-raised);
+  border: 1px solid var(--color-line);
+}
+.legal-prose .callout {
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, var(--color-line));
+  background: color-mix(in srgb, var(--color-accent) 7%, var(--color-panel));
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+}
+.legal-prose .callout p + p {
+  margin-top: 0.6rem;
+}
+.legal-prose .table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+.legal-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.legal-prose th {
+  text-align: left;
+  font-weight: 700;
+  color: var(--color-ink);
+  background: var(--color-panel);
+}
+.legal-prose th,
+.legal-prose td {
+  padding: 0.6rem 0.85rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-line);
+}
+.legal-prose tr:last-child td {
+  border-bottom: 0;
+}
+
+/* The open clip's backdrop (components/ClipView.tsx) comes in softly. Same as in the app's globals.css. */
+@keyframes clip-backdrop {
+  from { opacity: 0; }
+}
+.clip-backdrop {
+  animation: clip-backdrop 0.6s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .clip-backdrop { animation: none; }
+}
+
+/* The phone's clip view (components/ClipView.tsx): "Swipe up for the next one" rises twice and stays, until the first swipe. */
+@keyframes feed-hint {
+  0%, 100% { transform: translateY(0); opacity: 0.95; }
+  50% { transform: translateY(-14px); opacity: 1; }
+}
+.feed-hint {
+  animation: feed-hint 1.4s ease-in-out 2;
+}
+@media (prefers-reduced-motion: reduce) {
+  .feed-hint { animation: none; }
+}
+
+/* A heart as it is given: it swells past its size and settles. Answering the tap, so it runs once. */
+@keyframes heart-on {
+  0% { transform: scale(0.6); }
+  55% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+.heart-on {
+  animation: heart-on 0.32s cubic-bezier(0.3, 1.4, 0.5, 1);
+  transform-origin: 50% 60%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .heart-on { animation: none; }
+}
+
+/* TimeGennie's speech bubbles (Marcin, 23.11.2026): the tail is part of the bubble. One white shape with one shadow
+   (a drop-shadow over bubble and tail together, the same soft berry shadow as before), the tail a curved point
+   that grows out of the edge instead of a turned square sticking out. Used by TimeGennieSays, the hero, the Create
+   steps, a studio. Its point sits on the middle of what she says it to: below or above the bubble's middle,
+   or on the left side's middle. In a layer, so a utility (top-[..]) can still move a tail. */
+@layer components {
+  .say-bubble {
+    position: relative;
+    background: #fff;
+    filter: drop-shadow(0 10px 14px rgba(74, 5, 53, 0.3));
+  }
+  .say-tail {
+    position: absolute;
+    width: 22px;
+    height: 11px;
+    background: #fff;
+    clip-path: path("M0 0C6 0 8.6 9.4 11 10.8C13.4 9.4 16 0 22 0Z");
+    pointer-events: none;
+  }
+  .say-tail-bottom { top: calc(100% - 1px); left: 50%; transform: translateX(-50%); }
+  .say-tail-top { bottom: calc(100% - 1px); left: 50%; transform: translateX(-50%) rotate(180deg); }
+  /* turned a quarter: the 22 x 11 box stands 11 x 22, its point to the left, 1 px inside the bubble's edge */
+  .say-tail-left { top: 50%; left: -15.5px; transform: translateY(-50%) rotate(90deg); }
+}
+
+/* The currency (prices, packs): the palette's gold tint with dark ink. An app gives it its own look here. */
+.currency {
+  color: var(--color-accent-ink);
+  background-color: var(--color-gold);
+}
+.currency .text-ink, .currency .text-muted, .currency .text-gold, .currency .text-accent { color: var(--color-accent-ink); }
+.currency .text-muted { opacity: 0.75; }
+
+
+/* the campaign's backdrop (applamp rule: every campaign brings its backgrounds): on New Year's Eve's stage a few soft
+   gold and champagne bursts glow at the top of every page, over the page color and under everything else */
+.tg-season-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+/* Christmas's stage: soft evergreen and candle glows at the top, and a few cranberry lights, over the page color */
+.tg-season-christmas {
+  background:
+    radial-gradient(150px 110px at 12% 7%, rgba(239, 123, 126, 0.13), transparent 70%),
+    radial-gradient(120px 90px at 32% 13%, rgba(246, 231, 200, 0.10), transparent 70%),
+    radial-gradient(190px 130px at 80% 5%, rgba(246, 231, 200, 0.12), transparent 70%),
+    radial-gradient(110px 80px at 93% 15%, rgba(239, 123, 126, 0.10), transparent 70%),
+    radial-gradient(900px 300px at 50% -10%, rgba(29, 90, 63, 0.42), transparent 70%);
+}
+.tg-season-new-year {
+  background:
+    radial-gradient(160px 120px at 14% 6%, rgba(233, 196, 106, 0.16), transparent 70%),
+    radial-gradient(120px 90px at 30% 14%, rgba(246, 234, 200, 0.10), transparent 70%),
+    radial-gradient(200px 140px at 78% 4%, rgba(233, 196, 106, 0.14), transparent 70%),
+    radial-gradient(110px 80px at 92% 16%, rgba(246, 234, 200, 0.09), transparent 70%),
+    radial-gradient(900px 300px at 50% -10%, rgba(28, 42, 90, 0.45), transparent 70%);
+}
+
+/* The title face follows time (Marcin, 30.11.2026): the serif for the past and now, Saira Condensed for the future. The
+   timeline sets --font-title and --title-adjust as it moves (lib/timeTone.ts); a stop page sets them for its place.
+   The future face has no italic, so none is faked. */
+:root {
+  --font-title: var(--font-title-past);
+  --title-adjust: none;
+}
+h1,
+h2,
+.font-display,
+[class*="text-display"],
+[class*="text-hero-title"] {
+  font-size-adjust: var(--title-adjust);
+  font-synthesis-style: none;
+}

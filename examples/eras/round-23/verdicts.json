@@ -1,0 +1,402 @@
+{
+  "neoclassical-oil": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "rock-shelter": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "prism-drawing": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "first-light-plate": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "meiji-wanderer": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "frontier": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "quake-island-2013": {
+    "mark": "close",
+    "note": "A sign with letters."
+  },
+  "ring-elite": {
+    "mark": "close",
+    "note": "The exoskeleton harness again."
+  },
+  "court-miniature": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "film-sim/mono-grain": {
+    "mark": "close",
+    "note": "Strangers behind."
+  },
+  "hover-2015/hover-2015-roof": {
+    "mark": "close",
+    "note": "Chest pins and gadgets again."
+  },
+  "belle-2000/belle-2000-barber": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "belle-2000/belle-2000-sea": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "dual-camera/dual-snap": {
+    "mark": "close",
+    "note": "No face: the inset is the code job."
+  },
+  "green-ration-2022/green-ration-2022-queue": {
+    "mark": "close",
+    "note": "A crowd of strangers."
+  },
+  "amber-haze/amber-haze-rain": {
+    "mark": "close",
+    "note": "The hero coat again."
+  },
+  "amber-haze/amber-haze-room": {
+    "mark": "close",
+    "note": "The hero coat again."
+  },
+  "ember-parlor/ember-parlor-woods": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "frontier-park/frontier-park-lab": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "frontier-park/frontier-park-mesa": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "gesture-glass/gesture-glass-mall": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "gesture-glass/gesture-glass-motorway": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "afro-future/afro-future-savanna": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "quake-island-2013/quake-island-2013-boulevard": {
+    "mark": "close",
+    "note": "A sign with letters."
+  },
+  "afro-future/afro-future-hall": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "quake-island-2013/quake-island-2013-wall": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "quake-island-2013/quake-island-2013-surf": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "frozen-engineer/frozen-engineer-engine": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "frozen-engineer/frozen-engineer-under": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "contact-2010/contact-2010-port": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "push-button-sky/push-button-sky-kitchen": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "mars-drifter/mars-drifter-hangar": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "mars-drifter/mars-drifter-gate": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "studio-glamour/glamour-selenium": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "studio-glamour/glamour-lowkey": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "atomic-vault/atomic-vault-shelter": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "profile-angle/angle-glitter": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "profile-angle/angle-selective": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "red-mars-colony/red-mars-colony-surface": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "red-mars-colony/red-mars-colony-clinic": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "tube-city-2003/tube-city-2003-lab": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "tube-city-2003/tube-city-2003-river": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "orbit-scrapper/orbit-scrapper-yard": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "orbit-scrapper/orbit-scrapper-ring": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "white-orbit-2001/white-orbit-2001-wheel": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "white-orbit-2001/white-orbit-2001-briefing": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "gilded-utopia-2000/gilded-utopia-2000-boulevard": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "gilded-utopia-2000/gilded-utopia-2000-music": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "red-star-2000/red-star-2000-taiga": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "red-star-2000/red-star-2000-station": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "capsule-expo-2000/capsule-expo-2000-frame": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "capsule-expo-2000/capsule-expo-2000-plaza": {
+    "mark": "close",
+    "note": "A crowd behind."
+  },
+  "moonbase-1999/moonbase-1999-surface": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "moonbase-1999/moonbase-1999-pad": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "bay-mech-1999/bay-mech-1999-hangar": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "bay-mech-1999/bay-mech-1999-alley": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "memory-tapes-1999/memory-tapes-1999-club": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "memory-tapes-1999/memory-tapes-1999-roof": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "tower-block-sprawl/tower-block-sprawl-desert": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "tower-block-sprawl/tower-block-sprawl-hall": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "glass-roof-london/glass-roof-london-vanes": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "glass-roof-london/glass-roof-london-hall": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "walled-island-1997/walled-island-1997-wall": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "panorama-film/panorama-print": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "walled-island-1997/walled-island-1997-theater": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "green-gold-cafe/green-gold-cafe-grocer": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "green-gold-cafe/green-gold-cafe-steps": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "hue-scan/hue-scan-flat": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "hue-scan/hue-scan-bureau": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "used-future/used-future-cryo": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "used-future/used-future-engine": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "sunlight-pilot/sunlight-pilot-hangar": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "sunlight-pilot/sunlight-pilot-hull": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "neon-bay/neon-bay-causeway": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "neon-bay/neon-bay-club": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "telescreen-1984/telescreen-1984-ministry": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "telescreen-1984/telescreen-1984-street": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "flashlight/flashlight-den": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "flashlight/flashlight-arcade": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "ring-elite/ring-elite-ring": {
+    "mark": "close",
+    "note": "The exoskeleton harness again."
+  },
+  "ring-elite/ring-elite-ground": {
+    "mark": "close",
+    "note": "The exoskeleton harness again."
+  },
+  "glow-jungle/glow-jungle-peaks": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "glow-jungle/glow-jungle-station": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "skyways-1980/skyways-1980-ledge": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "skyways-1980/skyways-1980-lounge": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "star-officer/star-officer-promenade": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "star-officer/star-officer-colony": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "green-simulation/green-simulation-real": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "green-simulation/green-simulation-rooftop": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "silver-court/silver-court-beach": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "silver-court/silver-court-avenue": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "rocket-1970/rocket-1970-alien": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "rocket-1970/rocket-1970-field": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "pageant-capital/pageant-capital-coal": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "pageant-capital/pageant-capital-arena": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "candy-sky-traffic/candy-sky-traffic-capsule": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "candy-sky-traffic/candy-sky-traffic-liner": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "gel-light-frontier/gel-light-frontier-corridor": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "gel-light-frontier/gel-light-frontier-deck": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "dome-of-youth/dome-of-youth-ruin": {
+    "mark": "hit",
+    "note": "Reads right."
+  }
+}

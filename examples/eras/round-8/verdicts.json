@@ -1,0 +1,190 @@
+{
+  "gilded-augment": {
+    "mark": "hit",
+    "note": "Black and gold light, a composite jacket: the 2027 augment look."
+  },
+  "frost-train": {
+    "mark": "hit",
+    "note": "Frozen windows, a cramped carriage, furs."
+  },
+  "pastel-pacifist": {
+    "mark": "hit",
+    "note": "Soft pastel, rounded clean interior, polite calm."
+  },
+  "visor-stacks": {
+    "mark": "hit",
+    "note": "A visor up on the head, trailers stacked behind."
+  },
+  "gesture-glass": {
+    "mark": "hit",
+    "note": "A glass screen to gesture at, an eye scan ring."
+  },
+  "push-button-sky": {
+    "mark": "hit",
+    "note": "A home on stilts above the clouds, pop colors."
+  },
+  "orbit-scrapper": {
+    "mark": "hit",
+    "note": "A worn salvage cabin, Earth through the window."
+  },
+  "hue-scan": {
+    "mark": "hit",
+    "note": "Cel-shaded, a scanner frame reading him."
+  },
+  "wasteland-2287": {
+    "mark": "hit",
+    "note": "Goggles, scrap armor, ruined town and blank billboards."
+  },
+  "frontier-spacer": {
+    "mark": "hit",
+    "note": "A lived-in ship, a flight suit, a port window."
+  },
+  "bunker-habitat": {
+    "mark": "hit",
+    "note": "Jupiter behind a ring of habitats."
+  },
+  "melted-city": {
+    "mark": "hit",
+    "note": "Fused tree-like metal under a dome, violet smog."
+  },
+  "mythic-megacity": {
+    "mark": "hit",
+    "note": "An upside-down pyramid over dusty river steps."
+  },
+  "retro-3000": {
+    "mark": "hit",
+    "note": "Tube transit and bubble cars, mint and coral."
+  },
+  "admiral-portrait": {
+    "mark": "hit",
+    "note": "Black and silver dress uniform, a gilt state portrait."
+  },
+  "monastic-dawn": {
+    "mark": "hit",
+    "note": "An illuminated page, a candle, a rocket at the window."
+  },
+  "capital-world": {
+    "mark": "hit",
+    "note": "A world roofed in metal domes, a robe."
+  },
+  "old-sun-citadel": {
+    "mark": "hit",
+    "note": "Amber varnish, spires and a dim sun."
+  },
+  "night-redoubt": {
+    "mark": "hit",
+    "note": "A pyramid of lit windows on a dark plain, fires."
+  },
+  "pocket-universe": {
+    "mark": "hit",
+    "note": "A tiny field and a hut in a white sealed world."
+  },
+  "neptune-choir": {
+    "mark": "hit",
+    "note": "Aqua light and a halo of glass, a faint choir of shapes."
+  },
+  "firebird-rebirth": {
+    "mark": "hit",
+    "note": "Ink and wash, a bird of fire rising behind."
+  },
+  "last-continent": {
+    "mark": "hit",
+    "note": "A swollen red sun over ruins on ruins."
+  },
+  "farewell-orbit": {
+    "mark": "hit",
+    "note": "The swelling Sun beyond a station window, Earth below."
+  },
+  "red-star-twilight": {
+    "mark": "hit",
+    "note": "Dim red dusk and a vast ring on the horizon."
+  },
+  "wandering-world": {
+    "mark": "hit",
+    "note": "The face in drifting ice."
+  },
+  "proton-dusk": {
+    "mark": "hit",
+    "note": "The face as fading, cracking matter, still sharp."
+  },
+  "last-glow": {
+    "mark": "hit",
+    "note": "A face of faint blue points in black."
+  },
+  "porcelain-android": {
+    "mark": "close",
+    "note": "A glowing dot at the temple is the game's own mark: out of the prompt, the seam made clearly visible instead."
+  },
+  "ring-elite": {
+    "mark": "close",
+    "note": "The ring habitat is right, but the model strapped an exoskeleton on her (the film's hero, and the wrong class). Now loose linen and bare forearms."
+  },
+  "overgrown-android": {
+    "mark": "close",
+    "note": "The black outfit and forest city are right; the seam is missing for the third time. The seam belongs to a code overlay."
+  },
+  "hundred-divine-years": {
+    "mark": "close",
+    "note": "Came back as a golden idol in a lotus mandala: reads as a deity. Now the person as themselves, the lotus far behind. Needs Marcin's eye (religious tradition)."
+  },
+  "motorway-1960": {
+    "mark": "hit",
+    "note": "A hand-tinted fair card: streamline towers and highways."
+  },
+  "rocket-1970": {
+    "mark": "hit",
+    "note": "Silver crew suit, a porthole on a misty crystal world."
+  },
+  "skyways-1980": {
+    "mark": "hit",
+    "note": "Art deco towers and small planes, a silver-screen print."
+  },
+  "walled-island-1997": {
+    "mark": "hit",
+    "note": "A ruined avenue at night, barrel fires, a canvas jacket."
+  },
+  "bay-mech-1999": {
+    "mark": "hit",
+    "note": "Cel-shaded bay at dusk with giant cranes."
+  },
+  "memory-tapes-1999": {
+    "mark": "hit",
+    "note": "A net of sensors on the scalp, millennium-eve fireworks."
+  },
+  "gilded-utopia-2000": {
+    "mark": "hit",
+    "note": "A calm sepia hall of plants and columns."
+  },
+  "tube-city-2003": {
+    "mark": "hit",
+    "note": "Clean manga lines, tube highways and domes."
+  },
+  "contact-2010": {
+    "mark": "hit",
+    "note": "A worn cabin with Jupiter in the window."
+  },
+  "gameshow-2017": {
+    "mark": "hit",
+    "note": "Electric-blue contestant suit in a neon studio."
+  },
+  "arena-2018": {
+    "mark": "hit",
+    "note": "Studded leather and a helmet on a banked track."
+  },
+  "data-courier-2021": {
+    "mark": "hit",
+    "note": "An implant at the temple, wireframe data around the head."
+  },
+  "green-ration-2022": {
+    "mark": "hit",
+    "note": "Green haze and sleepers on the stairs (background, faceless)."
+  },
+  "bridge-portrait": {
+    "mark": "hit",
+    "note": "The refreshed prompt, same calm file photo."
+  },
+  "starless-dark": {
+    "mark": "close",
+    "note": "Just a face lit in black: nothing says a thinking machine alone after the last star. Prompt to sharpen."
+  }
+}

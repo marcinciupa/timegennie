@@ -1,0 +1,159 @@
+{
+ "$comment": "Round 19 (30.11.2026): first examples for every stop of the past as fiction portrays it that has none yet (Marcin: more past-fiction examples), on the second pair of sample people. Hits go straight onto the timeline.",
+ "round": 19,
+ "items": [
+  {
+   "era": "ember-valley",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "tinted-babylon",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "aegean-sun",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "hue-chapters",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "ochre-republic",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "nile-technicolor",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "dust-gold-empire",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "silla-gold",
+   "retry": true,
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "ash-fjord",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "saga-cel",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "steppe-sky",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "wind-pampas",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "rooftop-renaissance",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "candle-tudor",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "ink-dark-shogunate",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "frost-joseon",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "northern-frontier",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "mirror-palace",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "muted-palace-silk",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "candle-georgian",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "rose-shoujo",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "candy-regency",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "sun-scorched-duel",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "meiji-wanderer",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "drought-village",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "crimson-gothic",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "hanseong",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "haveli",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "maiden-voyage",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "jazz-lawn",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "lantern-court",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "pink-hotel",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "precinct-noir",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "drowned-deco",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "madison-smoke",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "silver-court",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "flashlight",
+   "test": "Reads as its source from the look alone, without its marks?"
+  },
+  {
+   "era": "green-gold-cafe",
+   "test": "Reads as its source from the look alone, without its marks?"
+  }
+ ]
+}

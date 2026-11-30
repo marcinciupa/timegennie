@@ -1,0 +1,30 @@
+{
+ "$comment": "Round 9 (30.11.2026): the round 8 close ones on prompts fixed from them, the same person.",
+ "round": 9,
+ "items": [
+  {
+   "era": "porcelain-android",
+   "who": "man",
+   "retry": true,
+   "test": "The game's temple light out, a clearly visible seam instead."
+  },
+  {
+   "era": "ring-elite",
+   "who": "woman",
+   "retry": true,
+   "test": "Loose linen and bare forearms: no exoskeleton."
+  },
+  {
+   "era": "hundred-divine-years",
+   "who": "man",
+   "retry": true,
+   "test": "The person as themselves, the lotus far behind: no idol."
+  },
+  {
+   "era": "starless-dark",
+   "who": "man",
+   "retry": true,
+   "test": "A thought inside a lonely thinking machine, threads of light."
+  }
+ ]
+}

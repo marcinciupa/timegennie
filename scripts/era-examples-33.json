@@ -1,0 +1,54 @@
+{
+  "$comment": "Round 33 (30.11.2026): Christmas, Every Christmas since 1890, one demo per preset.",
+  "round": 33,
+  "items": [
+    {
+      "era": "cabinet-card",
+      "preset": "cabinet-card-christmas",
+      "tile": true,
+      "test": "Christmas in the decade camera, nobody else, no text, no drink."
+    },
+    {
+      "era": "photo-postcard",
+      "preset": "photo-postcard-christmas",
+      "tile": true,
+      "test": "Christmas in the decade camera, nobody else, no text, no drink."
+    },
+    {
+      "era": "box-snapshot",
+      "preset": "box-snapshot-christmas",
+      "tile": true,
+      "test": "Christmas in the decade camera, nobody else, no text, no drink."
+    },
+    {
+      "era": "color-slide",
+      "preset": "color-slide-christmas",
+      "tile": true,
+      "test": "Christmas in the decade camera, nobody else, no text, no drink."
+    },
+    {
+      "era": "flashcube-square",
+      "preset": "flashcube-square-christmas",
+      "tile": true,
+      "test": "Christmas in the decade camera, nobody else, no text, no drink."
+    },
+    {
+      "era": "seventies-print",
+      "preset": "seventies-print-christmas",
+      "tile": true,
+      "test": "Christmas in the decade camera, nobody else, no text, no drink."
+    },
+    {
+      "era": "disposable",
+      "preset": "disposable-christmas",
+      "tile": true,
+      "test": "Christmas in the decade camera, nobody else, no text, no drink."
+    },
+    {
+      "era": "film-sim",
+      "preset": "film-sim-christmas",
+      "tile": true,
+      "test": "Christmas in the decade camera, nobody else, no text, no drink."
+    }
+  ]
+}

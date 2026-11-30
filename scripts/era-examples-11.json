@@ -1,0 +1,7 @@
+{
+  "$comment": "Round 11 (30.11.2026), a check only (not for the panel): another place now replaces the era's own background. Marcin's try with the badlands preset came back as a wet desert with neon signs.",
+  "round": 11,
+  "items": [
+    { "era": "street-chrome", "who": "woman", "preset": "street-chrome-desert", "age": 55, "test": "The badlands preset at 55, as in Marcin's try: a dry desert dusk instead of the wet alley." }
+  ]
+}

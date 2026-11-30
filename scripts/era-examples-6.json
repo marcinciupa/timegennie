@@ -1,0 +1,55 @@
+{
+  "$comment": "Round 6 (30.11.2026): the round 4 close ones and the miss, on the prompts fixed from them, the same person as in round 4.",
+  "round": 6,
+  "items": [
+    {
+      "era": "sfumato-oil",
+      "who": "man",
+      "retry": true,
+      "test": "Head and shoulders on a dark ground: technique without the famous layout."
+    },
+    {
+      "era": "black-figure",
+      "who": "man",
+      "source": "profile",
+      "retry": true,
+      "test": "From the real profile: a glaze silhouette that is him."
+    },
+    {
+      "era": "harbor-cyborg",
+      "who": "man",
+      "retry": true,
+      "test": "A clearly visible seam down the neck and a port behind the ear."
+    },
+    {
+      "era": "overgrown-android",
+      "who": "man",
+      "retry": true,
+      "test": "A clearly visible seam along the jaw."
+    },
+    {
+      "era": "scrapyard-cyborg",
+      "who": "woman",
+      "retry": true,
+      "test": "The steel forearm raised into the frame."
+    },
+    {
+      "era": "biker-capital-2019",
+      "who": "woman",
+      "retry": true,
+      "test": "An olive nylon jacket, hands out of the picture."
+    },
+    {
+      "era": "profile-angle",
+      "who": "man",
+      "retry": true,
+      "test": "Steeply from above: a large forehead, a small chin."
+    },
+    {
+      "era": "toy-camera",
+      "who": "woman",
+      "retry": true,
+      "test": "Strongly cross-processed, yellow skin, a light leak."
+    }
+  ]
+}

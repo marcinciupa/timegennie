@@ -1,0 +1,16 @@
+[
+  {
+    "era": "street-chrome",
+    "who": "woman",
+    "preset": "street-chrome-desert",
+    "age": 55,
+    "test": "The badlands preset at 55, as in Marcin's try: a dry desert dusk instead of the wet alley.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street-tech portrait: harsh acid-yellow key light on one side of the face, cyan rim light on the other, a gritty wet alley of stained concrete behind with magenta glow far back, small polished chrome inlays at the temple and down the side of the neck with thin glowing seams, the jawline left as it is, a cropped techwear jacket, a streak of neon dye in the person's own hair, the signs only blurred blocks of colored light. The background is a sun-bleached desert badlands highway at dusk, dry and dusty, one far-off roadside neon sign instead of the one described above. Dressed and styled for the time: chrome inlays at the temple and neck, cropped techwear jackets, a streak of neon dye in the hair. The image fills the frame, seen flat and straight on. Keep the person's expression. Show the same person about 55 years old instead of about 30, as if photographed 25 years later: middle age: faint forehead lines, crow's feet, deeper lines from nose to mouth, slight softening of the jaw, a little grey at the temples; keep the same eye shape and color, nose, lips, ears, bone structure and skin tone; do not beautify. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 640235063,
+    "cost": 0.04948608,
+    "seconds": 22,
+    "file": "examples/eras/round-11/street-chrome-woman.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T00:16:51.401Z"
+  }
+]

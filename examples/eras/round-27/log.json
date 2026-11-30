@@ -1,0 +1,72 @@
+[
+  {
+    "era": "misty-marches",
+    "preset": "misty-marches-isles",
+    "tile": true,
+    "test": "Preset tile",
+    "who": "woman",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Dark fantasy role-playing game portrait in a war-torn northern kingdom, head and shoulders, the person's own features, hair and skin tone: a worn dark leather jerkin over a padded gambeson, a heavy travel cloak, road grime, muted autumn light through low mist, a bog of dead birches and a wattle-and-daub village behind, crows in bare trees far off, painterly realistic game render with soft volumetric fog, a grim weary expression. The background is windswept northern isles of standing stones, heather and a grey sea under low clouds instead of the one described above. Dressed and styled for the time: worn leather jerkins over padded gambesons, travel cloaks, road grime. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 516598606,
+    "cost": 0.04974113,
+    "seconds": 27,
+    "file": "examples/eras/round-27/misty-marches-woman-isles.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T10:41:42.301Z"
+  },
+  {
+    "era": "misty-marches",
+    "preset": "misty-marches-harbor",
+    "tile": true,
+    "test": "Preset tile",
+    "who": "man2",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Dark fantasy role-playing game portrait in a war-torn northern kingdom, head and shoulders, the person's own features, hair and skin tone: a worn dark leather jerkin over a padded gambeson, a heavy travel cloak, road grime, muted autumn light through low mist, a bog of dead birches and a wattle-and-daub village behind, crows in bare trees far off, painterly realistic game render with soft volumetric fog, a grim weary expression. The background is a quiet free city harbor at dusk with timber cranes, red-tiled gables and lanterns on the water, the quays empty instead of the one described above. Dressed and styled for the time: worn leather jerkins over padded gambesons, travel cloaks, road grime. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1338595713,
+    "cost": 0.04974113,
+    "seconds": 29,
+    "file": "examples/eras/round-27/misty-marches-man2-harbor.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T10:41:43.795Z"
+  },
+  {
+    "era": "misty-marches",
+    "preset": "misty-marches-keep",
+    "tile": true,
+    "test": "Preset tile",
+    "who": "woman2",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Dark fantasy role-playing game portrait in a war-torn northern kingdom, head and shoulders, the person's own features, hair and skin tone: a worn dark leather jerkin over a padded gambeson, a heavy travel cloak, road grime, muted autumn light through low mist, a bog of dead birches and a wattle-and-daub village behind, crows in bare trees far off, painterly realistic game render with soft volumetric fog, a grim weary expression. The background is a ruined stone keep high in snowy mountains, wind and drifting snow, a cold blue dusk, the courtyard empty instead of the one described above. Dressed and styled for the time: worn leather jerkins over padded gambesons, travel cloaks, road grime. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 606988197,
+    "cost": 0.04975876,
+    "seconds": 20,
+    "file": "examples/eras/round-27/misty-marches-woman2-keep.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T10:42:03.462Z"
+  },
+  {
+    "era": "misty-marches",
+    "preset": "misty-marches-vineyard",
+    "tile": true,
+    "test": "Preset tile",
+    "who": "man",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Dark fantasy role-playing game portrait in a war-torn northern kingdom, head and shoulders, the person's own features, hair and skin tone: a worn dark leather jerkin over a padded gambeson, a heavy travel cloak, road grime, muted autumn light through low mist, a bog of dead birches and a wattle-and-daub village behind, crows in bare trees far off, painterly realistic game render with soft volumetric fog, a grim weary expression. The background is a sunlit southern wine country of vineyards, cypress hills and a white fairy-tale castle far off, warm golden afternoon instead of the one described above. Dressed and styled for the time: worn leather jerkins over padded gambesons, travel cloaks, road grime. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1341867928,
+    "cost": 0.04975876,
+    "seconds": 23,
+    "file": "examples/eras/round-27/misty-marches-man-vineyard.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T10:42:05.421Z"
+  },
+  {
+    "era": "misty-marches",
+    "preset": "misty-marches-tavern",
+    "tile": true,
+    "test": "Preset tile",
+    "who": "man2",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Dark fantasy role-playing game portrait in a war-torn northern kingdom, head and shoulders, the person's own features, hair and skin tone: a worn dark leather jerkin over a padded gambeson, a heavy travel cloak, road grime, muted autumn light through low mist, a bog of dead birches and a wattle-and-daub village behind, crows in bare trees far off, painterly realistic game render with soft volumetric fog, a grim weary expression. The background is a smoky timber roadside tavern lit by a hearth fire and candles, empty benches and tankards on rough tables instead of the one described above. Dressed and styled for the time: worn leather jerkins over padded gambesons, travel cloaks, road grime. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 159225615,
+    "cost": 0.04975876,
+    "seconds": 24,
+    "file": "examples/eras/round-27/misty-marches-man2-tavern.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T10:42:27.107Z"
+  }
+]

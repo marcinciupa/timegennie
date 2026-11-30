@@ -1,0 +1,274 @@
+{
+ "$comment": "Round 18 (30.11.2026): every panel example the source audit found off (45; 4 reviewers compared each picture with the real medium or work), plus the two whose prompts changed with them, on the fixed prompts and the second pair of sample people. A hit replaces the old picture; otherwise the old one leaves.",
+ "round": 18,
+ "items": [
+  {
+   "era": "stained-glass",
+   "preset": "glass-lancet",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "hover-2015",
+   "preset": "hover-2015-square",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "belle-2000",
+   "preset": "belle-2000-air",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "webcam-chat",
+   "preset": "dialup-cam",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "deco-machine-2026",
+   "preset": "deco-machine-2026-towers",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "gothic-empire",
+   "preset": "gothic-empire-nave",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "frozen-engineer",
+   "preset": "frozen-engineer-city",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "mars-drifter",
+   "preset": "mars-drifter-bar",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "tempera-profile",
+   "preset": "profile-sky",
+   "source": "profile",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "egyptian-relief",
+   "preset": "relief-sun",
+   "source": "profile",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "gold-ground-panel",
+   "preset": "gold-panel",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "gold-mosaic",
+   "preset": "mosaic-court",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "engraving",
+   "preset": "engrave-fine",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "hand-colored",
+   "preset": "colored-oval",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "peel-apart",
+   "preset": "peel-color",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "amber-haze",
+   "preset": "amber-haze-dust",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "thousand-worlds",
+   "preset": "thousand-worlds-bazaar",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "desert-nobility",
+   "preset": "desert-nobility-dune",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "moonbase-1999",
+   "preset": "moonbase-1999-command",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "palace-relief",
+   "preset": "palace-pale",
+   "source": "profile",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "harbor-cyborg",
+   "preset": "harbor-cyborg-market",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "hue-scan",
+   "preset": "hue-scan-gate",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "monastic-dawn",
+   "preset": "monastic-dawn-scriptorium",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "neptune-choir",
+   "preset": "neptune-choir-remembered",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "skyways-1980",
+   "preset": "skyways-1980-bridge",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "walled-island-1997",
+   "preset": "walled-island-1997-avenue",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "bay-mech-1999",
+   "preset": "bay-mech-1999-site",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "memory-tapes-1999",
+   "preset": "memory-tapes-1999-street",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "data-courier-2021",
+   "preset": "data-courier-2021-cyberspace",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "green-ration-2022",
+   "preset": "green-ration-2022-street",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "northern-oil",
+   "preset": "northern-ledge",
+   "age": 60,
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "pocket-grain",
+   "preset": "pocket-holiday",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "panorama-film",
+   "preset": "panorama-print",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "megapixel-digicam",
+   "preset": "millennium",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "square-filter",
+   "preset": "faded-square",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "beauty-filter",
+   "preset": "airbrushed",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "green-simulation",
+   "preset": "green-simulation-city",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "red-mars-colony",
+   "preset": "red-mars-colony-colony",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "borrowed-body-noir",
+   "preset": "borrowed-body-noir-street",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "ember-parlor",
+   "preset": "ember-parlor-parlor",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "quake-island-2013",
+   "preset": "quake-island-2013-boulevard",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "neon-bay",
+   "preset": "neon-bay-drive",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "rain-corridor",
+   "preset": "rain-corridor-stair",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  },
+  {
+   "era": "bronze-stand",
+   "preset": "bronze-stand-pass",
+   "retry": true,
+   "test": "Audit fix (docs: scratchpad audit): the new prompt against the source."
+  }
+ ]
+}

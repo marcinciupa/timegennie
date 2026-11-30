@@ -1,0 +1,7 @@
+{
+  "$comment": "Round 36 (30.11.2026): Mira at 20 again, with the younger prompt that names the change (Marcin: the younger Mira looked the same).",
+  "round": 36,
+  "items": [
+    { "era": "now", "who": "woman", "age": 20, "preset": "now-younger-20", "tile": true, "test": "Younger, 30 to 20, with the new younger sentence: should read clearly younger, the photo otherwise kept." }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "$comment": "Round 20 (30.11.2026): the two fantasy stops Marcin asked for (the Polish monster hunter's misty marches, the epic fellowship's green hills), on the second pair of sample people.",
+  "round": 20,
+  "items": [
+    { "era": "misty-marches", "test": "Mist, bogs and worn leather: the game without its hero's look?" },
+    { "era": "fellowship-hills", "test": "Green hills and a green-gold grade: the trilogy without its marks?" }
+  ]
+}

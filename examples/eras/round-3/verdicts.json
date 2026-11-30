@@ -1,0 +1,18 @@
+{
+  "egyptian-wall": { "mark": "hit", "note": "The profile step works: his own nose, lips and chin on a plaster fragment." },
+  "silhouette": { "mark": "hit", "note": "The cut outline follows her real profile." },
+  "red-figure": { "mark": "hit", "note": "A proper profile in flat terracotta, black lines only." },
+  "court-miniature": { "mark": "hit", "note": "Likeness better again from the real profile." },
+  "tempera-profile": { "mark": "hit", "note": "An early Renaissance profile on panel, her own profile, excellent." },
+  "traced-profile": { "mark": "hit", "note": "A clean machine-traced roundel." },
+  "palace-relief": { "mark": "close", "note": "Good carving and his profile, but the model added a long carved beard (he is clean-shaven): the relief tradition pulls a beard in." },
+  "egyptian-relief": { "mark": "hit", "note": "A sunk relief in sandstone with his profile and a broad collar." },
+  "y2k-digicam": { "mark": "hit", "note": "Party lights and fridge clutter behind, no strangers, the flash look kept." },
+  "mall-glamour": { "mark": "hit", "note": "Denim and pearls fit the man; the airbrushed blue backdrop stays." },
+  "gentle-garden": { "mark": "close", "note": "Still a winged angel statue: the word statue in a ruined garden pulls a church angel. Needs a named non-figurative object." },
+  "supercontinent-fossil": { "mark": "hit", "note": "A real impression in a slab, photographed from above." },
+  "gold-ground-panel": { "mark": "hit", "note": "Red mantle, uncovered hair: an ordinary person on gold." },
+  "manuscript": { "mark": "hit", "note": "A gold medallion with a diaper pattern, everyday clothes, no letter." },
+  "press-flash": { "mark": "close", "note": "Harder shadow on the brick, but the face is not blown out by the bulb." },
+  "telescreen-1984": { "mark": "hit", "note": "Seen from the ceiling corner through a curved lens, the room around her." }
+}

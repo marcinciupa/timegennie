@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeGennie Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Values copied from design-system/tokens (colors.ts, typography.ts, radius.ts, components.ts). A preview only. */
+:root {
+  --bg: #F3EFE6; --low: #F7F4EC; --panel: #FBF9F4; --raised: #FFFFFF;
+  --line: #DCD5C6; --line-strong: #C6BDAA; --muted-surface: #9C9384;
+  --ink: #1B1A17; --muted: #5F594E; --faint: rgba(95,89,78,.5); --on-accent: #FFFFFF;
+  --brand: #CC3B21; --blue: #2F5D8C; --gold: #B8862A;
+  --select: #1B1A17; --select-ink: #F3EFE6; --tick: #E2DBCB;
+  --shadow-print: 0 6px 16px rgba(20,18,15,.14); --shadow-mount: 0 12px 28px rgba(20,18,15,.2);
+  --r-xs: 3px; --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 18px;
+  --font-text: 'Hanken Grotesk', system-ui, sans-serif; --font-title: 'Instrument Serif', Georgia, serif; --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #14120F; --low: #1B1915; --panel: #221F1A; --raised: #2B2721;
+  --line: #3A352D; --line-strong: #4A443A; --muted-surface: #6B6457;
+  --ink: #EFE9DC; --muted: #B3AA99; --faint: rgba(179,170,153,.5); --on-accent: #14120F;
+  --brand: #FF5F45; --blue: #7FA7CF; --gold: #D9A845;
+  --select: #EFE9DC; --select-ink: #14120F; --tick: #201D18;
+  --shadow-print: 0 6px 16px rgba(0,0,0,.4); --shadow-mount: 0 12px 28px rgba(0,0,0,.5);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  background-image: linear-gradient(90deg, var(--tick) 1px, transparent 1px), linear-gradient(90deg, var(--tick) 1px, transparent 1px);
+  background-size: 96px 10px, 12px 4px; background-repeat: repeat-x; background-position: 0 0, 0 0;
+  color: var(--ink); font-family: var(--font-text); font-size: 14px; line-height: 1.45;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* ── the main screen ── */
+.screen { height: 100vh; min-height: 640px; display: grid; grid-template-rows: 56px auto 1fr auto auto; }
+header { display: flex; align-items: center; gap: 12px; padding: 0 24px; }
+.logo { font-family: var(--font-title); font-size: 24px; letter-spacing: -.01em; }
+.logo i { color: var(--brand); font-style: italic; }
+.spacer { flex: 1; }
+.balance { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1.5px solid var(--line-strong); border-radius: 999px; font-family: var(--font-mono); font-size: 14px; }
+.balance b { width: 10px; height: 10px; border-radius: 50%; background: var(--gold); display: inline-block; }
+.icon-btn { width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: transparent; display: grid; place-items: center; cursor: pointer; }
+.icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+.caption { text-align: center; padding: 4px 16px 8px; }
+.caption .year { font-family: var(--font-mono); font-weight: 700; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.caption .era { font-family: var(--font-title); font-style: italic; font-size: 20px; line-height: 1.2; height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.caption .line { color: var(--muted); font-size: 13px; line-height: 18px; height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.stage { display: flex; align-items: center; justify-content: center; gap: 20px; min-height: 0; padding: 0 16px; }
+.mount { background: var(--raised); padding: 8px; border-radius: var(--r-lg); box-shadow: var(--shadow-mount); height: min(46vh, 420px); aspect-ratio: 4 / 5; position: relative; }
+.photo { width: 100%; height: 100%; border-radius: var(--r-sm); position: relative; overflow: hidden; transition: filter .4s, background .4s; }
+.photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.photo .grain { position: absolute; inset: 0; opacity: .0; mix-blend-mode: multiply; transition: opacity .4s;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E"); }
+.age { display: flex; flex-direction: column; align-items: center; gap: 8px; height: min(46vh, 420px); width: 56px; }
+.age .label { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.age .rail { flex: 1; width: 44px; position: relative; display: flex; justify-content: center; cursor: pointer; }
+.age .rail::before { content: ''; width: 4px; border-radius: 2px; background: var(--line); position: absolute; top: 0; bottom: 0; }
+.age .fill { position: absolute; bottom: 0; width: 4px; border-radius: 2px; background: var(--blue); }
+.age .knob { position: absolute; width: 24px; height: 24px; border-radius: 50%; background: var(--raised); border: 2px solid var(--blue); transform: translateY(50%); box-shadow: var(--shadow-print); }
+.age .val { font-family: var(--font-mono); font-size: 14px; }
+.age .chip { font-size: 11px; color: var(--muted); text-align: center; line-height: 1.25; }
+
+.presets { display: flex; gap: 10px; justify-content: center; padding: 14px 16px 10px; overflow-x: auto; scrollbar-width: none; }
+/* fixed height: the row never changes size when the era (and the text) changes */
+.preset { flex: 0 0 auto; width: 112px; height: 136px; display: flex; flex-direction: column; overflow: hidden; padding: 6px; border-radius: var(--r-lg); background: var(--panel); border: 1.5px solid var(--line); text-align: left; cursor: pointer; }
+.preset[aria-pressed="true"] { border-color: var(--ink); }
+.preset .thumb { flex: 0 0 72px; border-radius: var(--r-sm); margin-bottom: 6px; display: flex; overflow: hidden; }
+.preset .thumb span { flex: 1; }
+.preset .name { font-size: 12px; font-weight: 600; line-height: 15px; height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preset .sub { font-size: 10px; color: var(--muted); line-height: 13px; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.develop { flex: 0 0 auto; align-self: center; height: 52px; padding: 0 24px; border-radius: 999px; border: 1.5px solid var(--brand); background: var(--brand); color: var(--on-accent); font-weight: 600; font-size: 16px; cursor: pointer; display: inline-flex; gap: 10px; align-items: center; transition: transform .08s; }
+.develop:active { transform: translateY(1px); }
+.develop small { font-family: var(--font-mono); font-size: 13px; opacity: .85; }
+
+/* the timeline */
+.timeline { position: relative; overflow: hidden; height: 96px; user-select: none; touch-action: none; cursor: grab; border-top: 1px solid var(--line); }
+.track { position: absolute; left: 0; top: 0; bottom: 0; }
+.band { position: absolute; bottom: 22px; height: 10px; }
+.band-label { position: absolute; bottom: 4px; font-size: 10px; color: var(--muted); white-space: nowrap; transform: translateX(4px); }
+.stop { position: absolute; bottom: 36px; width: 1px; height: 8px; background: var(--muted-surface); }
+.stop.major { height: 18px; background: var(--ink); }
+.now { position: absolute; bottom: 22px; width: 10px; height: 10px; border-radius: 50%; background: var(--brand); transform: translateX(-5px); box-shadow: 0 0 0 4px color-mix(in srgb, var(--brand) 25%, transparent); }
+.future { position: absolute; bottom: 22px; height: 10px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 6px, transparent 6px 12px); }
+.playhead { position: absolute; left: 50%; top: 6px; bottom: 18px; width: 2px; background: var(--brand); transform: translateX(-1px); pointer-events: none; box-shadow: 0 0 12px color-mix(in srgb, var(--brand) 50%, transparent); }
+.playhead::before { content: ''; position: absolute; top: -2px; left: 50%; width: 28px; height: 28px; transform: translateX(-50%); border-radius: 50%; background: var(--raised); border: 2px solid var(--brand); box-shadow: var(--shadow-print); }
+
+/* ── the token sheet below the fold ── */
+.sheet { max-width: 1120px; margin: 0 auto; padding: 56px 24px 80px; }
+.sheet h2 { font-family: var(--font-title); font-weight: 400; font-size: 36px; line-height: 1.1; margin: 48px 0 8px; }
+.sheet h2:first-child { margin-top: 0; }
+.sheet p.lead { color: var(--muted); margin: 0 0 20px; max-width: 640px; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.sw { border-radius: var(--r-lg); background: var(--panel); border: 1px solid var(--line); padding: 6px; }
+.sw div { height: 64px; border-radius: var(--r-md); border: 1px solid rgba(0,0,0,.06); }
+.sw b { display: block; font-size: 12px; margin: 6px 4px 0; }
+.sw code { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin: 0 4px 2px; display: block; }
+.bands { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.bandrow { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.bandrow span { width: 28px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
+.types > div { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.types code { font-family: var(--font-mono); font-size: 11px; color: var(--muted); width: 160px; flex: 0 0 auto; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn2 { height: 52px; padding: 0 24px; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; font-weight: 600; font-size: 16px; }
+.btn2.small { height: 36px; padding: 0 16px; font-size: 14px; }
+.btn2.disabled { border-style: dashed; color: var(--faint); border-color: var(--line-strong); }
+.tabs { display: flex; gap: 2px; border-bottom: 1.5px solid var(--ink); }
+.tab { padding: 6px 12px; font-size: 13px; border-radius: var(--r-sm) var(--r-sm) 0 0; border: 1.5px solid var(--line-strong); border-bottom: 0; background: var(--panel); }
+.tab.on { background: var(--select); color: var(--select-ink); border-color: var(--select); }
+.label-card { background: var(--raised); border-radius: var(--r-md); padding: 12px 14px; box-shadow: var(--shadow-print); max-width: 320px; border-left: 3px solid var(--brand); }
+.label-card .t { font-family: var(--font-title); font-style: italic; font-size: 18px; }
+.label-card .m { color: var(--muted); font-size: 12px; }
+
+@media (max-width: 767px) {
+  header { padding: 0 16px; }
+  .screen { grid-template-rows: 52px auto 1fr auto auto; }
+  .mount { height: min(44vh, 375px); }
+  .age { height: min(44vh, 375px); width: 44px; }
+  .stage { gap: 10px; }
+  .presets { justify-content: flex-start; padding: 10px 16px 8px; }
+  .preset { width: 92px; height: 92px; }
+  .preset .thumb { flex-basis: 56px; }
+  .preset .sub { display: none; }
+  .develop { height: 48px; padding: 0 18px; font-size: 15px; }
+  /* the main button stays on screen: pinned to the row's right edge while the tiles scroll under it */
+  .presets .develop { position: sticky; right: 0; margin-left: auto; box-shadow: -12px 0 12px var(--bg); }
+  .caption .year { font-size: 24px; }
+  .band-label { display: none; }
+  .sheet { padding: 40px 16px 64px; }
+}
+</style>
+</head>
+<body>
+<div class="screen">
+  <header>
+    <div class="logo">Time<i>Gennie</i></div>
+    <div class="spacer"></div>
+    <span class="balance"><b></b>1,240</span>
+    <button class="icon-btn" id="theme" aria-label="Switch to the darkroom" title="Switch to the darkroom">
+      <svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </header>
+  <div class="caption" aria-live="polite">
+    <div class="year" id="year">2026</div>
+    <div class="era" id="era">Now</div>
+    <div class="line" id="eraLine">Your photo as it is. Free.</div>
+  </div>
+  <div class="stage">
+    <div class="mount"><div class="photo" id="photo">
+      <svg viewBox="0 0 400 500" aria-hidden="true"><rect width="400" height="500" fill="#C9C2B4"/><ellipse cx="200" cy="205" rx="82" ry="102" fill="#9A8F80"/><path d="M60 500c10-110 70-160 140-160s130 50 140 160z" fill="#7E7466"/></svg>
+      <div class="grain" id="grain"></div>
+    </div></div>
+    <div class="age">
+      <span class="label">Age</span>
+      <div class="rail" id="ageRail" role="slider" tabindex="0" aria-label="Age" aria-valuemin="5" aria-valuemax="95" aria-valuenow="30"><div class="fill" id="ageFill"></div><div class="knob" id="ageKnob"></div></div>
+      <span class="val" id="ageVal">30</span>
+      <span class="chip">About 30. Tap to change.</span>
+    </div>
+  </div>
+  <div class="presets" id="presets"></div>
+  <div class="timeline" id="timeline" role="slider" tabindex="0" aria-label="Time" aria-valuetext="2026, Now">
+    <div class="track" id="track"></div>
+    <div class="playhead"></div>
+  </div>
+</div>
+
+<main class="sheet">
+  <h2>An archive by day, a darkroom by night</h2>
+  <p class="lead">The eras bring all the color; the interface stays a quiet museum wall around the photo. One accent, the playhead red, marks where you are in time. A first proposal: every value is Marcin's to tune.</p>
+  <div class="swatches" id="swatches"></div>
+
+  <h2>Era bands</h2>
+  <p class="lead">Each band's color comes from the period's own material. They color only the timeline and the era chip.</p>
+  <div class="bands" id="bands"></div>
+
+  <h2>Three voices</h2>
+  <div class="types">
+    <div><code>display / Instrument Serif</code><span style="font-family:var(--font-title);font-size:48px;line-height:1.05">See yourself in 1890</span></div>
+    <div><code>eraTitle / serif italic</code><span style="font-family:var(--font-title);font-style:italic;font-size:20px">Studio cabinet card</span></div>
+    <div><code>year / JetBrains Mono</code><span style="font-family:var(--font-mono);font-weight:700;font-size:28px">30,000 BCE</span></div>
+    <div><code>body / Hanken Grotesk</code><span>A painted garden, a wicker chair, a gilt-edged mount.</span></div>
+  </div>
+
+  <h2>Parts</h2>
+  <div class="row" style="margin-bottom:20px">
+    <button class="develop">Develop <small>120</small></button>
+    <button class="btn2">Mix your own</button>
+    <button class="btn2 small">Share</button>
+    <button class="btn2 disabled">Develop</button>
+  </div>
+  <div class="tabs" style="margin-bottom:20px"><span class="tab on">Recorder</span><span class="tab">Filters</span><span class="tab">Overlays</span></div>
+  <div class="label-card"><div class="t">Mirror plate, 1845</div><div class="m">Silvered copper plate, iodine and mercury vapor. Sit still for twenty seconds.</div></div>
+</main>
+
+<script>
+const DATA = {"bands":[{"id":"prehistory","name":"Prehistory","from":-51200,"to":-3200,"width":8,"color":"#9E3B22","ink":"#FFFFFF"},{"id":"ancient","name":"Ancient Egypt and the Near East","from":-3200,"to":-700,"width":6,"color":"#1F5C99","ink":"#FFFFFF"},{"id":"classical","name":"Classical antiquity","from":-700,"to":400,"width":7,"color":"#C46A3A","ink":"#1B1A17"},{"id":"medieval","name":"Middle Ages","from":400,"to":1400,"width":8,"color":"#C8A04A","ink":"#1B1A17"},{"id":"renaissance","name":"Renaissance","from":1400,"to":1600,"width":7,"color":"#24418F","ink":"#FFFFFF"},{"id":"baroque","name":"Baroque and Enlightenment","from":1600,"to":1785,"width":7,"color":"#4A2A1C","ink":"#FFFFFF"},{"id":"dawn","name":"Before the camera","from":1785,"to":1839,"width":4,"color":"#5B5B58","ink":"#FFFFFF"},{"id":"early-photo","name":"Early photography","from":1839,"to":1900,"width":9,"color":"#8A6A45","ink":"#FFFFFF"},{"id":"film","name":"Film","from":1900,"to":1995,"width":18,"color":"#D9822B","ink":"#1B1A17"},{"id":"digital","name":"Digital","from":1995,"to":2026,"width":11,"color":"#2B8FB3","ink":"#FFFFFF"}],"eras":[{"id":"cave-ochre","name":"Cave painting","line":"The first pictures ever made, in ochre and charcoal","snap":-36000,"x":0.0253,"band":"prehistory","palette":["#9E3B22","#C8913A","#2B2522","#E6DCCB","#D8C3A0"],"presets":[{"name":"By torchlight","line":"Ochre on a cave wall, lit by fire"},{"name":"Fresh ochre","line":"Just painted, bright red and yellow"},{"name":"Cave ceiling","line":"Overhead, on the curve of the rock"}],"cost":"ai"},{"id":"ochre-handprint","name":"Stencil hands","line":"Your face among blown-ochre handprints","snap":-25000,"x":0.0437,"band":"prehistory","palette":["#A43E26","#6E2A24","#262220","#CDB592"],"presets":[{"name":"Ring of hands","line":"Five red hands around you"},{"name":"The whole tribe","line":"A wall full of hands"}],"cost":"ai"},{"id":"rock-shelter","name":"Rock shelter painting","line":"Lively figures on sunlit sandstone","snap":-6000,"x":0.0753,"band":"prehistory","palette":["#8C3A24","#D9A05B","#F0E8D8","#3A2E28","#C79A6B"],"presets":[{"name":"Under the overhang","line":"Ochre figures in the sun"}],"cost":"ai"},{"id":"egyptian-wall","name":"Tomb painting","line":"Profile, kohl and Egyptian blue on plaster","snap":-1350,"x":0.1244,"band":"ancient","palette":["#1F5C99","#3E8A63","#A8442A","#D4A04A","#E4B33A","#EFE8D8"],"presets":[{"name":"Tomb wall","line":"Blue, ochre and gold in profile"},{"name":"On papyrus","line":"The same hand, on a scroll"}],"cost":"ai"},{"id":"egyptian-relief","name":"Carved relief","line":"Cut into sandstone, lit by the low sun","snap":-1250,"x":0.1268,"band":"ancient","palette":["#DCCDB0","#8E7D63","#3B6E9C","#A64B33"],"presets":[{"name":"Low sun","line":"Raking light on carved stone"}],"cost":"ai"},{"id":"palace-relief","name":"Palace relief","line":"Rows of carved curls in pale alabaster","snap":-700,"x":0.14,"band":"ancient","palette":["#D7CFC0","#9C978C","#9A3D2C","#3E5E86"],"presets":[{"name":"Palace wall","line":"Spiral curls in pale stone"}],"cost":"ai"},{"id":"black-figure","name":"Black-figure vase","line":"A glazed silhouette with incised lines","snap":-550,"x":0.1495,"band":"classical","palette":["#C9733F","#1B1714","#7E2E25","#EDE3D1"],"presets":[{"name":"Amphora panel","line":"Incised glaze on terracotta"}],"cost":"ai"},{"id":"red-figure","name":"Painted vase","line":"You, in terracotta on a black glazed cup","snap":-450,"x":0.1559,"band":"classical","palette":["#C46A3A","#E39A63","#17130F","#EDE0C8"],"presets":[{"name":"Cup tondo","line":"A round portrait inside a cup"},{"name":"Mended shards","line":"Glued back together"}],"cost":"ai"},{"id":"roman-fresco","name":"Roman fresco","line":"Quick brushwork on a Pompeian red wall","snap":50,"x":0.1877,"band":"classical","palette":["#A3302A","#D3A048","#3A6EA5","#7B8A5A","#F1EBDD"],"presets":[{"name":"Pompeian red","line":"Stylus to the lips"},{"name":"Garden room","line":"Birds and fruit trees behind you"}],"cost":"ai"},{"id":"mummy-portrait","name":"Encaustic portrait","line":"The most lifelike faces of the ancient world","snap":150,"x":0.1941,"band":"classical","palette":["#EDE4D3","#C79A52","#8F3A27","#8B2E3E","#C9A24B","#6F735E"],"presets":[{"name":"Gold wreath","line":"Your face, 2,000 years ago"},{"name":"Just painted","line":"Warm wax, never buried"}],"cost":"ai"},{"id":"floor-mosaic","name":"Floor mosaic","line":"Built from thousands of small stones","snap":250,"x":0.2005,"band":"classical","palette":["#E8E2D4","#2C2A28","#A9573A","#C9A262","#5E6F55"],"presets":[{"name":"Roundel","line":"A stone bust in a braided ring"}],"cost":"ai"},{"id":"gold-mosaic","name":"Glass and gold mosaic","line":"Tilted glass tiles that catch the light","snap":550,"x":0.222,"band":"medieval","palette":["#D1A93E","#1E3F8A","#2F7A5A","#8E2433","#D8B49A"],"presets":[{"name":"Court mosaic","line":"Pearls, glass and gold"}],"cost":"ai"},{"id":"embroidery-frieze","name":"Embroidered frieze","line":"Stitched in wool on linen","snap":1070,"x":0.2636,"band":"medieval","palette":["#E3D8BE","#A2462F","#C9A54A","#3E5A7A","#6E7F5C"],"presets":[{"name":"Frieze","line":"Wool, linen and border beasts"}],"cost":"ai"},{"id":"gold-ground-panel","name":"Gold-ground panel","line":"Egg tempera on burnished gold leaf","snap":1100,"x":0.266,"band":"medieval","palette":["#C8A04A","#8C3B2A","#6B5A3A","#C2402E","#2E4A8C","#EEE6D2"],"presets":[{"name":"Gold ground","line":"Burnished gold behind you"},{"name":"Candle-darkened","line":"Centuries of candle smoke"}],"cost":"ai"},{"id":"stained-glass","name":"Stained glass","line":"Cobalt and ruby glass, joined with lead","snap":1250,"x":0.278,"band":"medieval","palette":["#1D3F96","#A11E2C","#2C7A4A","#E5B53A","#6A2E5A","#1A1A1A"],"presets":[{"name":"Sunlit lancet","line":"Light pouring through you"}],"cost":"ai"},{"id":"manuscript","name":"Illuminated manuscript","line":"Inside a painted letter, with raised gold","snap":1300,"x":0.282,"band":"medieval","palette":["#1F3F99","#D23E2C","#3E8C6E","#E2B83E","#C9A040","#EADBB8"],"presets":[{"name":"Painted initial","line":"You, inside a golden letter"},{"name":"Knotwork page","line":"Interlace and bright pigment"}],"cost":"ai"},{"id":"silk-scroll","name":"Ink and color on silk","line":"Fine ink lines on a hanging scroll","snap":1400,"x":0.29,"band":"medieval","palette":["#C9B48A","#232020","#B2392A","#4E8A6A","#3E5C8C","#E6DFCC"],"presets":[{"name":"Formal portrait","line":"Seated, robed, on silk"},{"name":"Scholar","line":"Among misty mountains"}],"cost":"ai"},{"id":"northern-oil","name":"Northern oil panel","line":"Glazes so fine you see the window in your eyes","snap":1435,"x":0.3023,"band":"renaissance","palette":["#EFE6D3","#B8382A","#7A1F2A","#24418F","#2F5E3E","#1A1817"],"presets":[{"name":"Hands on the ledge","line":"Every hair, every reflection"}],"cost":"ai"},{"id":"tempera-profile","name":"Profile on panel","line":"A crisp side profile against a blue sky","snap":1470,"x":0.3145,"band":"renaissance","palette":["#EEE5D0","#C9452E","#5C7EA8","#7C8A62","#C0973E"],"presets":[{"name":"Against the sky","line":"Profile, pearls, blue distance"}],"cost":"ai"},{"id":"sfumato-oil","name":"Smoky oil portrait","line":"No hard edges, a misty landscape behind","snap":1505,"x":0.3267,"band":"renaissance","palette":["#3F3424","#7B6A44","#D9B98E","#5E7480","#1E1A15"],"presets":[{"name":"Misty hills","line":"Folded hands, a quiet smile"}],"cost":"ai"},{"id":"engraving","name":"Woodcut and engraving","line":"Every shadow made of lines","snap":1510,"x":0.3285,"band":"renaissance","palette":["#141210","#EDE3CC","#B58A55","#5A4030"],"presets":[{"name":"Copperplate","line":"Burin lines and a plate mark"},{"name":"Woodcut","line":"Bold black lines, hand-colored"}],"cost":"ai"},{"id":"persian-miniature","name":"Persian miniature","line":"Jewel colors in a flowering garden","snap":1550,"x":0.3425,"band":"renaissance","palette":["#2A47A8","#D2452F","#3F9A6C","#CFA54A","#D98A8F","#E6B26A"],"presets":[{"name":"In the garden","line":"Cypress, carpet and gold"}],"cost":"ai"},{"id":"baroque-oil","name":"Chiaroscuro oil","line":"One strong light out of deep shadow","snap":1620,"x":0.3676,"band":"baroque","palette":["#4A2A1C","#EADBC2","#B23A28","#B8893F","#141110","#6E1E22"],"presets":[{"name":"Out of the dark","line":"One light, deep shadow"},{"name":"By candlelight","line":"A single flame"}],"cost":"ai"},{"id":"court-miniature","name":"Court profile miniature","line":"A fine profile holding a flower","snap":1630,"x":0.3714,"band":"baroque","palette":["#E3A72F","#2A3A6A","#C93E2F","#C9A13F","#9DB59A","#A9C2D6"],"presets":[{"name":"With a flower","line":"Profile, pearls and a gold border"}],"cost":"ai"},{"id":"dutch-portrait","name":"Dutch portrait","line":"Black silk, a white ruff, window light","snap":1650,"x":0.3789,"band":"baroque","palette":["#1B1918","#EDE8DC","#7B7466","#D7AE8E","#B58A44","#4E4A35"],"presets":[{"name":"Ruff and black silk","line":"Museum-grade you"}],"cost":"ai"},{"id":"portrait-miniature","name":"Locket miniature","line":"A tiny oval portrait to wear","snap":1720,"x":0.4054,"band":"baroque","palette":["#F1E6CF","#D99A8C","#8A97A8","#9FB6CC","#C9A24B"],"presets":[{"name":"Gold locket","line":"Under domed glass"}],"cost":"ai"},{"id":"pastel-portrait","name":"Pastel portrait","line":"Powdery color on blue-grey paper","snap":1750,"x":0.4168,"band":"baroque","palette":["#A9BCD3","#E7B2B0","#F3EDE4","#9C9AA2","#D9C08A"],"presets":[{"name":"Powdered curls","line":"Rosy, soft and velvety"}],"cost":"ai"},{"id":"camera-obscura","name":"Camera obscura tracing","line":"Traced from light in a dark box","snap":1760,"x":0.4205,"band":"baroque","palette":["#4A4A4A","#6B4A2E","#EEE5CF","#B7A585"],"presets":[{"name":"Traced from light","line":"The camera before film"}],"cost":"ai"},{"id":"silhouette","name":"Silhouette","line":"The selfie of the 1700s, cut in a minute","snap":1780,"x":0.4281,"band":"baroque","palette":["#111111","#EFE6D2","#A8823F","#2B2622"],"presets":[{"name":"Oval silhouette","line":"Cut from black paper"},{"name":"Gilt highlights","line":"Black, cream and gold"}],"cost":"ai"},{"id":"woodblock-print","name":"Woodblock bust print","line":"Flat color, a crisp line, a mica shimmer","snap":1795,"x":0.4374,"band":"dawn","palette":["#1E1C1A","#C7473A","#3B5470","#E1B54C","#CFC8B6","#EFE2C6"],"presets":[{"name":"Mica bust","line":"Indigo, red and shimmer"}],"cost":"ai"},{"id":"traced-profile","name":"Machine-traced profile","line":"A traced profile engraved in a small roundel","snap":1800,"x":0.4411,"band":"dawn","palette":["#1A1715","#7E7A72","#EFE7D3","#C79B7A"],"presets":[{"name":"Roundel","line":"A dozen copies, one sitting"}],"cost":"ai"},{"id":"neoclassical-oil","name":"Neoclassical oil","line":"Smooth, cool and calm, in white muslin","snap":1800,"x":0.4411,"band":"dawn","palette":["#F2EEE6","#4F6B4A","#9E2F2A","#8A9399","#E1BFA2"],"presets":[{"name":"White muslin","line":"Calm, cool, clear"}],"cost":"ai"},{"id":"prism-drawing","name":"Prism drawing","line":"A precise pencil face, a sketchy coat","snap":1820,"x":0.4559,"band":"dawn","palette":["#3C3C3C","#F2ECDD","#CBB89A"],"presets":[{"name":"Pencil study","line":"The step before the photograph"}],"cost":"ai"},{"id":"romantic-oil","name":"Romantic oil","line":"Windswept hair under a stormy sky","snap":1825,"x":0.4596,"band":"dawn","palette":["#5A606A","#4A3A2E","#8E2A2A","#E2D6C0","#C9A45E"],"presets":[{"name":"Storm light","line":"Wind, cloak, a break of gold"}],"cost":"ai"},{"id":"first-light-plate","name":"First light plate","line":"The impossible first photograph of you","snap":1827,"x":0.4611,"band":"dawn","palette":["#6E675C","#BDB5A6","#2E2B27"],"presets":[{"name":"First light","line":"A face in the metal"}],"cost":"mixed"},{"id":"lithograph","name":"Crayon lithograph","line":"Grainy crayon printed from stone","snap":1830,"x":0.4633,"band":"dawn","palette":["#22201E","#8A847A","#E8DEC6","#D7C7A0"],"presets":[{"name":"Tint stone","line":"Crayon on buff"}],"cost":"ai"},{"id":"salt-print","name":"Salt print","line":"Soft brown, printed from a paper negative","snap":1844,"x":0.4774,"band":"early-photo","palette":["#D8C7A0","#6B4A3A","#B58A55"],"presets":[{"name":"Salt print in sun","line":"Brown, soft, squinting"},{"name":"Blueprint proof","line":"Prussian blue, brushed edges"}],"cost":"code"},{"id":"mirror-plate","name":"Mirror plate","line":"A silver mirror that holds your face, in a velvet case","snap":1845,"x":0.4789,"band":"early-photo","palette":["#C9CCCF","#4A4E52","#3A5A8C","#8E4A7E","#B8863B"],"presets":[{"name":"Cased portrait","line":"Red velvet, brass and silver"},{"name":"Gilded cheeks","line":"Pink cheeks, gold buttons"},{"name":"Fifteen minutes still","line":"The first year, a long sit"}],"cost":"mixed"},{"id":"glass-positive","name":"Glass positive","line":"A negative on glass that reads as a positive","snap":1858,"x":0.498,"band":"early-photo","palette":["#DCD3BC","#2E2A25","#8E8676"],"presets":[{"name":"Glass in a case","line":"Green velvet, creamy greys"}],"cost":"mixed"},{"id":"iron-plate","name":"Iron plate","line":"A fairground portrait on black iron","snap":1863,"x":0.5054,"band":"early-photo","palette":["#2B2620","#CFC4A8","#6B6350","#7A3E1E"],"presets":[{"name":"At the fair","line":"Olive greys in a paper sleeve"},{"name":"At the beach","line":"A painted sea behind you"},{"name":"Tinted plate","line":"Red cheeks, gold dabs"}],"cost":"mixed"},{"id":"visiting-card","name":"Visiting card","line":"Full length beside a column, on a small card","snap":1865,"x":0.5084,"band":"early-photo","palette":["#E9D9B0","#4A2E2A","#8A6A55"],"presets":[{"name":"Visiting card","line":"A column, a curtain, full length"},{"name":"Colored card","line":"Tinted by hand"},{"name":"Faded album page","line":"Crackle and yellow highlights"}],"cost":"mixed"},{"id":"stereo-card","name":"Twin-view card","line":"Two views side by side that wiggle into depth","snap":1875,"x":0.5231,"band":"early-photo","palette":["#D9C08A","#E2A04A","#9A9A92","#5A3E2E"],"presets":[{"name":"Parlor twin view","line":"Wiggles into 3D"}],"cost":"code"},{"id":"round-snapshot","name":"Round snapshot","line":"The first candid: a circle, and the first smiles","snap":1889,"x":0.5438,"band":"early-photo","palette":["#D8C29A","#5E4430","#3B2A20"],"presets":[{"name":"Round candid","line":"A circle on brown card"}],"cost":"code"},{"id":"cabinet-card","name":"Studio cabinet card","line":"A painted garden, a wicker chair, a gilt-edged mount","snap":1890,"x":0.5452,"band":"early-photo","palette":["#EADFC6","#5A3E2E","#1E1A17","#C9A24B","#6E2A2E"],"presets":[{"name":"Garden studio","line":"Wicker chair, painted garden"},{"name":"Black and gilt","line":"Your name embossed in gold"},{"name":"Library portrait","line":"Books and a maroon mount"}],"cost":"mixed"},{"id":"blueprint-print","name":"Blueprint print","line":"Prussian blue with brushed edges","snap":1895,"x":0.5526,"band":"early-photo","palette":["#1F3F7A","#E6EEF5"],"presets":[{"name":"Blueprint proof","line":"Blue, brushed, penciled"}],"cost":"code"},{"id":"platinum-print","name":"Platinum print","line":"Matte silvery greys that never fade","snap":1897,"x":0.5556,"band":"early-photo","palette":["#E8E2D4","#3B3833","#8C877C"],"presets":[{"name":"Window light","line":"Silver greys on a layered mount"}],"cost":"code"},{"id":"painterly-print","name":"Painterly soft focus","line":"A photograph that wants to be a painting","snap":1900,"x":0.56,"band":"early-photo","palette":["#A0523D","#3F5A7A","#6B6A3E","#2A2420"],"presets":[{"name":"Dream glow","line":"Soft light, sepia pigment"},{"name":"Red chalk","line":"Brushed warm pigment"}],"cost":"mixed"},{"id":"photo-postcard","name":"Photo postcard","line":"Your portrait, ready to post","snap":1912,"x":0.5827,"band":"film","palette":["#E3D3B4","#5E4632","#9A8A70"],"presets":[{"name":"Photo postcard","line":"A stamp box on the back"}],"cost":"code"},{"id":"color-dots","name":"First color plate","line":"Dreamy pastel color made of tiny dyed grains","snap":1912,"x":0.5827,"band":"film","palette":["#C8553D","#5E8C4A","#6A5AA8","#E9C9A8"],"presets":[{"name":"First color garden","line":"Pastel dots in the garden"},{"name":"Coarse color","line":"Clumped grains, cracked varnish"}],"cost":"mixed"},{"id":"hand-colored","name":"Hand-colored portrait","line":"Black and white, painted rosy by hand","snap":1925,"x":0.6074,"band":"film","palette":["#D98C82","#A9C2D6","#E8D9B5","#6E5A48"],"presets":[{"name":"Colored oval","line":"Rosy cheeks in a card folder"}],"cost":"mixed"},{"id":"box-snapshot","name":"Box camera snapshot","line":"The family on the porch, squinting into the sun","snap":1935,"x":0.6263,"band":"film","palette":["#EADFC6","#2E2B28","#8C8678"],"presets":[{"name":"On the porch","line":"Squinting, a white border"},{"name":"Scalloped snapshot","line":"Deckled edge, a lab date"},{"name":"Black album page","line":"Photo corners, white ink"}],"cost":"code"},{"id":"studio-glamour","name":"Studio glamour","line":"Butterfly light and a glowing halo of hair","snap":1938,"x":0.632,"band":"film","palette":["#F5F2EC","#0F0F10","#8F8A86","#C9C3BA"],"presets":[{"name":"Studio glamour","line":"Butterfly light, soft glow"},{"name":"Low-key","line":"Rim light out of black"},{"name":"Selenium toned","line":"Cool purple-black"}],"cost":"ai"},{"id":"press-flash","name":"Press flash","line":"A flashbulb, a hard shadow, a front page","snap":1945,"x":0.6453,"band":"film","palette":["#F4F1EA","#0E0E0E","#7A7670"],"presets":[{"name":"Front page","line":"Halftone dots, a caption slip"},{"name":"Flash powder night","line":"Smoke and a hard flash"}],"cost":"ai"},{"id":"booth-strip","name":"Booth strip","line":"Four frames, four faces, one coin","snap":1955,"x":0.6642,"band":"film","palette":["#F2F0EB","#151515","#8A8580"],"presets":[{"name":"Booth strip","line":"Black and white, four frames"},{"name":"Color booth","line":"Warm early color"}],"cost":"mixed"},{"id":"color-slide","name":"Color slide","line":"Saturated reds and a deep blue sky, projected","snap":1958,"x":0.6699,"band":"film","palette":["#C1272D","#F2C230","#2F5DA8","#1E1A16"],"presets":[{"name":"Holiday slide","line":"Red, yellow, blue sky"},{"name":"Slide night","line":"On the screen in the living room"},{"name":"Cool slide","line":"Faded toward cyan"}],"cost":"code"},{"id":"faded-color-print","name":"Faded color print","line":"Your parents' album: pink skies, orange skin","snap":1963,"x":0.6794,"band":"film","palette":["#C77A8E","#F1E3C8","#7FA89A","#8A6A55"],"presets":[{"name":"Faded magenta","line":"A lab date on the margin"},{"name":"Family color print","line":"Scalloped and pink"},{"name":"Early color, fresh","line":"Soft pastels as printed"}],"cost":"code"},{"id":"peel-apart","name":"Peel-apart instant","line":"Wait a minute, peel, and there you are","snap":1965,"x":0.6832,"band":"film","palette":["#B9A27E","#55705F","#E6D9C0"],"presets":[{"name":"Peel-apart color","line":"Reagent edges, green shadows"}],"cost":"code"},{"id":"flashcube-square","name":"Flashcube square","line":"A square party snapshot with rounded corners","snap":1968,"x":0.6888,"band":"film","palette":["#E59A5A","#C24F6A","#F1E3C8"],"presets":[{"name":"Flashcube party","line":"Square, red-eye, rounded corners"}],"cost":"mixed"},{"id":"pocket-grain","name":"Pocket camera","line":"Tiny film, big grain","snap":1975,"x":0.7021,"band":"film","palette":["#D99A5A","#6E5A44","#F0E2C8"],"presets":[{"name":"Pocket grain","line":"Muddy, warm, rounded"}],"cost":"code"},{"id":"seventies-print","name":"Seventies family print","line":"Amber light, wood paneling, a sticky album","snap":1976,"x":0.704,"band":"film","palette":["#E8B867","#8A5A2B","#6B6A3E","#F1E3C8"],"presets":[{"name":"Faded family print","line":"Amber in a sticky album"}],"cost":"code"},{"id":"instant-square","name":"Instant square","line":"A white frame, a marker caption, developing as you watch","snap":1978,"x":0.7078,"band":"film","palette":["#C9A37A","#3E6B66","#F4F1EA","#4C5A52"],"presets":[{"name":"Instant square","line":"Golden, with your caption"},{"name":"Instant flash party","line":"Flash face, marker caption"}],"cost":"mixed"},{"id":"school-portrait","name":"School portrait","line":"Head tilted, smile, a laser backdrop","snap":1986,"x":0.7229,"band":"film","palette":["#0A0A14","#2FD3FF","#FF3FA4","#5B7FB8"],"presets":[{"name":"Laser portrait","line":"Neon beams, a polite smile"},{"name":"Yearbook blue","line":"On the page with your name"},{"name":"In the folder","line":"Brown canvas, an oval window"}],"cost":"mixed"},{"id":"flash-date","name":"Flash and date stamp","line":"Red-eye and an orange date in the corner","snap":1989,"x":0.7286,"band":"film","palette":["#FF7A1A","#1E2A2A","#D9343A","#F2F2EE"],"presets":[{"name":"Flash and date","line":"Put your birthday on it"},{"name":"Sunday snapshot","line":"Daylight, just the date"}],"cost":"mixed"},{"id":"camcorder","name":"Camcorder pause","line":"A paused home video, REC in the corner","snap":1992,"x":0.7343,"band":"film","palette":["#D93A3A","#2E3A4A","#F2F2F2","#6A7A5A"],"presets":[{"name":"Camcorder pause","line":"REC and a date"}],"cost":"code"},{"id":"mall-glamour","name":"Mall glamour portrait","line":"Big hair, a feather boa and a lot of soft focus","snap":1993,"x":0.7362,"band":"film","palette":["#5B6FB8","#E7A9C9","#F4E3D3","#2A2440"],"presets":[{"name":"Mall glamour","line":"A boa, a blue backdrop, glow"}],"cost":"ai"},{"id":"toy-camera","name":"Toy camera","line":"Dark corners, wild color, shot from the hip","snap":1994,"x":0.7381,"band":"film","palette":["#F3E36B","#1E6F6A","#E2384D","#101010"],"presets":[{"name":"Cross-processed","line":"Teal shadows, sprocket holes"}],"cost":"code"},{"id":"disposable","name":"Disposable camera","line":"Flash, falloff and a light leak: the photo dump","snap":1996,"x":0.7435,"band":"digital","palette":["#FF5A1F","#1C2E2E","#F2C230","#2B8A6E"],"presets":[{"name":"Disposable party","line":"Flash, grain, a light leak"},{"name":"Beach roll","line":"Daylight, tilted, saturated"}],"cost":"mixed"},{"id":"first-digicam","name":"First digital camera","line":"320 by 240 pixels of pure future","snap":1996,"x":0.7435,"band":"digital","palette":["#8C9A7A","#B07A9A","#2A2A2A","#F0F0E8"],"presets":[{"name":"First pixels","line":"Blocky, green, wonderful"}],"cost":"code"},{"id":"sticker-booth","name":"Sticker booth","line":"Cute frames, stamps and your own doodles","snap":1997,"x":0.7471,"band":"digital","palette":["#FF8FC8","#FFE14D","#7FD6FF","#FFFFFF"],"presets":[{"name":"Sticker sheet","line":"Hearts, stamps and a pen"}],"cost":"code"},{"id":"scanned-print","name":"Scanned snapshot","line":"A print on the scanner glass, a bit crooked","snap":1997,"x":0.7471,"band":"digital","palette":["#E6E2D8","#B04A7A","#3A8A5A","#FF7A1A"],"presets":[{"name":"Print in a drawer","line":"Scanned crooked, a film date"}],"cost":"code"},{"id":"panorama-film","name":"Three-format film","line":"Choose the shape per shot: the panorama","snap":1998,"x":0.7506,"band":"digital","palette":["#E8E4DA","#3A6EA5","#D9343A"],"presets":[{"name":"Panorama print","line":"A 3:1 holiday shot"}],"cost":"mixed"},{"id":"home-edit","name":"Home edit","line":"Lens flare, clip-art and a 3D rainbow headline","snap":1998,"x":0.7506,"band":"digital","palette":["#FF3B3B","#FFD23B","#3BA0FF","#B05BFF"],"presets":[{"name":"Happy birthday edit","line":"Your headline in rainbow 3D"}],"cost":"code"},{"id":"megapixel-digicam","name":"Millennium digicam","line":"One megapixel, purple edges, a date in orange","snap":2000,"x":0.7577,"band":"digital","palette":["#9B4DCA","#E9EEF2","#FF7A1A","#2A3A4A"],"presets":[{"name":"Millennium snapshot","line":"Purple edges, an orange date"}],"cost":"mixed"},{"id":"webcam-chat","name":"Desktop webcam","line":"Lit by the monitor, from below, at 15 frames a second","snap":2002,"x":0.7648,"band":"digital","palette":["#4A8AB0","#2A3A2A","#C8D8C0","#101418"],"presets":[{"name":"Dial-up cam","line":"Screen glow, a chat window"}],"cost":"mixed"},{"id":"flip-phone","name":"First camera phone","line":"A flip phone, a pinhole lens, a crooked selfie","snap":2003,"x":0.7684,"band":"digital","palette":["#8A8A90","#B06A9A","#202024","#C8C8C0"],"presets":[{"name":"Flip phone","line":"On a tiny screen with signal bars"}],"cost":"mixed"},{"id":"y2k-digicam","name":"Y2K digicam","line":"Harsh flash, red-eye, the party at midnight","snap":2006,"x":0.779,"band":"digital","palette":["#D9343A","#E7ECEF","#101418","#FF7A1A"],"presets":[{"name":"Party flash","line":"Midnight, red-eye, the date"},{"name":"On the camera screen","line":"Battery icon and frame number"}],"cost":"mixed"},{"id":"profile-angle","name":"Profile angle","line":"From high above, eyes up, glitter everywhere","snap":2006,"x":0.779,"band":"digital","palette":["#FF2E7E","#00C2FF","#111111","#C0C0C0"],"presets":[{"name":"Profile angle","line":"Your name in glitter"},{"name":"One color","line":"Black and white, one pink"}],"cost":"ai"},{"id":"mirror-selfie","name":"Slider phone mirror selfie","line":"The bathroom mirror, the flash bloom, the phone in frame","snap":2007,"x":0.7826,"band":"digital","palette":["#E8C878","#F4F1EA","#5A5A60"],"presets":[{"name":"Mirror selfie","line":"Flash bloom in the glass"}],"cost":"ai"},{"id":"booth-effects","name":"Laptop booth effects","line":"Bulge, twirl, thermal and a 3-2-1 countdown","snap":2008,"x":0.7861,"band":"digital","palette":["#FF3B3B","#3BFFB0","#3B6BFF","#C0C4C8"],"presets":[{"name":"Pop-art grid","line":"Four colors of you"}],"cost":"code"},{"id":"square-filter","name":"Square filters","line":"Square, faded, vignetted: the first filter apps","snap":2011,"x":0.7968,"band":"digital","palette":["#E9C48A","#1E6F6A","#F2A93B","#F3D3DA"],"presets":[{"name":"Faded square","line":"Warm, faded, rounded border"},{"name":"Cross-processed","line":"Teal and yellow, a brush edge"},{"name":"Toy lens","line":"Scratched film border"}],"cost":"code"},{"id":"hdr-craze","name":"Tone-mapped HDR","line":"Every cloud, every pore, glowing halos","snap":2012,"x":0.8003,"band":"digital","palette":["#4A6B8C","#C9A45E","#2A2A2A","#8AB0D0"],"presets":[{"name":"Grunge HDR","line":"Halos and a dramatic sky"}],"cost":"mixed"},{"id":"pastel-blog","name":"Pastel blog edit","line":"Pink and turquoise, a sunset gradient, a glitch","snap":2014,"x":0.8074,"band":"digital","palette":["#F6B6D2","#7FE0E0","#FFD1A6","#2A1A3A"],"presets":[{"name":"Pastel blog","line":"In a retro window"}],"cost":"code"},{"id":"front-camera","name":"Front-camera selfie","line":"Arm's length or a stick, wide and warm","snap":2014,"x":0.8074,"band":"digital","palette":["#F2B48A","#F4F1EA","#5A8AB0"],"presets":[{"name":"Arm's-length selfie","line":"Square and warm"}],"cost":"ai"},{"id":"face-lens","name":"Face lens","line":"Puppy ears and a flower crown, tracked to your face","snap":2016,"x":0.8145,"band":"digital","palette":["#F4A6C0","#FFD9C2","#8A5A3A","#FFFFFF"],"presets":[{"name":"Puppy lens","line":"Ears, nose and a caption"},{"name":"2016 again","line":"Flower crown, pink grain"}],"cost":"code"},{"id":"portrait-mode","name":"Portrait mode","line":"Fake bokeh with a cutout halo around the hair","snap":2017,"x":0.8181,"band":"digital","palette":["#F2D200","#1A1A1A","#E8E4DA"],"presets":[{"name":"Portrait mode","line":"Creamy blur, a little halo"},{"name":"Stage mono","line":"You on black"}],"cost":"code"},{"id":"film-presets","name":"Film presets","line":"Matte blacks, peachy skin, effortless","snap":2018,"x":0.8216,"band":"digital","palette":["#F2C4A8","#7A8A6A","#C8D6DE","#F0D2B8"],"presets":[{"name":"Matte peach","line":"Soft, warm, a thin border"},{"name":"Moody green","line":"Deep greens, warm skin"}],"cost":"code"},{"id":"beauty-filter","name":"Beauty filter","line":"Airbrushed skin and a high-key glow (your face stays yours)","snap":2019,"x":0.8252,"band":"digital","palette":["#FBE3E0","#F4C2C2","#FFFFFF"],"presets":[{"name":"Airbrushed","line":"Smooth and glowing"}],"cost":"code"},{"id":"vertical-video","name":"Vertical video still","line":"Green screen, a side rail of icons, a caption","snap":2020,"x":0.8287,"band":"digital","palette":["#00F2EA","#FF0050","#111111","#FFFFFF"],"presets":[{"name":"Vertical glam","line":"A rail of icons and a caption"}],"cost":"code"},{"id":"ultrawide","name":"Point-five selfie","line":"Ultra-wide from above: big head, tiny body","snap":2022,"x":0.8358,"band":"digital","palette":["#E8E4DA","#7A5AC8","#3A8AB0"],"presets":[{"name":"Point-five","line":"Ten in a carousel"}],"cost":"ai"},{"id":"dual-camera","name":"Two cameras at once","line":"Your face in the corner, what you see behind","snap":2022,"x":0.8358,"band":"digital","palette":["#111111","#F4F1EA","#8A8A8A"],"presets":[{"name":"Dual snap","line":"Your photo as the inset"}],"cost":"mixed"},{"id":"film-sim","name":"Film simulation","line":"A real little camera, straight out of camera","snap":2024,"x":0.8429,"band":"digital","palette":["#2E5B5E","#E8C9A0","#FF6A3D","#1A1A1A"],"presets":[{"name":"Classic negative","line":"Teal, warm, real grain"},{"name":"Mono grain","line":"Black and white, a black border"}],"cost":"mixed"},{"id":"now","name":"Now","line":"Your photo as it is. Free.","snap":2026,"x":0.85,"band":"digital","palette":["#F3EFE6","#CC3B21"],"presets":[{"name":"As shot","line":"The starting point"}],"cost":"code"}]};
+const root = document.documentElement;
+const $ = (id) => document.getElementById(id);
+// every value that goes into innerHTML is escaped (family lesson innerhtml-attr-unescaped)
+const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+// theme
+$('theme').onclick = () => {
+  const dark = root.dataset.theme !== 'dark';
+  root.dataset.theme = dark ? 'dark' : 'light';
+  $('theme').setAttribute('aria-label', dark ? 'Switch to the archive' : 'Switch to the darkroom');
+};
+
+// timeline geometry: the track is wider than the screen; the playhead sits in the middle
+const NOW_X = 0.86, PAST = 0.85;
+const tl = $('timeline'), track = $('track');
+let trackW = 0, pos = NOW_X; // pos = 0..1 along the track
+const fmtYear = (y) => y < 0 ? `${Math.abs(y).toLocaleString('en-US')} BCE` : String(y);
+function build() {
+  trackW = Math.max(2400, tl.clientWidth * 3.2);
+  track.style.width = trackW + 'px';
+  let x = 0, html = '';
+  for (const b of DATA.bands) {
+    html += `<div class="band" style="left:${x / 100 * trackW}px;width:${b.width / 100 * trackW - 2}px;background:${esc(b.color)}"></div>`;
+    html += `<div class="band-label" style="left:${x / 100 * trackW}px">${esc(b.name)}</div>`;
+    x += b.width;
+  }
+  html += `<div class="future" style="left:${(NOW_X + 0.006) * trackW}px;width:${(1 - NOW_X - 0.006) * trackW}px"></div>`;
+  html += `<div class="band-label" style="left:${(NOW_X + 0.01) * trackW}px">Future (later)</div>`;
+  DATA.eras.forEach((e, i) => {
+    const major = e.presets.length > 1;
+    html += `<div class="stop${major ? ' major' : ''}" style="left:${e.x * trackW}px"></div>`;
+  });
+  html += `<div class="now" style="left:${NOW_X * trackW}px"></div>`;
+  track.innerHTML = html;
+  place();
+}
+function place() { track.style.transform = `translateX(${tl.clientWidth / 2 - pos * trackW}px)`; }
+function nearest(p) {
+  if (p > PAST + 0.004) return { now: true, x: NOW_X };
+  let best = DATA.eras[0];
+  for (const e of DATA.eras) if (Math.abs(e.x - p) < Math.abs(best.x - p)) best = e;
+  return best;
+}
+let current = null;
+function show(e) {
+  if (e === current) return; current = e;
+  if (e.now || e.id === 'now') {
+    $('year').textContent = '2026'; $('era').textContent = 'Now'; $('eraLine').textContent = 'Your photo as it is. Free.';
+    tl.setAttribute('aria-valuetext', '2026, Now');
+    renderPresets([{ name: 'As shot', line: 'The starting point' }], ['#C9C2B4', '#9A8F80']);
+    $('photo').style.filter = 'none'; $('grain').style.opacity = 0; return;
+  }
+  $('year').textContent = fmtYear(e.snap); $('era').textContent = e.name; $('eraLine').textContent = e.line;
+  tl.setAttribute('aria-valuetext', `${fmtYear(e.snap)}, ${e.name}`);
+  renderPresets(e.presets, e.palette);
+  // a crude free preview: tint the placeholder with the era's palette (the real app runs the code blocks here)
+  const old = e.snap < 1839 ? 1 : e.snap < 1990 ? .6 : .2;
+  $('photo').style.filter = `sepia(${old * .7}) saturate(${1 - old * .3}) contrast(${1 + old * .1})`;
+  $('grain').style.opacity = old * .5;
+  if (navigator.vibrate) navigator.vibrate(8);
+}
+function renderPresets(list, palette) {
+  const cards = list.slice(0, 4).map((p, i) => `<button class="preset" aria-pressed="${i === 0}"><div class="thumb">${palette.slice(0, 4).map((c) => `<span style="background:${esc(c)}"></span>`).join('')}</div><div class="name">${esc(p.name)}</div><div class="sub">${esc(p.line)}</div></button>`).join('');
+  $('presets').innerHTML = cards + `<button class="develop">Develop <small>${current && (current.now || current.cost === 'code') ? 'free' : '120'}</small></button>`;
+}
+// drag with inertia, snap on release
+let dragging = false, startX = 0, startPos = 0, v = 0, lastX = 0, lastT = 0, raf = 0;
+tl.addEventListener('pointerdown', (ev) => { dragging = true; tl.setPointerCapture(ev.pointerId); startX = lastX = ev.clientX; startPos = pos; lastT = performance.now(); v = 0; cancelAnimationFrame(raf); tl.style.cursor = 'grabbing'; });
+tl.addEventListener('pointermove', (ev) => {
+  if (!dragging) return;
+  const now = performance.now();
+  v = (ev.clientX - lastX) / Math.max(1, now - lastT); lastX = ev.clientX; lastT = now;
+  pos = Math.min(1, Math.max(0, startPos - (ev.clientX - startX) / trackW)); place(); show(nearest(pos));
+});
+tl.addEventListener('pointerup', () => {
+  dragging = false; tl.style.cursor = '';
+  const glide = () => {
+    v *= 0.94; pos = Math.min(1, Math.max(0, pos - v * 16 / trackW)); place(); show(nearest(pos));
+    if (Math.abs(v) > 0.02) raf = requestAnimationFrame(glide); else snapTo(nearest(pos).x);
+  };
+  raf = requestAnimationFrame(glide);
+});
+function snapTo(x) {
+  const from = pos, t0 = performance.now();
+  const step = (t) => { const k = Math.min(1, (t - t0) / 220); pos = from + (x - from) * (1 - Math.pow(1 - k, 3)); place(); if (k < 1) raf = requestAnimationFrame(step); };
+  raf = requestAnimationFrame(step);
+}
+tl.addEventListener('keydown', (ev) => {
+  const xs = [...DATA.eras.map((e) => e.x), NOW_X];
+  const i = xs.findIndex((x) => Math.abs(x - pos) < 1e-4);
+  if (ev.key === 'ArrowLeft' && i > 0) { pos = xs[i - 1]; } else if (ev.key === 'ArrowRight' && i < xs.length - 1) { pos = xs[i + 1]; } else if (ev.key === 'Home') { pos = NOW_X; } else return;
+  ev.preventDefault(); place(); show(nearest(pos));
+});
+window.addEventListener('resize', build);
+
+// age rail
+let age = 30;
+function setAge(a) {
+  age = Math.round(Math.min(95, Math.max(5, a)) / 5) * 5;
+  const f = (age - 5) / 90; $('ageFill').style.height = f * 100 + '%'; $('ageKnob').style.bottom = f * 100 + '%';
+  $('ageVal').textContent = age; $('ageRail').setAttribute('aria-valuenow', age);
+}
+const rail = $('ageRail');
+const fromEv = (ev) => { const r = rail.getBoundingClientRect(); setAge(5 + (1 - (ev.clientY - r.top) / r.height) * 90); };
+rail.addEventListener('pointerdown', (ev) => { rail.setPointerCapture(ev.pointerId); fromEv(ev); rail.onpointermove = fromEv; });
+rail.addEventListener('pointerup', () => { rail.onpointermove = null; });
+rail.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowUp') setAge(age + 5); else if (ev.key === 'ArrowDown') setAge(age - 5); });
+
+// token sheet
+const SW = [['Archive paper', '#F3EFE6'], ['Archive ink', '#1B1A17'], ['Playhead red', '#CC3B21'], ['Cyanotype blue', '#2F5D8C'], ['Brass (currency)', '#B8862A'], ['Paper card', '#FFFFFF'], ['Darkroom', '#14120F'], ['Safelight red', '#FF5F45']];
+$('swatches').innerHTML = SW.map(([n, c]) => `<div class="sw"><div style="background:${esc(c)}"></div><b>${esc(n)}</b><code>${esc(c)}</code></div>`).join('');
+$('bands').innerHTML = DATA.bands.map((b) => `<div class="bandrow"><span style="background:${esc(b.color)}"></span>${esc(b.name)}</div>`).join('');
+
+build(); setAge(30); show({ now: true });
+</script>
+</body>
+</html>

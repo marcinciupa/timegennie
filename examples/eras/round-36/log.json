@@ -1,0 +1,17 @@
+[
+  {
+    "era": "now",
+    "who": "woman",
+    "age": 20,
+    "preset": "now-younger-20",
+    "tile": true,
+    "test": "Younger, 30 to 20, with the new younger sentence: should read clearly younger, the photo otherwise kept.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. Keep this photo exactly as it is: the same camera and lens, light, colors, background, clothes, framing, pose and expression. It stays a photo taken today; change only the person's age. Show the same person clearly younger, at about 20 years old instead of the 30 they are in the photo: early twenties: fuller, rounder cheeks, very smooth taut skin with natural texture, no lines at all, a lighter, softer jawline, bright clear eyes, thick hair; take away what the years added since then (fine lines, under-eye shadows, a heavier jaw, grey hairs, dull skin); keep the same eye shape and color, nose, lips, ears, bone structure and skin tone; do not beautify. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1565124902,
+    "cost": 0.04974113,
+    "seconds": 21,
+    "file": "examples/eras/round-36/now-woman-younger-20.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T19:31:37.559Z"
+  }
+]

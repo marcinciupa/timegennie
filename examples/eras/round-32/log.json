@@ -1,0 +1,16 @@
+[
+  {
+    "era": "studio-glamour",
+    "preset": "studio-glamour-awards-night",
+    "tile": true,
+    "test": "Red carpet and flashes, no trophy, no logo.",
+    "who": "woman",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. A 1930s studio portrait on a large film negative: one hard spotlight high in front casting a crisp shadow under the nose and cheekbones, a bright rim of hair light, deep velvety blacks, glossy silvery highlights, smooth retouched skin, soft lens glow, a plain dark background with a pool of light behind the head. Smooth retouched skin with its own fine texture just visible. Dressed and styled for the time: body turned three-quarters, face toward the light, chin lifted, eyes just past the lens; sculpted waves or sleek pomaded hair; satin, or a dark suit and tie. Lit by a high butterfly key light. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Intense and composed, lips closed, eyes just past the lens. The background is a red carpet at night with a blurred crowd of press photographers and bursting flashbulbs behind the person, instead of the plain backdrop described above; the person in formal evening wear, glamorous and composed. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1719869730,
+    "cost": 0.04981434,
+    "seconds": 28,
+    "file": "examples/eras/round-32/studio-glamour-woman-awards-night.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T11:41:04.770Z"
+  }
+]

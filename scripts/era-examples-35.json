@@ -1,0 +1,9 @@
+{
+  "$comment": "Round 35 (30.11.2026): Now, more younger samples for the older-and-younger page (Marcin: there is not enough de-aging). Adults only.",
+  "round": 35,
+  "items": [
+    { "era": "now", "who": "man2", "age": 30, "preset": "now-younger-30", "tile": true, "test": "Younger only, 50 to 30: same camera, light, background, clothes, framing." },
+    { "era": "now", "who": "man2", "age": 20, "preset": "now-younger-20", "tile": true, "test": "Younger only, 50 to 20: same camera, light, background, clothes, framing." },
+    { "era": "now", "who": "woman", "age": 20, "preset": "now-younger-20", "tile": true, "test": "Younger only, 30 to 20, a second try after round 34 barely moved: same camera, light, background." }
+  ]
+}

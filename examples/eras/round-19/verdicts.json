@@ -1,0 +1,70 @@
+{
+  "ember-valley": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "tinted-babylon": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "aegean-sun": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "hue-chapters": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "ochre-republic": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "nile-technicolor": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "dust-gold-empire": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "silla-gold": {
+    "mark": "close",
+    "note": "The crown came, but the robe is still a later-dynasty jacket and skirt."
+  },
+  "ash-fjord": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "saga-cel": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "steppe-sky": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "wind-pampas": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "rooftop-renaissance": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "candle-tudor": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "ink-dark-shogunate": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "frost-joseon": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  },
+  "northern-frontier": {
+    "mark": "hit",
+    "note": "Reads as its source, none of its marks."
+  }
+}

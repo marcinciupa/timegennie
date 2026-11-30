@@ -1,0 +1,82 @@
+{
+  "northern-oil": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "tempera-profile": {
+    "mark": "close",
+    "note": "The pearl net and the river landscape came back a fourth time: the strict tempera profile itself pulls the famous Florentine portraits."
+  },
+  "gothic-empire": {
+    "mark": "close",
+    "note": "The eye lens and the seals came back a fourth time: armor, red cloak and a stone hall are enough to call the wargame."
+  },
+  "overgrown-android": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "salt-print": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "stereo-card": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "round-snapshot": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "blueprint-print": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "photo-postcard": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "first-digicam": {
+    "mark": "hit",
+    "note": "Reads right with its code look applied (scripts/code-looks.mjs)."
+  },
+  "scanned-print": {
+    "mark": "hit",
+    "note": "Reads right with its code look applied (scripts/code-looks.mjs)."
+  },
+  "home-edit": {
+    "mark": "hit",
+    "note": "Reads right with its code look applied (scripts/code-looks.mjs)."
+  },
+  "booth-effects": {
+    "mark": "hit",
+    "note": "Reads right with its code look applied (scripts/code-looks.mjs)."
+  },
+  "face-lens": {
+    "mark": "hit",
+    "note": "Reads right with its code look applied (scripts/code-looks.mjs)."
+  },
+  "beauty-filter": {
+    "mark": "hit",
+    "note": "Reads right with its code look applied (scripts/code-looks.mjs)."
+  },
+  "vertical-video": {
+    "mark": "hit",
+    "note": "Reads right with its code look applied (scripts/code-looks.mjs)."
+  },
+  "color-dots": {
+    "mark": "hit",
+    "note": "Reads right with its code look applied (scripts/code-looks.mjs)."
+  },
+  "panorama-film": {
+    "mark": "hit",
+    "note": "Reads right with its code look applied (scripts/code-looks.mjs)."
+  },
+  "profile-angle": {
+    "mark": "hit",
+    "note": "Reads right with its code look applied (scripts/code-looks.mjs)."
+  },
+  "dual-camera": {
+    "mark": "hit",
+    "note": "Reads right with its code look applied (scripts/code-looks.mjs)."
+  }
+}

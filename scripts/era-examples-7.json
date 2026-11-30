@@ -1,0 +1,8 @@
+{
+  "$comment": "Round 7 (30.11.2026): the two refresh close ones on prompts fixed from round 5, the same person.",
+  "round": 7,
+  "items": [
+    { "era": "gentle-garden", "who": "woman", "retry": true, "test": "An almost featureless eroded head, the person centered." },
+    { "era": "color-dots", "who": "woman", "retry": true, "test": "A visible grain of colored dots over the whole plate." }
+  ]
+}

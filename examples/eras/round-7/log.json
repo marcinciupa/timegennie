@@ -1,0 +1,30 @@
+[
+  {
+    "era": "gentle-garden",
+    "who": "woman",
+    "retry": true,
+    "test": "An almost featureless eroded head, the person centered.",
+    "preset": "gentle-garden-living",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Portrait of a gentle descendant of humanity eight hundred thousand years from now: soft smooth skin over the person's own features, a light purple tunic, a garland of flowers in loose curls, an overgrown garden of rhododendrons among colossal crumbling halls, the person centered in the foreground, behind them a colossal white stone head half sunk among the hedges on a bronze-paneled pedestal, eroded for ages until it is almost featureless, like a weathered boulder, a warm purple-brown albumen print with yellowed highlights, dreamy and uneasy. Dressed and styled for the time: slight, soft people in pale tunics and flower garlands. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1192587019,
+    "cost": 0.04967318,
+    "seconds": 35,
+    "file": "examples/eras/round-7/gentle-garden-woman.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-29T23:39:09.514Z"
+  },
+  {
+    "era": "color-dots",
+    "who": "woman",
+    "retry": true,
+    "test": "A visible grain of colored dots over the whole plate.",
+    "preset": "color-garden",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. An Edwardian color glass plate from about 1912: dense and dim like a lantern slide, a fine visible grain of tiny red, green and violet dots over the whole picture like a pointillist texture, color pooled in rose, brick red and moss green, peach-pink skin, shadows sinking into murky violet-black, everything softly smeared with no crisp edges, garden foliage as soft flat even shapes, gentle overcast light, long-exposure stillness. Dressed and styled for the time: outdoors in gardens, still, calm; Edwardian-era dress. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 536130807,
+    "cost": 0.04967318,
+    "seconds": 26,
+    "file": "examples/eras/round-7/color-dots-woman.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-29T23:39:35.570Z"
+  }
+]

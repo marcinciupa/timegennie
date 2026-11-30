@@ -1,0 +1,1 @@
+{ "$comment": "Round 30: the jazz-age midnight again, hands out of the picture (no glass).", "round": 30, "items": [ { "era": "jazz-lawn", "preset": "jazz-lawn-midnight", "tile": true, "who": "woman", "test": "No glass in hand." } ] }

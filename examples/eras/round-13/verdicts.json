@@ -1,0 +1,74 @@
+{
+  "flashcube-square": {
+    "mark": "hit",
+    "note": "A square print with party streamers and a flat flash."
+  },
+  "pocket-grain": {
+    "mark": "hit",
+    "note": "Warm grainy pocket-camera print by the tree."
+  },
+  "camcorder": {
+    "mark": "hit",
+    "note": "Tracking lines along the bottom, a party room."
+  },
+  "panorama-film": {
+    "mark": "hit",
+    "note": "Two print formats from one roll, a holiday living room."
+  },
+  "megapixel-digicam": {
+    "mark": "hit",
+    "note": "A harsh flash on a kitchen night."
+  },
+  "mirror-selfie": {
+    "mark": "hit",
+    "note": "A phone held up to a bathroom mirror, the flash flaring."
+  },
+  "square-filter": {
+    "mark": "hit",
+    "note": "Warm faded filter, a cafe table at sunset."
+  },
+  "hdr-craze": {
+    "mark": "hit",
+    "note": "Crunchy tone-mapped clouds and skin detail."
+  },
+  "pastel-blog": {
+    "mark": "hit",
+    "note": "Pastel gradient sky and pink hair."
+  },
+  "front-camera": {
+    "mark": "hit",
+    "note": "An arm's length selfie with a peace sign."
+  },
+  "portrait-mode": {
+    "mark": "hit",
+    "note": "A sharp face over a fake creamy blur."
+  },
+  "film-presets": {
+    "mark": "hit",
+    "note": "A soft film look, a park, a shell necklace."
+  },
+  "beauty-filter": {
+    "mark": "hit",
+    "note": "Smoothed skin and soft light."
+  },
+  "scanned-print": {
+    "mark": "close",
+    "note": "Reads as a 90s print, but nothing of the flatbed scan (dust, color cast, edges): the code's job."
+  },
+  "home-edit": {
+    "mark": "close",
+    "note": "A plain print: the home edit's clip art and effects belong to the code."
+  },
+  "booth-effects": {
+    "mark": "close",
+    "note": "A grimace, but no warp effect: the laptop booth's distortions are the code's job."
+  },
+  "vertical-video": {
+    "mark": "close",
+    "note": "A plain frame: the vertical video's framing and blur bars belong to the code."
+  },
+  "dual-camera": {
+    "mark": "close",
+    "note": "No inset of the second camera: the code composes it."
+  }
+}

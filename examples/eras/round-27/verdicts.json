@@ -1,0 +1,22 @@
+{
+  "misty-marches/misty-marches-isles": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "misty-marches/misty-marches-harbor": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "misty-marches/misty-marches-keep": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "misty-marches/misty-marches-vineyard": {
+    "mark": "hit",
+    "note": "Reads right."
+  },
+  "misty-marches/misty-marches-tavern": {
+    "mark": "hit",
+    "note": "Reads right."
+  }
+}

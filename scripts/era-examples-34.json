@@ -1,0 +1,12 @@
+{
+  "$comment": "Round 34 (30.11.2026): Now, the sample people older and younger, the photo otherwise kept (agePrompt). Marcin: older and younger samples at Now.",
+  "round": 34,
+  "items": [
+    { "era": "now", "who": "man", "age": 70, "preset": "now-older-70", "tile": true, "test": "Older only: same camera, light, background, clothes, framing." },
+    { "era": "now", "who": "woman", "age": 75, "preset": "now-older-75", "tile": true, "test": "Older only: same camera, light, background, clothes, framing." },
+    { "era": "now", "who": "woman2", "age": 60, "preset": "now-older-60", "tile": true, "test": "Older only: same camera, light, background, clothes, framing." },
+    { "era": "now", "who": "man2", "age": 80, "preset": "now-older-80", "tile": true, "test": "Older only: same camera, light, background, clothes, framing." },
+    { "era": "now", "who": "man2", "age": 25, "preset": "now-younger-25", "tile": true, "test": "Younger only, an adult: same camera, light, background, clothes, framing." },
+    { "era": "now", "who": "woman", "age": 18, "preset": "now-younger-18", "tile": true, "test": "Younger only, an adult: same camera, light, background, clothes, framing." }
+  ]
+}

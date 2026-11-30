@@ -1,0 +1,28 @@
+[
+  {
+    "era": "beauty-filter",
+    "test": "The model's own beauty retouch, no code look on top.",
+    "who": "woman2",
+    "preset": "airbrushed",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-2010s beauty-app retouched front-camera selfie: porcelain-smooth airbrushed skin with the pores softened away, a soft dreamy glow blooming over the face, bright high-key light washing the room behind to near white, gently brightened eyes and teeth, a warm peachy-pink tone on the cheeks, the person's own face shape, eyes, nose, lips and jaw exactly as in the photo. Dressed and styled for the time: selfies. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 615759795,
+    "cost": 0.04962903,
+    "seconds": 24,
+    "file": "examples/eras/round-25/beauty-filter-woman2.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T10:07:14.209Z"
+  },
+  {
+    "era": "face-lens",
+    "test": "Puppy ears and nose drawn by the model as a phone lens, tracked to the head.",
+    "who": "man2",
+    "preset": "puppy-lens",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Mid-2010s phone selfie with a playful face-tracking lens on it: two floppy cartoon puppy ears sitting on top of the person's own head, a small glossy cartoon puppy nose on the tip of the nose, a light pink blush on both cheeks, the stickers flat and glossy like a phone filter and following the head, skin lightly smoothed and brightened, flat bright front-camera look, casual indoor background slightly soft. Dressed and styled for the time: everyday 2016. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1157347932,
+    "cost": 0.04962903,
+    "seconds": 24,
+    "file": "examples/eras/round-25/face-lens-man2.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T10:07:14.419Z"
+  }
+]

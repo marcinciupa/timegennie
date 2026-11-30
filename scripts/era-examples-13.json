@@ -1,0 +1,78 @@
+{
+ "$comment": "Round 13 (Marcin, 30.11.2026): the recent past (1968 to 2022) stops with no example yet. Left out: first-digicam, face-lens and profile-angle (the model leaves their look to the code or resists it, rounds 4 and 6). A random sample person per stop.",
+ "round": 13,
+ "items": [
+  {
+   "era": "flashcube-square",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "pocket-grain",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "camcorder",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "scanned-print",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "panorama-film",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "home-edit",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "megapixel-digicam",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "mirror-selfie",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "booth-effects",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "square-filter",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "hdr-craze",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "pastel-blog",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "front-camera",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "portrait-mode",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "film-presets",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "beauty-filter",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "vertical-video",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  },
+  {
+   "era": "dual-camera",
+   "test": "First example of the recent past: does it read as that year at a glance?"
+  }
+ ]
+}

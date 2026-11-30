@@ -1,0 +1,42 @@
+[
+  {
+    "era": "now",
+    "who": "man2",
+    "age": 20,
+    "preset": "now-younger-20",
+    "tile": true,
+    "test": "Younger only, 50 to 20: same camera, light, background, clothes, framing.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. Keep this photo exactly as it is: the same camera and lens, light, colors, background, clothes, framing, pose and expression. It stays a photo taken today; change only the person's age. Show the same person at about 20 years old, changing only what their age in the photo needs to reach it: a young adult: firm skin with natural texture and visible pores, a defined jaw; keep the same eye shape and color, nose, lips, ears, bone structure and skin tone; do not beautify. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1383868068,
+    "cost": 0.04975876,
+    "seconds": 27,
+    "file": "examples/eras/round-35/now-man2-younger-20.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T19:25:45.163Z"
+  },
+  {
+    "era": "now",
+    "who": "man2",
+    "age": 30,
+    "preset": "now-younger-30",
+    "tile": true,
+    "test": "Younger only, 50 to 30: same camera, light, background, clothes, framing.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. Keep this photo exactly as it is: the same camera and lens, light, colors, background, clothes, framing, pose and expression. It stays a photo taken today; change only the person's age. Show the same person at about 30 years old, changing only what their age in the photo needs to reach it: a young adult: firm skin with natural texture and visible pores, a defined jaw; keep the same eye shape and color, nose, lips, ears, bone structure and skin tone; do not beautify. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1624669701,
+    "cost": 0.04975876,
+    "seconds": 27,
+    "file": "examples/eras/round-35/now-man2-younger-30.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T19:25:45.133Z"
+  },
+  {
+    "era": "now",
+    "who": "woman",
+    "age": 20,
+    "preset": "now-younger-20",
+    "tile": true,
+    "test": "Younger only, 30 to 20 (entry restored by hand: the log key once left out the person)",
+    "file": "examples/eras/round-35/now-woman-younger-20.jpg",
+    "model": "nano-banana-2.1"
+  }
+]

@@ -1,0 +1,7 @@
+{
+  "$comment": "Round 14 (30.11.2026): the new green-simulation stop (the 1999 simulation film), first example. Hits go straight into the panel (Marcin: examples go into the timeline at once).",
+  "round": 14,
+  "items": [
+    { "era": "green-simulation", "test": "The green grade, rain and a dark tailored coat: does it read as the film without its marks?" }
+  ]
+}

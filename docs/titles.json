@@ -1,0 +1,1388 @@
+{
+  "$comment": "The real works behind the future and never-came stops (Marcin, 30.11.2026). Research notes only: never in the app, a prompt, a demo or SEO. check.ts fails when one of these (case-sensitive) reaches a name, line, hint, people, medium or prompt. Titles that are ordinary words are not checked and are read by hand: Alien, Dune, Ring, Foundation, Metropolis, Phoenix, Utopia, The Long Game, The End of the World, Avatar, Halo, Covenant, Spartan, Judgment Day, Capitol, Delos, Rome, Hero, 300, Gladiator, Mongol, Intolerance, Kingdom, Shogun, 1917, Roma, Rapture. Which stop comes from which work: docs/research/05 to 07 and docs/RESEARCH.md section 13.",
+  "titles": [
+    {
+      "title": "Children of Men"
+    },
+    {
+      "title": "Deus Ex"
+    },
+    {
+      "title": "Human Revolution"
+    },
+    {
+      "title": "Ghost in the Shell"
+    },
+    {
+      "title": "Snowpiercer"
+    },
+    {
+      "title": "Demolition Man"
+    },
+    {
+      "title": "Detroit: Become Human"
+    },
+    {
+      "title": "Ready Player One"
+    },
+    {
+      "title": "Ministry for the Future"
+    },
+    {
+      "title": "Blade Runner"
+    },
+    {
+      "title": "Minority Report"
+    },
+    {
+      "title": "Black Panther"
+    },
+    {
+      "title": "Wakanda"
+    },
+    {
+      "title": "Pumzi"
+    },
+    {
+      "title": "Wandering Earth"
+    },
+    {
+      "title": "Jetsons"
+    },
+    {
+      "title": "Cowboy Bebop"
+    },
+    {
+      "title": "Cyberpunk 2077"
+    },
+    {
+      "title": "Fallout"
+    },
+    {
+      "title": "Space Sweepers"
+    },
+    {
+      "title": "Psycho-Pass"
+    },
+    {
+      "title": "Elysium"
+    },
+    {
+      "title": "Mass Effect"
+    },
+    {
+      "title": "Starfield"
+    },
+    {
+      "title": "Three-Body"
+    },
+    {
+      "title": "Death's End"
+    },
+    {
+      "title": "Star Trek"
+    },
+    {
+      "title": "Next Generation"
+    },
+    {
+      "title": "Chasm City"
+    },
+    {
+      "title": "Revelation Space"
+    },
+    {
+      "title": "Battle Angel"
+    },
+    {
+      "title": "Alita"
+    },
+    {
+      "title": "Gunnm"
+    },
+    {
+      "title": "Valerian"
+    },
+    {
+      "title": "City of a Thousand Planets"
+    },
+    {
+      "title": "WALL-E"
+    },
+    {
+      "title": "Kalki"
+    },
+    {
+      "title": "Futurama"
+    },
+    {
+      "title": "Knights of Sidonia"
+    },
+    {
+      "title": "Galactic Heroes"
+    },
+    {
+      "title": "Canticle for Leibowitz"
+    },
+    {
+      "title": "Planet of the Apes"
+    },
+    {
+      "title": "NieR"
+    },
+    {
+      "title": "Automata"
+    },
+    {
+      "title": "Warhammer"
+    },
+    {
+      "title": "Barbarella"
+    },
+    {
+      "title": "Doctor Who"
+    },
+    {
+      "title": "Bad Wolf"
+    },
+    {
+      "title": "The Time Machine"
+    },
+    {
+      "title": "Book of the New Sun"
+    },
+    {
+      "title": "House of Suns"
+    },
+    {
+      "title": "The Night Land"
+    },
+    {
+      "title": "The City and the Stars"
+    },
+    {
+      "title": "Last and First Men"
+    },
+    {
+      "title": "The Dying Earth"
+    },
+    {
+      "title": "Star Maker"
+    },
+    {
+      "title": "Restaurant at the End of the Universe"
+    },
+    {
+      "title": "Hitchhiker"
+    },
+    {
+      "title": "The Last Question"
+    },
+    {
+      "title": "Paris in the Twentieth Century"
+    },
+    {
+      "title": "The Silent Star"
+    },
+    {
+      "title": "First Spaceship on Venus"
+    },
+    {
+      "title": "Just Imagine"
+    },
+    {
+      "title": "Nineteen Eighty-Four"
+    },
+    {
+      "title": "Big Brother"
+    },
+    {
+      "title": "Monsanto"
+    },
+    {
+      "title": "Escape from New York"
+    },
+    {
+      "title": "Space: 1999"
+    },
+    {
+      "title": "Moonbase Alpha"
+    },
+    {
+      "title": "Patlabor"
+    },
+    {
+      "title": "Strange Days"
+    },
+    {
+      "title": "Looking Backward"
+    },
+    {
+      "title": "Tekhnika Molodezhi"
+    },
+    {
+      "title": "Expo '70"
+    },
+    {
+      "title": "Astro Boy"
+    },
+    {
+      "title": "Tetsuwan Atom"
+    },
+    {
+      "title": "Back to the Future"
+    },
+    {
+      "title": "The Running Man"
+    },
+    {
+      "title": "Rollerball"
+    },
+    {
+      "title": "Akira"
+    },
+    {
+      "title": "Johnny Mnemonic"
+    },
+    {
+      "title": "Soylent Green"
+    },
+    {
+      "title": "Space Odyssey"
+    },
+    {
+      "title": "The Year We Make Contact"
+    },
+    {
+      "title": "Hyperion"
+    },
+    {
+      "title": "The Expanse"
+    },
+    {
+      "title": "Interstellar"
+    },
+    {
+      "title": "Disneyland"
+    },
+    {
+      "title": "General Motors"
+    },
+    {
+      "title": "Matrix"
+    },
+    {
+      "title": "Morpheus"
+    },
+    {
+      "title": "The Fifth Element"
+    },
+    {
+      "title": "Fifth Element"
+    },
+    {
+      "title": "Leeloo"
+    },
+    {
+      "title": "Korben Dallas"
+    },
+    {
+      "title": "Korben"
+    },
+    {
+      "title": "Zorg"
+    },
+    {
+      "title": "Ruby Rhod"
+    },
+    {
+      "title": "Plavalaguna"
+    },
+    {
+      "title": "Logan's Run"
+    },
+    {
+      "title": "Logan 5"
+    },
+    {
+      "title": "Jessica 6"
+    },
+    {
+      "title": "Starfleet"
+    },
+    {
+      "title": "Spock"
+    },
+    {
+      "title": "Captain Kirk"
+    },
+    {
+      "title": "USS Enterprise"
+    },
+    {
+      "title": "Zardoz"
+    },
+    {
+      "title": "Terminator"
+    },
+    {
+      "title": "Skynet"
+    },
+    {
+      "title": "John Connor"
+    },
+    {
+      "title": "Sarah Connor"
+    },
+    {
+      "title": "Kyle Reese"
+    },
+    {
+      "title": "Cyberdyne"
+    },
+    {
+      "title": "Total Recall"
+    },
+    {
+      "title": "Quaid"
+    },
+    {
+      "title": "Kuato"
+    },
+    {
+      "title": "Cohaagen"
+    },
+    {
+      "title": "Rekall"
+    },
+    {
+      "title": "Venusville"
+    },
+    {
+      "title": "Na'vi"
+    },
+    {
+      "title": "Pandora"
+    },
+    {
+      "title": "Neytiri"
+    },
+    {
+      "title": "Jake Sully"
+    },
+    {
+      "title": "Unobtanium"
+    },
+    {
+      "title": "Omaticaya"
+    },
+    {
+      "title": "Master Chief"
+    },
+    {
+      "title": "Cortana"
+    },
+    {
+      "title": "UNSC"
+    },
+    {
+      "title": "Idiocracy"
+    },
+    {
+      "title": "Brawndo"
+    },
+    {
+      "title": "Joe Bauers"
+    },
+    {
+      "title": "Camacho"
+    },
+    {
+      "title": "Horizon Zero Dawn"
+    },
+    {
+      "title": "Zero Dawn"
+    },
+    {
+      "title": "Aloy"
+    },
+    {
+      "title": "Thunderjaw"
+    },
+    {
+      "title": "Tallneck"
+    },
+    {
+      "title": "Things to Come"
+    },
+    {
+      "title": "The Shape of Things to Come"
+    },
+    {
+      "title": "Everytown"
+    },
+    {
+      "title": "Wings Over the World"
+    },
+    {
+      "title": "John Cabal"
+    },
+    {
+      "title": "When the Sleeper Wakes"
+    },
+    {
+      "title": "The Sleeper Awakes"
+    },
+    {
+      "title": "Ostrog"
+    },
+    {
+      "title": "Brave New World"
+    },
+    {
+      "title": "Bernard Marx"
+    },
+    {
+      "title": "Lenina Crowne"
+    },
+    {
+      "title": "Mustapha Mond"
+    },
+    {
+      "title": "Judge Dredd"
+    },
+    {
+      "title": "Dredd"
+    },
+    {
+      "title": "Mega-City One"
+    },
+    {
+      "title": "Mega-City"
+    },
+    {
+      "title": "Lawgiver"
+    },
+    {
+      "title": "2000 AD"
+    },
+    {
+      "title": "Altered Carbon"
+    },
+    {
+      "title": "Takeshi Kovacs"
+    },
+    {
+      "title": "Kovacs"
+    },
+    {
+      "title": "Laurens Bancroft"
+    },
+    {
+      "title": "Bay City"
+    },
+    {
+      "title": "Meths"
+    },
+    {
+      "title": "Westworld"
+    },
+    {
+      "title": "Dolores Abernathy"
+    },
+    {
+      "title": "Maeve Millay"
+    },
+    {
+      "title": "Mad Max"
+    },
+    {
+      "title": "Fury Road"
+    },
+    {
+      "title": "Furiosa"
+    },
+    {
+      "title": "Immortan Joe"
+    },
+    {
+      "title": "Road Warrior"
+    },
+    {
+      "title": "Max Rockatansky"
+    },
+    {
+      "title": "Fahrenheit 451"
+    },
+    {
+      "title": "Guy Montag"
+    },
+    {
+      "title": "Montag"
+    },
+    {
+      "title": "Clarisse McClellan"
+    },
+    {
+      "title": "Captain Beatty"
+    },
+    {
+      "title": "Hunger Games"
+    },
+    {
+      "title": "Katniss"
+    },
+    {
+      "title": "Panem"
+    },
+    {
+      "title": "Mockingjay"
+    },
+    {
+      "title": "Peeta"
+    },
+    {
+      "title": "Effie Trinket"
+    },
+    {
+      "title": "Ex Machina"
+    },
+    {
+      "title": "Nathan Bateman"
+    },
+    {
+      "title": "Caleb Smith"
+    },
+    {
+      "title": "Gattaca"
+    },
+    {
+      "title": "Vincent Freeman"
+    },
+    {
+      "title": "Jerome Morrow"
+    },
+    {
+      "title": "Tron"
+    },
+    {
+      "title": "Kevin Flynn"
+    },
+    {
+      "title": "Encom"
+    },
+    {
+      "title": "Master Control Program"
+    },
+    {
+      "title": "Light Cycle"
+    },
+    {
+      "title": "Escape from L.A."
+    },
+    {
+      "title": "Escape from LA"
+    },
+    {
+      "title": "Snake Plissken"
+    },
+    {
+      "title": "Plissken"
+    },
+    {
+      "title": "A Boy and His Dog"
+    },
+    {
+      "title": "Far Cry Primal"
+    },
+    {
+      "title": "Far Cry"
+    },
+    {
+      "title": "Oros"
+    },
+    {
+      "title": "Takkar"
+    },
+    {
+      "title": "Wenja"
+    },
+    {
+      "title": "Udam"
+    },
+    {
+      "title": "Izila"
+    },
+    {
+      "title": "Belshazzar"
+    },
+    {
+      "title": "Leonidas"
+    },
+    {
+      "title": "Xerxes"
+    },
+    {
+      "title": "Gorgo"
+    },
+    {
+      "title": "Ephialtes"
+    },
+    {
+      "title": "Dilios"
+    },
+    {
+      "title": "Assassin's Creed Odyssey"
+    },
+    {
+      "title": "Assassin's Creed"
+    },
+    {
+      "title": "Kassandra"
+    },
+    {
+      "title": "Alexios"
+    },
+    {
+      "title": "Ikaros"
+    },
+    {
+      "title": "Animus"
+    },
+    {
+      "title": "Ying Xiong"
+    },
+    {
+      "title": "Lucius Vorenus"
+    },
+    {
+      "title": "Titus Pullo"
+    },
+    {
+      "title": "Vorenus"
+    },
+    {
+      "title": "Pullo"
+    },
+    {
+      "title": "Cleopatra"
+    },
+    {
+      "title": "Maximus"
+    },
+    {
+      "title": "Commodus"
+    },
+    {
+      "title": "Decimus Meridius"
+    },
+    {
+      "title": "Proximo"
+    },
+    {
+      "title": "Queen Seondeok"
+    },
+    {
+      "title": "Seondeok"
+    },
+    {
+      "title": "Mishil"
+    },
+    {
+      "title": "Bidam"
+    },
+    {
+      "title": "Hwarang"
+    },
+    {
+      "title": "The Northman"
+    },
+    {
+      "title": "Amleth"
+    },
+    {
+      "title": "Fjölnir"
+    },
+    {
+      "title": "Fjolnir"
+    },
+    {
+      "title": "Ponniyin Selvan"
+    },
+    {
+      "title": "Vandiyathevan"
+    },
+    {
+      "title": "Nandini"
+    },
+    {
+      "title": "Kundavai"
+    },
+    {
+      "title": "Arulmozhi"
+    },
+    {
+      "title": "Aditha Karikalan"
+    },
+    {
+      "title": "Vinland Saga"
+    },
+    {
+      "title": "Vinland"
+    },
+    {
+      "title": "Thorfinn"
+    },
+    {
+      "title": "Askeladd"
+    },
+    {
+      "title": "Thorkell"
+    },
+    {
+      "title": "Canute"
+    },
+    {
+      "title": "Temüjin"
+    },
+    {
+      "title": "Temujin"
+    },
+    {
+      "title": "Genghis Khan"
+    },
+    {
+      "title": "Jamukha"
+    },
+    {
+      "title": "Börte"
+    },
+    {
+      "title": "Borte"
+    },
+    {
+      "title": "Ghost of Tsushima"
+    },
+    {
+      "title": "Tsushima"
+    },
+    {
+      "title": "Jin Sakai"
+    },
+    {
+      "title": "Khotun Khan"
+    },
+    {
+      "title": "Kurosawa"
+    },
+    {
+      "title": "The Seventh Seal"
+    },
+    {
+      "title": "Seventh Seal"
+    },
+    {
+      "title": "Det sjunde inseglet"
+    },
+    {
+      "title": "Antonius Block"
+    },
+    {
+      "title": "Assassin's Creed: Brotherhood"
+    },
+    {
+      "title": "Ezio Auditore"
+    },
+    {
+      "title": "Ezio"
+    },
+    {
+      "title": "Borgia"
+    },
+    {
+      "title": "Wolf Hall"
+    },
+    {
+      "title": "The Mirror and the Light"
+    },
+    {
+      "title": "Thomas Cromwell"
+    },
+    {
+      "title": "Cromwell"
+    },
+    {
+      "title": "Lee Chang"
+    },
+    {
+      "title": "Ashin"
+    },
+    {
+      "title": "Shōgun"
+    },
+    {
+      "title": "Toranaga"
+    },
+    {
+      "title": "Mariko"
+    },
+    {
+      "title": "Blackthorne"
+    },
+    {
+      "title": "Anjin"
+    },
+    {
+      "title": "Ghost of Yōtei"
+    },
+    {
+      "title": "Ghost of Yotei"
+    },
+    {
+      "title": "Yōtei"
+    },
+    {
+      "title": "Yotei"
+    },
+    {
+      "title": "Atsu"
+    },
+    {
+      "title": "Pirates of the Caribbean"
+    },
+    {
+      "title": "Curse of the Black Pearl"
+    },
+    {
+      "title": "Black Pearl"
+    },
+    {
+      "title": "Jack Sparrow"
+    },
+    {
+      "title": "Barbossa"
+    },
+    {
+      "title": "Davy Jones"
+    },
+    {
+      "title": "Kraken"
+    },
+    {
+      "title": "Black Flag"
+    },
+    {
+      "title": "Bajirao Mastani"
+    },
+    {
+      "title": "Bajirao"
+    },
+    {
+      "title": "Mastani"
+    },
+    {
+      "title": "Kashibai"
+    },
+    {
+      "title": "Aaina Mahal"
+    },
+    {
+      "title": "Mughal-e-Azam"
+    },
+    {
+      "title": "Jodhaa Akbar"
+    },
+    {
+      "title": "Story of Yanxi Palace"
+    },
+    {
+      "title": "Yanxi Palace"
+    },
+    {
+      "title": "Wei Yingluo"
+    },
+    {
+      "title": "Empresses in the Palace"
+    },
+    {
+      "title": "Qianlong"
+    },
+    {
+      "title": "Barry Lyndon"
+    },
+    {
+      "title": "Lyndon"
+    },
+    {
+      "title": "Redmond Barry"
+    },
+    {
+      "title": "The Rose of Versailles"
+    },
+    {
+      "title": "Rose of Versailles"
+    },
+    {
+      "title": "Lady Oscar"
+    },
+    {
+      "title": "Berusaiyu no Bara"
+    },
+    {
+      "title": "André Grandier"
+    },
+    {
+      "title": "Marie Antoinette"
+    },
+    {
+      "title": "Bridgerton"
+    },
+    {
+      "title": "Whistledown"
+    },
+    {
+      "title": "Lady Whistledown"
+    },
+    {
+      "title": "Simon Basset"
+    },
+    {
+      "title": "Queen Charlotte"
+    },
+    {
+      "title": "The Good, the Bad and the Ugly"
+    },
+    {
+      "title": "Il buono, il brutto, il cattivo"
+    },
+    {
+      "title": "Tuco"
+    },
+    {
+      "title": "Man with No Name"
+    },
+    {
+      "title": "Rurouni Kenshin"
+    },
+    {
+      "title": "Kenshin"
+    },
+    {
+      "title": "Himura"
+    },
+    {
+      "title": "Battōsai"
+    },
+    {
+      "title": "Battosai"
+    },
+    {
+      "title": "Samurai X"
+    },
+    {
+      "title": "Lagaan"
+    },
+    {
+      "title": "Champaner"
+    },
+    {
+      "title": "Bhuvan"
+    },
+    {
+      "title": "Bram Stoker's Dracula"
+    },
+    {
+      "title": "Dracula"
+    },
+    {
+      "title": "Bram Stoker"
+    },
+    {
+      "title": "Mina Harker"
+    },
+    {
+      "title": "Van Helsing"
+    },
+    {
+      "title": "Harker"
+    },
+    {
+      "title": "Red Dead Redemption"
+    },
+    {
+      "title": "Red Dead"
+    },
+    {
+      "title": "Van der Linde"
+    },
+    {
+      "title": "Arthur Morgan"
+    },
+    {
+      "title": "Dutch van der Linde"
+    },
+    {
+      "title": "Rockstar Games"
+    },
+    {
+      "title": "Mr. Sunshine"
+    },
+    {
+      "title": "Eugene Choi"
+    },
+    {
+      "title": "Go Ae-shin"
+    },
+    {
+      "title": "Go Ae-sin"
+    },
+    {
+      "title": "Kim Hee-seong"
+    },
+    {
+      "title": "Gu Dong-mae"
+    },
+    {
+      "title": "Devdas"
+    },
+    {
+      "title": "Chandramukhi"
+    },
+    {
+      "title": "Sanjay Leela Bhansali"
+    },
+    {
+      "title": "Titanic"
+    },
+    {
+      "title": "Jack Dawson"
+    },
+    {
+      "title": "Rose DeWitt Bukater"
+    },
+    {
+      "title": "White Star Line"
+    },
+    {
+      "title": "Heart of the Ocean"
+    },
+    {
+      "title": "RMS Titanic"
+    },
+    {
+      "title": "Schofield"
+    },
+    {
+      "title": "All Quiet on the Western Front"
+    },
+    {
+      "title": "Sam Mendes"
+    },
+    {
+      "title": "Roger Deakins"
+    },
+    {
+      "title": "Demon Slayer"
+    },
+    {
+      "title": "Kimetsu no Yaiba"
+    },
+    {
+      "title": "Kimetsu"
+    },
+    {
+      "title": "Tanjiro"
+    },
+    {
+      "title": "Nezuko"
+    },
+    {
+      "title": "Zenitsu"
+    },
+    {
+      "title": "Inosuke"
+    },
+    {
+      "title": "Rengoku"
+    },
+    {
+      "title": "Hashira"
+    },
+    {
+      "title": "ufotable"
+    },
+    {
+      "title": "The Wind Rises"
+    },
+    {
+      "title": "The Great Gatsby"
+    },
+    {
+      "title": "Gatsby"
+    },
+    {
+      "title": "Daisy Buchanan"
+    },
+    {
+      "title": "Nick Carraway"
+    },
+    {
+      "title": "Tom Buchanan"
+    },
+    {
+      "title": "West Egg"
+    },
+    {
+      "title": "East Egg"
+    },
+    {
+      "title": "Baz Luhrmann"
+    },
+    {
+      "title": "Raise the Red Lantern"
+    },
+    {
+      "title": "Songlian"
+    },
+    {
+      "title": "Zhang Yimou"
+    },
+    {
+      "title": "The Grand Budapest Hotel"
+    },
+    {
+      "title": "Grand Budapest"
+    },
+    {
+      "title": "Zubrowka"
+    },
+    {
+      "title": "Mendl's"
+    },
+    {
+      "title": "Gustave H"
+    },
+    {
+      "title": "Zero Moustafa"
+    },
+    {
+      "title": "Boy with Apple"
+    },
+    {
+      "title": "Wes Anderson"
+    },
+    {
+      "title": "L.A. Noire"
+    },
+    {
+      "title": "LA Noire"
+    },
+    {
+      "title": "Cole Phelps"
+    },
+    {
+      "title": "Team Bondi"
+    },
+    {
+      "title": "MotionScan"
+    },
+    {
+      "title": "Pleasantville"
+    },
+    {
+      "title": "BioShock"
+    },
+    {
+      "title": "Bioshock"
+    },
+    {
+      "title": "Andrew Ryan"
+    },
+    {
+      "title": "Big Daddy"
+    },
+    {
+      "title": "Little Sister"
+    },
+    {
+      "title": "Splicers"
+    },
+    {
+      "title": "Irrational Games"
+    },
+    {
+      "title": "BioShock Infinite"
+    },
+    {
+      "title": "Mad Men"
+    },
+    {
+      "title": "Don Draper"
+    },
+    {
+      "title": "Sterling Cooper"
+    },
+    {
+      "title": "Peggy Olson"
+    },
+    {
+      "title": "Joan Holloway"
+    },
+    {
+      "title": "Roger Sterling"
+    },
+    {
+      "title": "Betty Draper"
+    },
+    {
+      "title": "Matthew Weiner"
+    },
+    {
+      "title": "In the Mood for Love"
+    },
+    {
+      "title": "Chow Mo-wan"
+    },
+    {
+      "title": "Su Li-zhen"
+    },
+    {
+      "title": "Wong Kar-wai"
+    },
+    {
+      "title": "Fa yeung nin wa"
+    },
+    {
+      "title": "Alfonso Cuarón"
+    },
+    {
+      "title": "Cuarón"
+    },
+    {
+      "title": "Stranger Things"
+    },
+    {
+      "title": "Hawkins"
+    },
+    {
+      "title": "Demogorgon"
+    },
+    {
+      "title": "Duffer Brothers"
+    },
+    {
+      "title": "Hopper"
+    },
+    {
+      "title": "Steve Harrington"
+    },
+    {
+      "title": "Grand Theft Auto"
+    },
+    {
+      "title": "Vice City"
+    },
+    {
+      "title": "GTA"
+    },
+    {
+      "title": "Tommy Vercetti"
+    },
+    {
+      "title": "Miami Vice"
+    },
+    {
+      "title": "Rockstar North"
+    },
+    {
+      "title": "Amélie"
+    },
+    {
+      "title": "Amelie"
+    },
+    {
+      "title": "Amélie Poulain"
+    },
+    {
+      "title": "Deux Moulins"
+    },
+    {
+      "title": "Jean-Pierre Jeunet"
+    },
+    {
+      "title": "Witcher"
+    },
+    {
+      "title": "Wiedźmin"
+    },
+    {
+      "title": "Wiedzmin"
+    },
+    {
+      "title": "Geralt"
+    },
+    {
+      "title": "Ciri"
+    },
+    {
+      "title": "Yennefer"
+    },
+    {
+      "title": "Velen"
+    },
+    {
+      "title": "Novigrad"
+    },
+    {
+      "title": "Rivia"
+    },
+    {
+      "title": "Kaer Morhen"
+    },
+    {
+      "title": "Wild Hunt"
+    },
+    {
+      "title": "Lord of the Rings"
+    },
+    {
+      "title": "Middle-earth"
+    },
+    {
+      "title": "Gandalf"
+    },
+    {
+      "title": "Frodo"
+    },
+    {
+      "title": "Aragorn"
+    },
+    {
+      "title": "Sauron"
+    },
+    {
+      "title": "Mordor"
+    },
+    {
+      "title": "Rohan"
+    },
+    {
+      "title": "Rivendell"
+    },
+    {
+      "title": "Hobbit"
+    },
+    {
+      "title": "Tolkien"
+    },
+    {
+      "title": "Gondor"
+    },
+    {
+      "title": "Legolas"
+    },
+    {
+      "title": "Fellowship of the Ring"
+    }
+  ]
+}

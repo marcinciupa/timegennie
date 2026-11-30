@@ -1,0 +1,22 @@
+{
+  "$comment": "Round 3 of era examples (Marcin, 30.11.2026): the profile step for the eight profile-only stops (the sample person turned to a strict side profile once, then the era on top), and the eight close ones of round 2 again on the same person as in round 2, so before and after compare honestly. Results and lessons: docs/examples-lessons.md.",
+  "round": 3,
+  "items": [
+    { "era": "egyptian-wall", "who": "man", "source": "profile", "retry": true, "test": "The profile step: does the tomb profile become HIS profile (nose, lips, chin)?" },
+    { "era": "silhouette", "who": "woman", "source": "profile", "retry": true, "test": "The profile step: the cut outline should be her own forehead, nose, lips and chin." },
+    { "era": "red-figure", "who": "man", "source": "profile", "retry": true, "test": "The profile step plus the new flat-terracotta, black-line-only wording." },
+    { "era": "court-miniature", "who": "man", "source": "profile", "retry": true, "test": "The profile step on a miniature that already worked: does likeness improve further?" },
+    { "era": "tempera-profile", "who": "woman", "source": "profile", "test": "New: an early Renaissance profile on panel from her real profile." },
+    { "era": "traced-profile", "who": "woman", "source": "profile", "test": "New: the machine-traced roundel from her real profile." },
+    { "era": "palace-relief", "who": "man", "source": "profile", "test": "New: a carved palace relief from his real profile." },
+    { "era": "egyptian-relief", "who": "man", "source": "profile", "test": "New: a sunk relief in sandstone from his real profile." },
+    { "era": "y2k-digicam", "who": "man", "retry": true, "test": "Party lights and blurred shapes with no faces: the party back without strangers?" },
+    { "era": "mall-glamour", "who": "man", "settings": { "styling": "denim" }, "retry": true, "test": "A styling that fits the man (denim and pearls) instead of the boa default." },
+    { "era": "gentle-garden", "who": "woman", "retry": true, "test": "Same woman again: the statue as a sphinx rather than an angel?" },
+    { "era": "supercontinent-fossil", "who": "woman", "retry": true, "test": "A slab photographed from above: a real fossil impression instead of a cliff relief?" },
+    { "era": "gold-ground-panel", "who": "woman", "retry": true, "test": "A red mantle and uncovered hair: an ordinary person on gold, no devotional reading." },
+    { "era": "manuscript", "who": "woman", "retry": true, "test": "A gold medallion instead of a letter, everyday clothes instead of a veil and crown." },
+    { "era": "press-flash", "who": "woman", "retry": true, "test": "The face blown almost white by the flashbulb, a hard shadow behind." },
+    { "era": "telescreen-1984", "who": "woman", "retry": true, "test": "The camera looking down from the ceiling corner through a curved lens." }
+  ]
+}

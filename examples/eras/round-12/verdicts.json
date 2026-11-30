@@ -1,0 +1,26 @@
+{
+  "dutch-portrait": {
+    "mark": "hit",
+    "note": "The target age alone (70): the model judged the photo, the aging holds and so does the likeness."
+  },
+  "cabinet-card": {
+    "mark": "hit",
+    "note": "The target age alone (50): the model judged the photo, the aging holds and so does the likeness."
+  },
+  "red-sun-shore": {
+    "mark": "hit",
+    "note": "The target age alone (90): the model judged the photo, the aging holds and so does the likeness."
+  },
+  "northern-oil": {
+    "mark": "hit",
+    "note": "The target age alone (60): the model judged the photo, the aging holds and so does the likeness."
+  },
+  "film-sim": {
+    "mark": "hit",
+    "note": "The target age alone (45): the model judged the photo, the aging holds and so does the likeness."
+  },
+  "platinum-print": {
+    "mark": "hit",
+    "note": "The target age alone (80): the model judged the photo, the aging holds and so does the likeness."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$comment": "Round 31 (30.11.2026): the two off-stage mods (the awards night, the desert premiere).",
+  "round": 32,
+  "items": [
+    {
+      "era": "studio-glamour",
+      "preset": "studio-glamour-awards-night",
+      "tile": true,
+      "test": "Red carpet and flashes, no trophy, no logo."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+name: timegennie
+
+# Docker keeps container logs forever by default; cap them at 5 × 10 MB per service.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: timegennie
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-timegennie_local}
+      POSTGRES_DB: timegennie
+    ports:
+      - "127.0.0.1:5493:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U timegennie"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    logging: *logging
+
+  app:
+    build:
+      context: .
+      dockerfile: apps/app/Dockerfile
+      args:
+        # built into the browser code: links to the legal pages, optional analytics behind the cookie banner
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://localhost:3701}
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+        # where visitors get the public example pictures and clips
+        NEXT_PUBLIC_MEDIA_URL: ${NEXT_PUBLIC_MEDIA_URL-https://media.timegennie.ai}
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://timegennie:${POSTGRES_PASSWORD:-timegennie_local}@db:5432/timegennie
+      MEDIA_DIR: /data/media
+      PORT: "3218"
+    ports:
+      # 127.0.0.1 only: on a server Caddy serves the app over HTTPS, and ports Docker publishes skip the firewall (ufw)
+      - "127.0.0.1:3702:3218"
+    volumes:
+      - ./data/media:/data/media # same folder the dev server writes to
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    logging: *logging
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3702}
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+        NEXT_PUBLIC_MEDIA_URL: ${NEXT_PUBLIC_MEDIA_URL-https://media.timegennie.ai}
+    environment:
+      PORT: "3208"
+      # Where the landing reads prices: straight to the app, not around through the public address.
+      APP_INTERNAL_URL: http://app:3218
+    ports:
+      - "127.0.0.1:3701:3208"
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  db_data:

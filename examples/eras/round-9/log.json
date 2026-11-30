@@ -1,0 +1,58 @@
+[
+  {
+    "era": "ring-elite",
+    "who": "woman",
+    "retry": true,
+    "test": "Loose linen and bare forearms: no exoskeleton.",
+    "preset": "ring-elite-ring",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. 22nd-century orbital elite portrait: immaculate loose white linen, bare forearms with a slim silver bracelet, on a manicured lawn inside a vast rotating ring habitat, curved horizon rising into the sky, soft perfect daylight, polished calm luxury. Dressed and styled for the time: white linen above; dust and bolted-on exoskeletons below. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 696600935,
+    "cost": 0.04949849,
+    "seconds": 22,
+    "file": "examples/eras/round-9/ring-elite-woman.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T00:07:25.646Z"
+  },
+  {
+    "era": "porcelain-android",
+    "who": "man",
+    "retry": true,
+    "test": "The game's temple light out, a clearly visible seam instead.",
+    "preset": "porcelain-android-street",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. The face rendered as a near-future human-like android: flawless porcelain-smooth skin with a fine, clearly visible panel seam along the jaw and down the neck, minimalist pale grey jacket, soft overcast light, snowy rust-belt city of glass towers behind, crisp game-engine realism. Dressed and styled for the time: porcelain-smooth skin with faint panel seams, minimalist pale jackets. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 2013272841,
+    "cost": 0.04949849,
+    "seconds": 22,
+    "file": "examples/eras/round-9/porcelain-android-man.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T00:07:25.655Z"
+  },
+  {
+    "era": "starless-dark",
+    "who": "man",
+    "retry": true,
+    "test": "A thought inside a lonely thinking machine, threads of light.",
+    "preset": "starless-dark-memory",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. The same person's face as a faint thought held inside a vast, lonely thinking machine in infinite darkness: soft grey light from pure black, fine threads of light like circuitry fading out at the edges, minimal and quiet, the features gentle but clearly recognizable. Dressed and styled for the time: only a memory. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 230206970,
+    "cost": 0.04949849,
+    "seconds": 18,
+    "file": "examples/eras/round-9/starless-dark-man.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T00:07:43.545Z"
+  },
+  {
+    "era": "hundred-divine-years",
+    "who": "man",
+    "retry": true,
+    "test": "The person as themselves, the lotus far behind: no idol.",
+    "preset": "hundred-divine-years-relief",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Portrait of the person as themselves at the close of a cosmic cycle: their own face softly lit in warm gold, a simple pale robe, far behind them a vast lotus of light opening into deep violet space, calm and respectful, a quiet photograph rather than an icon. Dressed and styled for the time: you, serene. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1282582981,
+    "cost": 0.04949849,
+    "seconds": 26,
+    "file": "examples/eras/round-9/hundred-divine-years-man.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T00:07:51.500Z"
+  }
+]

@@ -1,0 +1,202 @@
+{
+  "cave-ochre": {
+    "mark": "hit",
+    "note": "Hand stencils and red dots, pale calcite, one contour, no torch in frame: a real cave wall now."
+  },
+  "egyptian-wall": {
+    "mark": "close",
+    "note": "Huge step in the look (white plaster, a blue-black wig of fine strands with a white band, thin red-brown lines). Likeness still weak: a profile from a frontal photo needs the profile step."
+  },
+  "mummy-portrait": {
+    "mark": "hit",
+    "note": "Rounded panel, grave gaze from the era's own expression, split along the grain."
+  },
+  "stained-glass": {
+    "mark": "hit",
+    "note": "No halo: the positive description (a donor panel, cobalt quarries behind the head) beat the church association. Iron bars and streaky glass."
+  },
+  "silhouette": {
+    "mark": "close",
+    "note": "Now one solid black shape as in museums; the profile is still invented from a frontal photo."
+  },
+  "woodblock-print": {
+    "mark": "hit",
+    "note": "The real face convention (white paper, a few lines) in three-quarter view, still clearly him."
+  },
+  "dutch-portrait": {
+    "mark": "hit",
+    "note": "White linen cap, ruddy cheeks, painterly ruff; aging to 70 again convincing."
+  },
+  "mirror-plate": {
+    "mark": "hit",
+    "note": "Soft silver tones and a rainbow tarnish bloom at the edge instead of the tintype look."
+  },
+  "instant-square": {
+    "mark": "hit",
+    "note": "Alone: the plural-people fix worked."
+  },
+  "y2k-digicam": {
+    "mark": "close",
+    "note": "Framing kept and no printed T-shirt, but the party vanished (a plain wall). Now asks for party lights and blurred shapes with no faces."
+  },
+  "mall-glamour": {
+    "mark": "close",
+    "note": "The boa default lands on a man too: styling defaults should depend on the person (next: a gender-aware styling default)."
+  },
+  "belle-2000": {
+    "mark": "hit",
+    "note": "Flat lithograph inks, canvas bat wings, biplanes instead of angels."
+  },
+  "hover-2015": {
+    "mark": "hit",
+    "note": "A photographed 1989 still, waist-up, our own bubble pods and a teal board."
+  },
+  "acid-rain-2019": {
+    "mark": "hit",
+    "note": "Backlight in haze, a searchlight, the face half in shadow: noir light."
+  },
+  "street-chrome": {
+    "mark": "hit",
+    "note": "The acid-yellow key against cyan reads as that 2077 look without any of its marks."
+  },
+  "sunlight-pilot": {
+    "mark": "hit",
+    "note": "The sheen is visible: 'the skin is the only warm color' protected it."
+  },
+  "gentle-garden": {
+    "mark": "close",
+    "note": "A winged statue on a bronze pedestal and purple-brown albumen; the statue reads as an angel rather than a sphinx."
+  },
+  "supercontinent-fossil": {
+    "mark": "close",
+    "note": "Still a relief in a cliff rather than a flat impression; next: a slab photographed from directly above."
+  },
+  "mind-of-stars": {
+    "mark": "hit",
+    "note": "A deep-field telescope look in warm galaxies, not a glitter filter."
+  },
+  "last-light": {
+    "mark": "hit",
+    "note": "Amber floodlight, rusty shelters, a rocket of patched metal."
+  },
+  "gold-ground-panel": {
+    "mark": "close",
+    "note": "A blue mantle and a veil on a woman read as a devotional figure even without a halo: clothing carries iconography too. Now a red mantle, uncovered hair, an ordinary person."
+  },
+  "persian-miniature": {
+    "mark": "hit",
+    "note": "Jewel garden, stream, cypress, almond eyes, still her."
+  },
+  "court-miniature": {
+    "mark": "hit",
+    "note": "Strict profile with a lotus, pearls and a turban, gold border."
+  },
+  "red-figure": {
+    "mark": "close",
+    "note": "A frontal, shaded modern-illustration face on a plate. Now: profile, flat terracotta, only raised black lines."
+  },
+  "manuscript": {
+    "mark": "close",
+    "note": "A letter D appeared and a crown with a veil gave a devotional tone. Now a gold medallion and an everyday tunic."
+  },
+  "embroidery-frieze": {
+    "mark": "hit",
+    "note": "Wool on linen with border beasts; the face readable in thread."
+  },
+  "baroque-oil": {
+    "mark": "hit",
+    "note": "One strong light out of darkness, lace collar, still him."
+  },
+  "pastel-portrait": {
+    "mark": "hit",
+    "note": "Powdery pastel on blue paper, a powdered wig."
+  },
+  "cabinet-card": {
+    "mark": "hit",
+    "note": "A Victorian studio card and aging to 50 in one edit: subtle and convincing."
+  },
+  "box-snapshot": {
+    "mark": "hit",
+    "note": "Porch, a car, sun and a white border: a real mid-century snapshot."
+  },
+  "press-flash": {
+    "mark": "close",
+    "note": "A hat and a dark background but none of the flashbulb's hard light. Now the face blown almost white with a hard shadow."
+  },
+  "color-slide": {
+    "mark": "hit",
+    "note": "Saturated slide color, a deep blue sea, a yellow blouse."
+  },
+  "faded-color-print": {
+    "mark": "hit",
+    "note": "The 1960s magenta-faded print with a scalloped edge."
+  },
+  "disposable": {
+    "mark": "hit",
+    "note": "Harsh flash, fast falloff to black, string lights."
+  },
+  "booth-strip": {
+    "mark": "hit",
+    "note": "The model drew the whole four-frame strip with four expressions in one edit: one edit, not four."
+  },
+  "webcam-chat": {
+    "mark": "hit",
+    "note": "Monitor glow from below, noise, a dark bedroom."
+  },
+  "flip-phone": {
+    "mark": "close",
+    "note": "Too clean for a VGA phone: the down-sampling and JPEG belong to code."
+  },
+  "school-portrait": {
+    "mark": "close",
+    "note": "Laser backdrop and sweater right, but the model made her a child: the school word pulls the age down. Out of the panel (30.11.2026 curation)."
+  },
+  "telescreen-1984": {
+    "mark": "close",
+    "note": "Bleak and grey but seen from the front, not from the ceiling. Now the camera looks down from the corner."
+  },
+  "plastic-home-1986": {
+    "mark": "hit",
+    "note": "A 1957 ad: push-button kitchen, a little robot, pearls."
+  },
+  "deco-machine-2026": {
+    "mark": "hit",
+    "note": "Silent-film silver, deco costume, stepped towers and biplanes, no machine woman."
+  },
+  "red-star-2000": {
+    "mark": "hit",
+    "note": "A gouache magazine cover: domed city, monorail, rockets, no state symbols."
+  },
+  "atomic-vault": {
+    "mark": "hit",
+    "note": "A sky-blue work shirt, a 1950s car, a green radar terminal: the vibe without any of the game's marks."
+  },
+  "gothic-empire": {
+    "mark": "hit",
+    "note": "A brass eyepiece, ornate armor, a cathedral: grimdark vibe without the trademarks."
+  },
+  "groovy-40000": {
+    "mark": "hit",
+    "note": "Silver couture, fur-lined pink cabin, lava lamps; tasteful."
+  },
+  "frozen-engineer": {
+    "mark": "hit",
+    "note": "Frost on the lashes, a rescue suit, engine plumes over frozen towers."
+  },
+  "mars-drifter": {
+    "mark": "hit",
+    "note": "A cel-shaded space-noir anime portrait without the hero's suit or hair."
+  },
+  "cruise-ark": {
+    "mark": "hit",
+    "note": "A pastel tracksuit in a floating chair on a glossy space promenade; affectionate."
+  },
+  "red-sun-shore": {
+    "mark": "hit",
+    "note": "Aged to 90 on the dying-sun shore: the strongest picture of the round."
+  },
+  "first-light-again": {
+    "mark": "hit",
+    "note": "Ochre and charcoal lit by the burst of a new universe."
+  }
+}

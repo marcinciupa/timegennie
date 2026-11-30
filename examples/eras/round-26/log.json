@@ -1,0 +1,15 @@
+[
+  {
+    "era": "maya-mural",
+    "test": "A Classic Maya palace mural: Maya blue, a red-brown outline, the person as themselves.",
+    "who": "man2",
+    "preset": "maya-blue",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Paint the person as a figure in a Classic Maya palace mural on lime plaster: a bold dark red-brown outline, flat areas of color filled in, the famous bright Maya blue as the background, the face in a dignified three-quarter view true to the person's own features and skin tone, a simple cotton garment and a jade bead necklace, a few feathers in a plain headband, slightly faded and flaking plaster. A flat Maya blue background. Dressed and styled for the time: cotton capes and wraps, jade beads, feathers in headbands, painted cotton. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 491944912,
+    "cost": 0.04974113,
+    "seconds": 28,
+    "file": "examples/eras/round-26/maya-mural-man2.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T10:40:33.287Z"
+  }
+]

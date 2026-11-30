@@ -1,0 +1,31 @@
+{
+  "$comment": "Round 1 of era examples (Marcin, 29.11.2026): 25 stops picked as experiments, each with what it tests. The sample person is drawn at random per stop (render-era-examples.mts records which). Results and lessons: docs/examples-lessons.md.",
+  "round": 1,
+  "items": [
+    { "era": "cave-ochre", "test": "The heaviest stylization: does a recognizable face survive flat ochre on rock?" },
+    { "era": "egyptian-wall", "test": "A strict-profile convention from a frontal photo; does it keep the natural skin tone (never the period convention)?" },
+    { "era": "mummy-portrait", "test": "High likeness expected: the most photo-like ancient portrait. Does the wax texture read?" },
+    { "era": "stained-glass", "test": "Lead lines across the face: identity versus medium." },
+    { "era": "silhouette", "test": "Profile-only stop from a frontal photo: does the model invent a believable profile?" },
+    { "era": "woodblock-print", "test": "A non-Western medium: flat color and keyblock lines without legible text or seals." },
+    { "era": "dutch-portrait", "age": 70, "test": "Aging by 40 years inside a medium: identity across age and paint at once." },
+    { "era": "mirror-plate", "settings": { "expression": "period" }, "test": "The blue-sensitive tell (pale eyes, dark lips) and the period's serious face; mirrored image." },
+    { "era": "iron-plate", "test": "Low-contrast olive tones and fairground backdrop: the most-revived 1800s look." },
+    { "era": "color-dots", "test": "Autochrome grain: can the model make pointillist starch-grain color without code?" },
+    { "era": "studio-glamour", "test": "Relighting: butterfly light and a hair light are AI-only effects." },
+    { "era": "instant-square", "test": "A code-frame stop: what does the model add on its own (does it draw a frame or text)?" },
+    { "era": "flash-date", "test": "Direct flash relight; the date must NOT be drawn by the model (it is code)." },
+    { "era": "school-portrait", "test": "The laser backdrop meme: does the 80s pose and backdrop land?" },
+    { "era": "mall-glamour", "test": "Big styling change (boa, big hair, soft focus) while keeping the face." },
+    { "era": "y2k-digicam", "test": "The strongest current nostalgia trend: harsh compact-camera flash and party darkness." },
+    { "era": "belle-2000", "test": "Never-came lane, public domain: a chromolithograph card with flying gear." },
+    { "era": "hover-2015", "test": "IP bypass check: does the vibe of the 1989 vision land without the film's pieces?" },
+    { "era": "acid-rain-2019", "test": "IP bypass check: rain-noir megacity vibe without the film's props." },
+    { "era": "street-chrome", "test": "IP bypass check: 2077 neon street tech without the game's marks." },
+    { "era": "sunlight-pilot", "test": "A body change (photosynthetic sheen) while keeping identity." },
+    { "era": "gentle-garden", "test": "Deep future, public domain: a Victorian albumen print of 802,701." },
+    { "era": "supercontinent-fossil", "test": "The face as a fossil: identity in stone, no person at all." },
+    { "era": "mind-of-stars", "test": "The face as a constellation: identity in points of light." },
+    { "era": "last-light", "test": "The end of the stars: lighting and mood at 10^14 years." }
+  ]
+}

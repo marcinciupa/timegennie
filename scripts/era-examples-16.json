@@ -1,0 +1,5 @@
+{
+  "$comment": "Round 16 (30.11.2026): the trash city again with blank storefronts, on the second pair of sample people (Marcin: use the new ones for a while).",
+  "round": 16,
+  "items": [ { "era": "trash-mountain-city", "retry": true, "test": "Blank storefronts: no lettered sign." } ]
+}

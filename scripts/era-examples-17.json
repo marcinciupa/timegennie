@@ -1,0 +1,46 @@
+{
+ "$comment": "Round 17 (30.11.2026): the first demo of the past as fiction portrays it, the hardest ten (docs/research/08-fiction-past.md): the pirate sea, the neon bay, the Taisho night, the rain corridor, color seeping in, the 1917 ruins, the plague year, the bronze stand, and the two that render one first (Chola lamps, Silla gold). On the second pair of sample people. Hits go straight onto the timeline.",
+ "round": 17,
+ "items": [
+  {
+   "era": "salt-swashbuckle",
+   "test": "Reads as the source from the look alone, without its marks?"
+  },
+  {
+   "era": "neon-bay",
+   "test": "Reads as the source from the look alone, without its marks?"
+  },
+  {
+   "era": "taisho-lantern",
+   "test": "Reads as the source from the look alone, without its marks?"
+  },
+  {
+   "era": "rain-corridor",
+   "test": "Reads as the source from the look alone, without its marks?"
+  },
+  {
+   "era": "color-seeps",
+   "test": "Reads as the source from the look alone, without its marks?"
+  },
+  {
+   "era": "flare-ruins",
+   "test": "Reads as the source from the look alone, without its marks?"
+  },
+  {
+   "era": "plague-mono",
+   "test": "Reads as the source from the look alone, without its marks?"
+  },
+  {
+   "era": "bronze-stand",
+   "test": "Reads as the source from the look alone, without its marks?"
+  },
+  {
+   "era": "chola-lamps",
+   "test": "Reads as the source from the look alone, without its marks?"
+  },
+  {
+   "era": "silla-gold",
+   "test": "Reads as the source from the look alone, without its marks?"
+  }
+ ]
+}

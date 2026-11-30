@@ -1,0 +1,21 @@
+{
+  "$comment": "Round 5, a refresh (Marcin, 30.11.2026: several good examples may stay, but always on the best prompt). Every example in the panel that was made with an older prompt, again with today's prompt on the same person and settings, plus the two eras whose prompt changed after round 3 (palace relief, garden of the gentle). A hit replaces the old picture; anything else and the old one leaves too. Found by scripts/stale-examples.mts.",
+  "round": 5,
+  "items": [
+    { "era": "acid-rain-2019", "who": "woman", "retry": true, "test": "Refresh on today's prompt." },
+    { "era": "belle-2000", "who": "woman", "retry": true, "test": "Refresh on today's prompt." },
+    { "era": "flash-date", "who": "woman", "retry": true, "test": "Refresh on today's prompt." },
+    { "era": "iron-plate", "who": "woman", "retry": true, "test": "Refresh on today's prompt." },
+    { "era": "last-light", "who": "man", "retry": true, "test": "Refresh on today's prompt." },
+    { "era": "mind-of-stars", "who": "woman", "retry": true, "test": "Refresh on today's prompt." },
+    { "era": "mirror-plate", "who": "woman", "settings": { "expression": "period" }, "retry": true, "test": "Refresh on today's prompt." },
+    { "era": "school-portrait", "who": "woman", "retry": true, "test": "Refresh: round 2 made her a child; does she stay an adult?" },
+    { "era": "studio-glamour", "who": "man", "retry": true, "test": "Refresh on today's prompt." },
+    { "era": "woodblock-print", "who": "woman", "retry": true, "test": "Refresh on today's prompt." },
+    { "era": "color-dots", "who": "woman", "retry": true, "test": "Refresh of a close one on today's prompt." },
+    { "era": "booth-strip", "who": "woman", "retry": true, "test": "Refresh on today's prompt." },
+    { "era": "instant-square", "who": "man", "retry": true, "test": "Refresh on today's prompt." },
+    { "era": "palace-relief", "who": "man", "source": "profile", "retry": true, "test": "His own jawline and chin: no carved beard." },
+    { "era": "gentle-garden", "who": "woman", "retry": true, "test": "A worn colossal stone head instead of a winged figure." }
+  ]
+}

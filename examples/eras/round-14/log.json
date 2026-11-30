@@ -1,0 +1,15 @@
+[
+  {
+    "era": "green-simulation",
+    "test": "The green grade, rain and a dark tailored coat: does it read as the film without its marks?",
+    "who": "man",
+    "preset": "green-simulation-city",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-1990s cyber-thriller portrait: a sickly green grade over everything, cool desaturated skin, hard top light, a dark tailored high-collared coat, slicked-back hair, a rain-dark city of grey office towers and fire escapes behind, faint vertical streams of green light falling through the dark like rain, crisp 35mm grain, calm unreadable expression. Dressed and styled for the time: dark tailored clothes, sleek black fabrics, slicked-back hair; in the real world, worn knitted sweaters. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1432646101,
+    "cost": 0.04961842,
+    "seconds": 22,
+    "file": "examples/eras/round-14/green-simulation-man.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T00:42:46.781Z"
+  }
+]
