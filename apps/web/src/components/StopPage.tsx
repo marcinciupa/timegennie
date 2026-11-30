@@ -3,6 +3,7 @@ import { APP, SiteFooter, SiteHeader } from "@/components/Chrome";
 import { Crumbs } from "@/components/Crumbs";
 import { publicPricing } from "@/pricing";
 import { abs } from "@/seo";
+import { stopPageOf } from "@/stopPages";
 import { toneCss } from "@/timeTone";
 
 // A stop's own search page (Marcin, 30.11.2026; the first was the 1930s glamour portrait). The template:
@@ -219,7 +220,7 @@ export async function StopPage({ c }: { c: StopConfig }) {
           <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {c.nearby.map((n) => (
               <li key={n.stop}>
-                <a href={open(n.stop)} className="block h-full rounded-lg bg-panel p-4 transition hover:bg-raised">
+                <a href={stopPageOf(n.stop) ? `/through-time/${stopPageOf(n.stop)!.slug}` : open(n.stop)} className="block h-full rounded-lg bg-panel p-4 transition hover:bg-raised">
                   <p className="font-mono text-sm text-muted">{n.year}</p>
                   <p className="mt-1 font-display text-[20px] italic leading-tight">{n.name}</p>
                   <p className="mt-1 text-sm text-muted">{n.line}</p>

@@ -1,0 +1,8 @@
+{
+  "$comment": "Round 38 (30.11.2026): a third standing example for the next stop pages (Y2K digicam, instant square); their third ones were the New Year campaign's, which leave with its stage.",
+  "round": 38,
+  "items": [
+    { "era": "y2k-digicam", "who": "woman", "preset": "party-flash", "test": "Mira under the party flash: the page's hero look on a second person." },
+    { "era": "instant-square", "who": "woman2", "preset": "instant-golden", "test": "Ivy as a golden instant square: the page's hero look on a woman." }
+  ]
+}
