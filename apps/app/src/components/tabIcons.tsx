@@ -1,6 +1,6 @@
 // First-level tab glyphs: Phosphor icons (MIT, phosphor-icons.com), duotone. The skeleton's own places plus a few
 // common ones for a product's tabs (lib/product.ts PRODUCT_TABS); an app adds its own glyphs here.
-import { ClockCounterClockwise, ImagesSquare, MagicWand, Sparkle, UserCircle } from "@phosphor-icons/react/dist/ssr";
+import { Article, ClockCounterClockwise, ImagesSquare, MagicWand, Sparkle, UserCircle } from "@phosphor-icons/react/dist/ssr";
 import type { CSSProperties } from "react";
 
 // TimeGennie's Exhibition (Marcin, 30.11.2026: an easel). Phosphor has none, so it is drawn here in Phosphor's light
@@ -19,7 +19,7 @@ function Easel({ size = 20, style }: { size?: number; weight?: string; style?: C
 }
 
 // TimeGennie: `timeline`, the way in (a clock turning back: the time machine); `constellation`, the Exhibition (an easel)
-const ICONS = { constellation: Easel, library: ImagesSquare, create: MagicWand, effects: Sparkle, characters: UserCircle, timeline: ClockCounterClockwise };
+const ICONS = { blog: Article, constellation: Easel, library: ImagesSquare, create: MagicWand, effects: Sparkle, characters: UserCircle, timeline: ClockCounterClockwise };
 export type TabGlyphName = keyof typeof ICONS;
 
 /** `gradient`: the glyph in the yellow of the main button (Create off its page) instead of the text colour. */

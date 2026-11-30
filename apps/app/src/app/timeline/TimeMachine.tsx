@@ -155,19 +155,22 @@ const sourceOf = (era: TimelineEra) => {
   if (!era.fiction || !s) return null;
   return { ...(SOURCE[s.kind] ?? SOURCE.book), year: s.made ?? era.madeIn };
 };
-function SourceChip({ era, className = "" }: { era: TimelineEra; className?: string }) {
+function SourceChip({ era, className = "", compact = false }: { era: TimelineEra; className?: string; compact?: boolean }) {
   const s = sourceOf(era);
   if (!s) return null;
   return (
     <span
       style={{ color: kindColor(era.context?.inspired?.kind), background: `color-mix(in srgb, ${kindColor(era.context?.inspired?.kind)} 16%, transparent)` }}
       className={`inline-flex shrink-0 items-center gap-1 rounded-full py-0.5 pl-1.5 pr-2 font-sans text-[11px] font-semibold not-italic leading-4 ${className}`}
-      title={`Imagined: ${s.name.toLowerCase()}${s.year ? `, ${s.year}` : ""}`}>
+      title={`Imagined: ${s.name.toLowerCase()}${s.year ? `, ${s.year}` : ""}`}
+      aria-label={`Imagined: ${s.name.toLowerCase()}${s.year ? `, ${s.year}` : ""}`}>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d={s.d} />
       </svg>
-      {s.name}
-      {s.year ? `, ${s.year}` : ""}
+      <span className={compact ? "max-md:hidden" : ""} aria-hidden="true">
+        {s.name}
+        {s.year ? `, ${s.year}` : ""}
+      </span>
     </span>
   );
 }
@@ -203,7 +206,7 @@ function AgeDial({ label, title, value, onChange, onClear, tone, mark, note, sid
     // the value and the note hang outward from the rail (Marcin, 30.11.2026): the left dial opens to the left,
     // the right one to the right
     <div data-tour={tour} className={`flex w-11 shrink-0 select-none flex-col items-center gap-2 ${side === "left" ? "md:-mr-2" : "md:-ml-2"}`} style={{ height: "calc(var(--slot-h) - 40px)" }} title={title}>
-      <span className={`flex h-6 w-14 items-end justify-center text-center text-[10px] font-semibold uppercase leading-3 md:h-auto tracking-[.06em] text-muted md:w-auto md:whitespace-nowrap md:tracking-[.08em] ${out}`}>{label}</span>
+      <span className={`flex h-6 w-11 items-end justify-center text-center text-[10px] font-semibold uppercase leading-3 md:h-auto tracking-[.06em] text-muted md:w-auto md:whitespace-nowrap md:tracking-[.08em] ${out}`}>{label}</span>
       <div
         ref={rail}
         role="slider"
@@ -448,7 +451,7 @@ function EraContext({ era, onClose, bare, onTour }: { era: TimelineEra; onClose?
         </p>
       )}
       {onTour && (
-        <button type="button" onClick={onTour} className="self-start text-[12px] font-semibold text-muted underline decoration-1 underline-offset-2 hover:text-ink">
+        <button type="button" onClick={onTour} className="self-start text-[12px] font-semibold text-muted underline decoration-1 underline-offset-2 hover:text-ink pointer-coarse:min-h-11">
           Take the tour
         </button>
       )}
@@ -679,7 +682,25 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
   // the width is read from a ref: an animation started before the track was measured must still land in the right place
   const trackWRef = useRef(trackW);
   trackWRef.current = trackW;
+  // haptics (Marcin, 30.11.2026): a short tick each time a stop's mark crosses the playhead, on drag, fling and snap
+  // alike. Android only: iOS Safari has no navigator.vibrate. Throttled so a fast fling buzzes, not drones.
+  const stopsRef = useRef(stops);
+  stopsRef.current = stops;
+  const lastPos = useRef<number | null>(null);
+  const lastBuzz = useRef(0);
   const place = useCallback(() => {
+    const p = pos.current;
+    const prev = lastPos.current;
+    lastPos.current = p;
+    if (prev !== null && prev !== p && typeof navigator !== "undefined" && "vibrate" in navigator) {
+      const lo = Math.min(prev, p);
+      const hi = Math.max(prev, p);
+      const now = performance.now();
+      if (now - lastBuzz.current > 40 && stopsRef.current.some((s) => s.x > lo && s.x <= hi)) {
+        lastBuzz.current = now;
+        navigator.vibrate?.(6);
+      }
+    }
     const w = box.current?.clientWidth ?? 0;
     if (track.current) track.current.style.transform = `translateX(${w / 2 - pos.current * trackWRef.current}px)`;
     // the page's tones follow the time under the playhead (lib/timeTone.ts)
@@ -690,7 +711,6 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
       const s = nearest(p);
       if (s.id === eraIdRef.current) return;
       eraIdRef.current = s.id;
-      if (typeof navigator !== "undefined" && "vibrate" in navigator) navigator.vibrate?.(8);
       setPreset(0);
       setEra(s);
     },
@@ -1118,7 +1138,8 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
                 on the year's line, and the pill centers on the name's height (Marcin, 30.11.2026) */}
             <span className="flex min-w-0 items-center gap-2.5">
               <span className="min-w-0 truncate font-display text-[20px] italic leading-tight md:text-[22px]">{era.name}</span>
-              <span className="shrink-0 translate-y-0.5"><SourceChip era={era} /></span>
+              {/* on phones the chip is its glyph alone, so the name keeps its room (low-resolution review) */}
+              <span className="shrink-0 translate-y-0.5"><SourceChip era={era} compact /></span>
             </span>
           </div>
         </div>
@@ -1280,15 +1301,18 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
           {/* the empty slot (Marcin, 30.11.2026): two big buttons, Gallery and Camera. On wide screens Gallery is the
               primary one (photos live on the computer); on phones Camera is (the selfie is right there) */}
           {!photo && (
-            <div data-hint={needHint ? "" : undefined} className="absolute inset-2 bottom-[96px] flex flex-col items-center justify-center gap-2 px-3 text-center md:bottom-20 md:gap-3">
+            // one column that fits the slot's own height (low-resolution review, 30.11.2026: at 320 x 568 and 1024 x 600 the
+            // content overflowed and the samples covered Gallery): short of room, the face guide goes first, then the
+            // line; the samples stay in one row (globals.css .tg-slot-empty)
+            <div data-hint={needHint ? "" : undefined} className="tg-slot-empty absolute inset-2 flex flex-col items-center justify-evenly gap-2 px-3 py-3 text-center md:gap-3">
               {/* a neutral face to say what to bring (Marcin, 30.11.2026; Genniefer's PhotoGuides idea, our own drawing:
                   scripts/render-guide.mjs). A mask, so the line takes the muted text color in every tone */}
               <span
                 aria-hidden="true"
-                className="block h-[72px] w-[72px] shrink-0 bg-current text-muted opacity-70 md:h-[120px] md:w-[120px]"
+                className="tg-guide block h-[72px] w-[72px] shrink-0 bg-current text-muted opacity-70 md:h-[120px] md:w-[120px]"
                 style={{ mask: "url(/guides/face.png) center / contain no-repeat", WebkitMask: "url(/guides/face.png) center / contain no-repeat" }}
               />
-              <p className="text-[13px] leading-[17px] text-muted md:text-sm">Add a photo of a face, looking at the camera</p>
+              <p className="tg-empty-line text-[13px] leading-[17px] text-muted md:text-sm">Add a photo of a face, looking at the camera</p>
               <div className="flex w-full max-w-[176px] flex-col gap-2 md:max-w-[240px] md:gap-2.5">
                 <button
                   type="button"
@@ -1309,12 +1333,8 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
                   Camera
                 </button>
               </div>
-            </div>
-          )}
-          {!photo && (
-            // a little more room from the slot's edge (Marcin, 30.11.2026)
-            <div className="absolute inset-x-2 bottom-2 flex flex-wrap justify-center gap-1.5 p-2 pb-5">
-              <p className="mb-0.5 w-full text-center text-xs text-muted">or try it on our samples</p>
+            <div className="flex w-full flex-wrap justify-center gap-1.5">
+              <p className="tg-empty-line mb-0.5 w-full text-center text-xs text-muted">or try it on our samples</p>
               {/* four sample people (Marcin, 30.11.2026): a face each, the age in its label and title */}
               {SUBJECTS.map(({ id, name, age }) => (
                 <button
@@ -1324,13 +1344,14 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
                   aria-label={`Try it on ${name}, about ${age}`}
                   title={`${name}, about ${age}`}
                   onClick={() => trySample(id)}
-                  className="inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-full transition hover:brightness-110"
+                  className="tg-sample inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-full transition hover:brightness-110"
                 >
                   {/* the face fills the whole button, no ring around it (Marcin, 30.11.2026: no outlines on the samples) */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={exampleUrl(`/examples/subjects/${id}.jpg`)} alt="" className="h-11 w-11 rounded-full object-cover object-top" />
+                  <img src={exampleUrl(`/examples/subjects/${id}.jpg`)} alt="" className="h-full w-full rounded-full object-cover object-top" />
                 </button>
               ))}
+            </div>
             </div>
           )}
           </div>
@@ -1447,7 +1468,7 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
                 ruler, split on the axis, Real above and Imagined below, Real and Imagined each
                 switch their row on and off (Marcin, 30.11.2026: no box to pick the kinds of imagined works). Each is its
                 own checkbox, and the last one on stays on (review round 3: they flipped each other). */}
-            <div className="absolute left-0 top-0 z-20 flex h-24 w-[132px] flex-col border-r border-t border-line bg-bg">
+            <div className="absolute left-0 top-0 z-20 flex h-24 w-[135px] flex-col max-md:hidden border-r border-t border-line bg-bg">
               <button
                 type="button"
                 role="checkbox"
@@ -1480,7 +1501,7 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
             </div>
             {/* the campaign's chip: each click jumps to its next stop with the campaign preset picked */}
             {campaignStops.length > 0 && (
-              <div className="absolute right-[144px] top-[26px] z-20 md:top-8">
+              <div className="absolute right-3 top-[26px] z-20 md:right-[144px] md:top-8">
                 <button
                   type="button"
                   onClick={nextCampaign}
@@ -1516,7 +1537,7 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
                 </span>
               );
               return (
-                <div className="absolute right-0 top-0 z-20 grid h-24 w-[132px] grid-cols-6 grid-rows-2 border-l border-t border-line bg-bg">
+                <div className="absolute right-0 top-0 z-20 grid h-24 w-[135px] grid-cols-6 max-md:hidden grid-rows-2 border-l border-t border-line bg-bg">
                   <button type="button" onClick={() => stopBefore && goTo(stopBefore)} aria-disabled={!stopBefore} aria-label="The stop before" aria-keyshortcuts="ArrowLeft" className={`${cell} col-span-3 border-r border-line ${stopBefore ? "" : "text-faint"}`}>
                     <Glyph d="M15 6l-6 6 6 6" size={18} />
                     {hint(stopBefore ? `${stopBefore.label}, ${stopBefore.name}` : "The first stop", ["\u2190"])}

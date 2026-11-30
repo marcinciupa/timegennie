@@ -23,7 +23,7 @@ function FooterItem({ l }: { l: FooterLink }) {
       {l.note && (
         <>
           {" "}
-          <span className="ml-0.5 text-faint">{l.note}</span>
+          <span className="ml-0.5 text-faint max-sm:hidden">{l.note}</span>
         </>
       )}
     </>
@@ -120,7 +120,8 @@ export function SiteFooterTop() {
       </section>
         )}
 
-      <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-10 border-t border-line/60 pt-10 sm:grid-cols-3 lg:grid-cols-12">
+      {/* the rule and its room only under the looks band: without it they framed an empty strip (low-resolution review) */}
+      <div className={`grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-12 ${EFFECTS.length > 0 ? "mt-12 border-t border-line/60 pt-10" : ""}`}>
         <div className="col-span-2 sm:col-span-3">
           <Logo height={28} />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">Your photo through time: from a cave wall to the last light of the universe, one picture at a time.</p>

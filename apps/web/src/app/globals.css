@@ -571,3 +571,17 @@ h2,
   font-size-adjust: var(--title-adjust);
   font-synthesis-style: none;
 }
+
+/* Touch screens: every button, and the small text links people tap, at least 44 px high (GennieCut's rule, review
+   round 4; lessons.json small-touch-targets; the low-resolution review here, 30.11.2026). */
+@media (pointer: coarse) {
+  :is(.btn-primary, .btn-ghost, .btn-light, .btn-tint) { min-height: 44px; }
+  footer li > a,
+  footer nav a,
+  nav[aria-label="Breadcrumb"] a,
+  details > summary {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+}

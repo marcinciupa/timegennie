@@ -68,7 +68,9 @@ export function TimelineTour({ step, onNext, onSkip, onHide }: { step: number; o
       let y: number;
       if (p === "top" || p === "bottom") {
         x = s.align === "start" ? r.left + 16 : r.left + r.width / 2 - w / 2;
-        y = p === "top" ? (inside ? r.top + GAP : r.top - h - GAP) : r.bottom + GAP;
+        // a target too tall for the room above (the photo slot on a phone): the card rises as high as the header lets
+        // it and overlaps only the slot's top, where the guide is (low-resolution review: inside, it hid Gallery)
+        y = p === "top" ? (inside ? 72 : r.top - h - GAP) : r.bottom + GAP;
       } else {
         x = p === "left" ? r.left - w - GAP : r.right + GAP;
         y = r.top + r.height / 2 - h / 2;
@@ -77,7 +79,7 @@ export function TimelineTour({ step, onNext, onSkip, onHide }: { step: number; o
       const cy = Math.min(vh - h - 16, Math.max(72, y));
       // the arrow points at the target's middle, wherever the card was pushed to
       const arrow = p === "top" || p === "bottom" ? Math.min(w - 20, Math.max(20, (s.align === "start" ? r.left + 160 : r.left + r.width / 2) - cx)) : Math.min(h - 20, Math.max(20, r.top + r.height / 2 - cy));
-      const next = { x: Math.round(cx), y: Math.round(cy), arrow: Math.round(arrow), place: inside ? ("bottom" as const) : p };
+      const next = { x: Math.round(cx), y: Math.round(cy), arrow: Math.round(arrow), place: p };
       // only a real move re-renders (review round 3: it re-rendered every 400 ms)
       setAt((a) => (a && a.x === next.x && a.y === next.y && a.arrow === next.arrow && a.place === next.place ? a : next));
     };
@@ -131,10 +133,10 @@ export function TimelineTour({ step, onNext, onSkip, onHide }: { step: number; o
         </span>
         <span className="flex items-center gap-1">
           {/* out of the way, small and muted: turns the tour off; "Take the tour" in the time's card brings it back */}
-          <button type="button" onClick={onSkip} className="inline-flex h-9 items-center px-2 text-[12px] text-muted hover:text-ink">
+          <button type="button" onClick={onSkip} className="inline-flex h-11 items-center px-2 text-[12px] text-muted hover:text-ink">
             Skip tour
           </button>
-          <button type="button" onClick={onNext} className="btn-ghost h-9 px-3 text-[12px]">
+          <button type="button" onClick={onNext} className="btn-ghost h-11 px-3 text-[12px]">
             {last ? "Done" : "Next"}
           </button>
         </span>

@@ -25,6 +25,8 @@ export function FormatPicker({ value, onChange }: { value: string; onChange: (id
   const trigger = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const f = formatOf(value);
+  // the list fits the room between the header and the pill (low-resolution review: at 320 x 568 it rose off the screen)
+  const [room, setRoom] = useState<number | null>(null);
   // a radio group in a popup (review round 3): focus goes to the chosen shape on open and back to the pill on close;
   // the arrows move the choice; Esc closes and marks the key as used, so the tour behind does not close too
   const close = (refocus = true) => {
@@ -33,6 +35,8 @@ export function FormatPicker({ value, onChange }: { value: string; onChange: (id
   };
   useEffect(() => {
     if (!open) return;
+    const t = trigger.current?.getBoundingClientRect();
+    if (t) setRoom(Math.max(160, Math.round(t.top - 64 - 16)));
     list.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus();
     const away = (e: PointerEvent) => !box.current?.contains(e.target as Node) && close(false);
     const esc = (e: KeyboardEvent) => {
@@ -73,7 +77,7 @@ export function FormatPicker({ value, onChange }: { value: string; onChange: (id
         <span className="font-mono">{f.ratio.join(":")}</span>
       </button>
       {open && (
-        <div ref={list} role="radiogroup" aria-label="Shape of the picture" onKeyDown={onArrows} className="absolute bottom-full left-0 mb-2 w-60 rounded-lg border border-line bg-raised p-1.5 shadow-xl">
+        <div ref={list} role="radiogroup" aria-label="Shape of the picture" onKeyDown={onArrows} style={room ? { maxHeight: room } : undefined} className="absolute bottom-full left-0 mb-2 w-[min(15rem,calc(100vw-96px))] overflow-y-auto overscroll-contain rounded-lg border border-line bg-raised p-1.5 shadow-xl">
           {FORMATS.map((x) => (
             <button
               key={x.id}

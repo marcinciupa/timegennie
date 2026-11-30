@@ -70,13 +70,18 @@ const WAY_IN = PRODUCT_TABS[0];
 const OTHERS = PRODUCT_TABS.slice(1);
 const BEFORE = OTHERS.slice(0, Math.ceil(OTHERS.length / 2));
 const AFTER = OTHERS.slice(BEFORE.length);
-const TABS: { href: string; label: string; glyph: TabGlyphName; desktop?: boolean }[] = [
+const TABS: { href: string; label: string; glyph: TabGlyphName; desktop?: boolean; external?: boolean }[] = [
   { href: "/explore", label: "Exhibition", glyph: "constellation" },
   ...BEFORE,
   ...(WAY_IN ? [WAY_IN] : []),
   ...AFTER,
   { href: "/library", label: "My album", glyph: "library" },
 ];
+// The phone bar always has five items (family rule, Marcin 30.11.2026): the places and the account; short of places,
+// Blog takes the second one (the landing's /blog).
+const BLOG = { href: `${process.env.NEXT_PUBLIC_SITE_URL || "https://timegennie.ai"}/blog`, label: "Blog", glyph: "blog" as TabGlyphName, external: true };
+const PHONE_PLACES = TABS.filter((t) => !t.desktop);
+const PHONE_TABS = PHONE_PLACES.length + 1 < 5 ? [PHONE_PLACES[0], BLOG, ...PHONE_PLACES.slice(1)] : PHONE_PLACES;
 
 
 // The product's places stand out (the first one of PRODUCT_TABS: the way in).
@@ -309,7 +314,7 @@ export function Header({ me, guest, tools }: { me: Me | null; guest?: Guest | nu
         {/* As NitroGennie's header (Marcin, 23.11.2026): the logo on the left, the tabs in the middle of the bar, your
             Moments and account on the right. From 768 px a three-column grid keeps the tabs centred. */}
         <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-3 px-3 sm:gap-4 md:grid md:grid-cols-[1fr_auto_1fr]">
-          <Link href="/" aria-label="TimeGennie home" className="shrink-0 justify-self-start">
+          <Link href="/" aria-label="TimeGennie home" className="inline-flex shrink-0 items-center justify-self-start pointer-coarse:min-h-11">
             <Logo height={26} compact />
           </Link>
           {/* First-level tabs as in the mobile app's bar: icon and label in a tinted pill, the active one in the brand violet. */}
@@ -363,8 +368,9 @@ export function Header({ me, guest, tools }: { me: Me | null; guest?: Guest | nu
 
       {/* As the mobile app's bar (TabBar.tsx): Inspiration, the product's places, My looks, Profile.
           The active tab wears a pill behind its icon. */}
-      <nav aria-label="Main" className="tabbar fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line/70 bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
-        {TABS.filter((t) => !t.desktop).map((t) => {
+      {/* as many columns as items: the tabs and the account, five with Blog (the family's five-item rule) */}
+      <nav aria-label="Main" className="tabbar fixed inset-x-0 bottom-0 z-30 grid border-t border-line/70 bg-bg/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden" style={{ gridTemplateColumns: `repeat(${PHONE_TABS.length + 1}, minmax(0, 1fr))` }}>
+        {PHONE_TABS.map((t) => {
           const on = isOn(t.href);
           return (
             <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className={`flex h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${on ? "text-ink" : "text-muted"}`}>

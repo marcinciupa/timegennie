@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { MagicWand } from "@phosphor-icons/react/dist/ssr";
+import { MagicWand, SignIn } from "@phosphor-icons/react/dist/ssr";
+import { NavMenu } from "./NavMenu";
 import { CampaignPreview } from "./CampaignPreview";
 import { Logo } from "./Logo";
 import { COMPANY, LEGAL_DOCS } from "@/legal/company";
@@ -21,9 +22,22 @@ export function SiteHeader() {
       {/* The app's header for a visitor, laid out as NitroGennie's (Marcin, 23.11.2026): the logo on the left, the tabs
           in the middle of the bar, the controls on the right. From 1024 px a three-column grid keeps the tabs centred. */}
       <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-3 px-3 sm:gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" aria-label="TimeGennie home" className="shrink-0 justify-self-start">
-          <Logo height={26} compact />
-        </Link>
+        <div className="flex shrink-0 items-center gap-1 justify-self-start">
+          {/* below 1024 px the main links fold into a menu (low-resolution review, 30.11.2026) */}
+          <div className="lg:hidden">
+            <NavMenu
+              links={[
+                { label: "Through time", href: "/#through-time", site: true },
+                { label: "How it works", href: "/#how", site: true },
+                { label: "Exhibition", href: `${APP}/explore`, site: false },
+                { label: "Pricing", href: "/#pricing", site: true },
+              ]}
+            />
+          </div>
+          <Link href="/" aria-label="TimeGennie home" className="inline-flex shrink-0 items-center pointer-coarse:min-h-11">
+            <Logo height={26} compact />
+          </Link>
+        </div>
         {/* The simple layout (Marcin, 13.11.2026): four plain words, no AI jargon. */}
         <nav aria-label="Main" className="hidden min-w-0 items-center justify-center gap-2 lg:flex">
           <Link href="/#through-time" className="nav-link">
@@ -33,7 +47,7 @@ export function SiteHeader() {
             How it works
           </Link>
           {/* What people made and shared as Public, in the app (#T1553). */}
-          <a href={`${APP}/explore`} className="nav-link hidden lg:inline-flex">
+          <a href={`${APP}/explore`} className="nav-link">
             Exhibition
           </a>
           <Link href="/#pricing" className="nav-link">
@@ -42,13 +56,23 @@ export function SiteHeader() {
         </nav>
         <div className="ml-auto flex shrink-0 items-center gap-2 justify-self-end sm:gap-3">
           <CampaignPreview />
-          <a href={`${APP}/login`} className="btn-light hidden min-[360px]:inline-flex">
-            Sign in
-          </a>
+          {/* short of room (under 400 px) both buttons become 44 px icons, never vanish (family rule); the hiding sits on
+              wrappers, because .btn-light's own display beats a utility on the same element (lessons.json
+              unlayered-class-beats-utility) */}
+          <span className="hidden min-[400px]:inline-flex">
+            <a href={`${APP}/login`} className="btn-light">
+              Sign in
+            </a>
+          </span>
+          <span className="inline-flex min-[400px]:hidden">
+            <a href={`${APP}/login`} aria-label="Sign in" title="Sign in" className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-ink text-bg">
+              <SignIn size={20} weight="light" aria-hidden="true" />
+            </a>
+          </span>
           {/* Create as in the app's header: the gradient tab with the star glyph. */}
-          <a href={`${APP}/`} className="inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-[image:var(--gradient-cta)] px-4 text-sm font-semibold text-accent-ink transition hover:brightness-110">
+          <a href={`${APP}/timeline`} aria-label="Try it free" className="inline-flex h-8 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[image:var(--gradient-cta)] px-4 text-sm font-semibold text-accent-ink transition hover:brightness-110 max-[399px]:h-11 max-[399px]:w-11 max-[399px]:px-0 pointer-coarse:h-11">
             <MagicWand size={18} weight="light" aria-hidden="true" />
-            Try it free
+            <span className="max-[399px]:sr-only">Try it free</span>
           </a>
         </div>
       </div>
@@ -66,7 +90,8 @@ function FooterItem({ l }: { l: FooterLink }) {
       {l.note && (
         <>
           {" "}
-          <span className="ml-0.5 text-faint">{l.note}</span>
+          {/* the grey note waits for room: on a phone it wrapped and read as a link of its own */}
+          <span className="ml-0.5 text-faint max-sm:hidden">{l.note}</span>
         </>
       )}
     </>

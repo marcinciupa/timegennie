@@ -138,7 +138,8 @@ export async function StopPage({ c }: { c: StopConfig }) {
             <h2 id="looks" className={h2}>{c.looksH2 ?? "Pick your look"}</h2>
             <p className="text-sm text-muted">Tap a picture to see the selfie it started as.</p>
           </div>
-          <ul className="mt-6 grid gap-6 sm:grid-cols-3">
+          {/* two to a row on phones (low-resolution review: one per row made the page six screens long) */}
+          <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-6">
             {c.looks.map((l) => (
               <li key={l.f} className="flex flex-col">
                 <figure tabIndex={0} className="group relative cursor-pointer overflow-hidden rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ink">
@@ -151,14 +152,14 @@ export async function StopPage({ c }: { c: StopConfig }) {
                     <span className="hidden group-hover:inline group-focus:inline">Selfie</span>
                   </span>
                 </figure>
-                <div className="mt-3 flex items-start justify-between gap-3">
+                <div className="mt-3 flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-3">
                   <div>
-                    <h3 className="font-display text-[22px] italic leading-tight">{l.name}</h3>
+                    <h3 className="font-display text-[18px] italic leading-tight sm:text-[22px]">{l.name}</h3>
                     <p className="mt-0.5 text-sm text-muted">
                       {l.line}. {l.label}, {l.age}.
                     </p>
                   </div>
-                  <a href={open(c.stop, l.preset, l.ageTo)} className="btn-light shrink-0">
+                  <a href={open(c.stop, l.preset, l.ageTo)} className="btn-light shrink-0 self-start">
                     Try this look
                   </a>
                 </div>
