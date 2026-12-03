@@ -1,0 +1,34 @@
+{
+ "$comment": "Round 55 (02.12.2026): round 54 again: futuristic fortress towers and holograms, solid black chrome plates, the guard's plate over the mouth.",
+ "round": 55,
+ "items": [
+  {
+   "era": "street-chrome",
+   "who": "woman2",
+   "preset": "street-chrome-plaza",
+   "tile": true,
+   "test": "corporate plaza at golden hour, a corporate agent in a black high-collar suit, black chrome on the left side"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man",
+   "preset": "street-chrome-plaza",
+   "tile": true,
+   "test": "the same on another person"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man2",
+   "preset": "street-chrome-agent",
+   "tile": true,
+   "test": "corporate guard at a red-lit gate at night, armored plate over the lower face"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman",
+   "preset": "street-chrome-agent",
+   "tile": true,
+   "test": "the same on another person"
+  }
+ ]
+}

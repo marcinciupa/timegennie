@@ -1,0 +1,58 @@
+[
+  {
+    "era": "street-chrome",
+    "who": "woman",
+    "preset": "street-chrome-market",
+    "tile": true,
+    "test": "Night market on Mira.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. In a crowded winding night bazaar after rain: rows of food stalls under red paper lanterns, red gates, steam rising, wet streets reflecting the light, signs stacked up the walls; warm red lantern light on the face, deep violet and teal shadows; a red satin bomber jacket, fine colorful glowing line tattoos down the neck onto the jaw, a streak of violet or teal dye in the person's own hair, only a thin chrome ring at the temple. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 387708670,
+    "cost": 0.04969344,
+    "seconds": 34,
+    "file": "examples/eras/round-45/street-chrome-woman-market.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T23:02:31.035Z"
+  },
+  {
+    "era": "street-chrome",
+    "who": "man2",
+    "preset": "street-chrome-market",
+    "tile": true,
+    "test": "Night market on Samuel.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. In a crowded winding night bazaar after rain: rows of food stalls under red paper lanterns, red gates, steam rising, wet streets reflecting the light, signs stacked up the walls; warm red lantern light on the face, deep violet and teal shadows; a red satin bomber jacket, fine colorful glowing line tattoos down the neck onto the jaw, a streak of violet or teal dye in the person's own hair, only a thin chrome ring at the temple. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1198356714,
+    "cost": 0.04969344,
+    "seconds": 34,
+    "file": "examples/eras/round-45/street-chrome-man2-market.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T23:02:31.067Z"
+  },
+  {
+    "era": "street-chrome",
+    "who": "man",
+    "preset": "street-chrome-seaside",
+    "tile": true,
+    "test": "Seaside ruin on Leo.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. On the roof of an unfinished concrete resort hotel by the ocean at sunset: a pink and orange sky over a calm blue sea, bare grey concrete and rebar, graffiti, an empty roller coaster far off; warm low sunset light on the face; a long layered coat of worn denim and earth-brown leather over a tight dark bodysuit, thin teal-glowing cables plugged into the back of the neck, small teal-glowing implants at the temple, fine white paint lines across the cheekbones (lines only, no symbols), a slim visor pushed up onto the forehead. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 370807883,
+    "cost": 0.04969344,
+    "seconds": 23,
+    "file": "examples/eras/round-45/street-chrome-man-seaside.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T23:02:53.708Z"
+  },
+  {
+    "era": "street-chrome",
+    "who": "woman",
+    "preset": "street-chrome-seaside",
+    "tile": true,
+    "test": "Seaside ruin on Mira.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. On the roof of an unfinished concrete resort hotel by the ocean at sunset: a pink and orange sky over a calm blue sea, bare grey concrete and rebar, graffiti, an empty roller coaster far off; warm low sunset light on the face; a long layered coat of worn denim and earth-brown leather over a tight dark bodysuit, thin teal-glowing cables plugged into the back of the neck, small teal-glowing implants at the temple, fine white paint lines across the cheekbones (lines only, no symbols), a slim visor pushed up onto the forehead. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 911861712,
+    "cost": 0.04969344,
+    "seconds": 23,
+    "file": "examples/eras/round-45/street-chrome-woman-seaside.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T23:02:53.859Z"
+  }
+]

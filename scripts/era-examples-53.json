@@ -1,0 +1,34 @@
+{
+ "$comment": "Round 53 (02.12.2026): Marcin: \"on some the cyberpunk is too weak in the background\". Four daylight scenes get megastructures, holograms, flying cars and a neon skyline.",
+ "round": 53,
+ "items": [
+  {
+   "era": "street-chrome",
+   "who": "man",
+   "preset": "street-chrome-barrio",
+   "tile": true,
+   "test": "a stronger cyberpunk background: Heywood barrio: gold chrome on the right side only, head and shoulders"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman",
+   "preset": "street-chrome-desert",
+   "tile": true,
+   "test": "a stronger cyberpunk background: nomad racing jacket at sunset: right-side scratched chrome"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man2",
+   "preset": "street-chrome-camp",
+   "tile": true,
+   "test": "a stronger cyberpunk background: ruined resort: heavy chrome jaw plate, muscled hooligan look"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man2",
+   "preset": "street-chrome-wraiths",
+   "tile": true,
+   "test": "a stronger cyberpunk background: desert raider: welded scrap on the right cheek and jaw"
+  }
+ ]
+}

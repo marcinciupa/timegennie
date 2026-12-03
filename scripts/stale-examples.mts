@@ -18,13 +18,17 @@ for (let r = 1; existsSync(path.join(ROOT, `examples/eras/round-${r}`)); r++) {
   if (!existsSync(log)) continue;
   for (const e of JSON.parse(readFileSync(log, 'utf8'))) {
     const tile = e.tile ? `-${e.preset.startsWith(e.era + '-') ? e.preset.slice(e.era.length + 1) : e.preset}` : '';
-    const name = `${e.era}-${e.who}${r > 1 ? `-round-${r}` : ''}${tile}.jpg`;
+    const name = `${e.era}-${e.who}${r > 1 ? `-round-${r}` : ''}${tile}.webp`; // the panel's WebP (scripts/example-ages.mjs)
     if (!shown.has(name)) continue;
+    // Now's examples come from the age prompt (agePrompt), not from a preset: not compared here
+    if (e.era === 'now') continue;
     const era = ALL_ERAS.find((x) => x.id === e.era);
-    const now = era && presetPrompt(era, e.preset, e.settings, e.age ? { from: 30, to: e.age } : undefined);
+    // a preset that is gone (the campaign presets became effects, 01.12.2026) makes the example stale too
+    const gone = !!era && !era.presets.some((p) => p.id === e.preset);
+    const now = era && !gone ? presetPrompt(era, e.preset, e.settings, e.age ? { from: 30, to: e.age } : undefined) : null;
     if (now !== e.prompt) {
       stale++;
-      console.log(`STALE ${name}${era ? '' : ' (the era is gone)'}`);
+      console.log(`STALE ${name}${!era ? ' (the era is gone)' : gone ? ' (the preset is gone)' : ''}`);
     }
   }
 }

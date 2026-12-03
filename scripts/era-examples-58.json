@@ -1,0 +1,8 @@
+{
+  "$comment": "Round 58 (03.12.2026): Now's age presets linked to their examples (20, 40, 60, 80); 60 and 80 were there, 20 and 40 missing. Ivy 25 to 20 (a small step, since Mira 30 to 20 failed twice in round 37), Mira 30 to 40.",
+  "round": 58,
+  "items": [
+    { "era": "now", "who": "woman2", "age": 20, "preset": "now-younger-20", "tile": true, "test": "Younger, 25 to 20: the Now preset At 20, the photo otherwise kept." },
+    { "era": "now", "who": "woman", "age": 40, "preset": "now-older-40", "tile": true, "test": "Older, 30 to 40: the Now preset At 40, the photo otherwise kept." }
+  ]
+}

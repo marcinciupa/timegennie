@@ -1,0 +1,10 @@
+{
+  "$comment": "Round 47 (01.12.2026): the Valentinos in Heywood, day and night (Marcin). Mexican-style shop fronts and papel picado instead of round 44's Hong Kong signs.",
+  "round": 47,
+  "items": [
+    { "era": "street-chrome", "who": "woman", "preset": "street-chrome-heywoodday", "tile": true, "test": "Heywood by day on Mira." },
+    { "era": "street-chrome", "who": "man", "preset": "street-chrome-heywoodday", "tile": true, "test": "Heywood by day on Leo." },
+    { "era": "street-chrome", "who": "woman2", "preset": "street-chrome-heywoodnight", "tile": true, "test": "Heywood street party at night on Ivy." },
+    { "era": "street-chrome", "who": "man2", "preset": "street-chrome-heywoodnight", "tile": true, "test": "Heywood street party at night on Samuel." }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "$comment": "Round 48 (01.12.2026): Heywood from the game's own pictures (wide boulevards, terraced megabuildings, palms, truss walkways, yellow billboards), day and night; rounds 44 and 47 were written from words (Marcin: it does not look like the game's Heywood).",
+  "round": 48,
+  "items": [
+    { "era": "street-chrome", "who": "man2", "preset": "street-chrome-heywoodday", "tile": true, "test": "Heywood boulevard by day on Samuel." },
+    { "era": "street-chrome", "who": "woman", "preset": "street-chrome-heywoodnight", "tile": true, "test": "Heywood boulevard at night on Mira." }
+  ]
+}

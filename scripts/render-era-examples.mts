@@ -114,7 +114,7 @@ const PANEL = path.join(ROOT, 'apps/app/public/examples/eras');
 const givenOut = new Map<string, Set<string>>();
 function pickWho(era: string): Who {
   const used = new Set(givenOut.get(era) ?? []);
-  if (existsSync(PANEL)) for (const f of readdirSync(PANEL)) for (const p of SUBJECTS) if (f.startsWith(`${era}-${p.id}-`) || f === `${era}-${p.id}.jpg`) used.add(p.id);
+  if (existsSync(PANEL)) for (const f of readdirSync(PANEL)) for (const p of SUBJECTS) if (f.startsWith(`${era}-${p.id}-`) || f === `${era}-${p.id}.webp`) used.add(p.id);
   const fresh = POOL.filter((p) => !used.has(p));
   const everyone = SUBJECTS.map((p) => p.id).filter((p) => !used.has(p));
   const from = fresh.length ? fresh : everyone.length ? everyone : POOL;

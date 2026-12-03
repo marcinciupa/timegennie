@@ -1,0 +1,12 @@
+{
+  "$comment": "Round 40 (30.11.2026): the street-chrome stop rebuilt as six corners of the city, each its own scene, light and people (docs/research-2026-11-30-street-chrome.md; Marcin: too much yellow, pink and cyan). One demo per preset, a different person per look.",
+  "round": 40,
+  "items": [
+    { "era": "street-chrome", "who": "man", "preset": "street-chrome-alley", "tile": true, "test": "Neon alley, the stop's signature: does the chrome cheek plate read?" },
+    { "era": "street-chrome", "who": "woman2", "preset": "street-chrome-market", "tile": true, "test": "Night market: lantern red and violet, ink over chrome." },
+    { "era": "street-chrome", "who": "woman", "preset": "street-chrome-barrio", "tile": true, "test": "Sunny barrio: noon light, murals, gold chrome; the face and skin tone kept." },
+    { "era": "street-chrome", "who": "man2", "preset": "street-chrome-seaside", "tile": true, "test": "Seaside ruin: a sunset, concrete, the wired neck." },
+    { "era": "street-chrome", "who": "man", "preset": "street-chrome-factory", "tile": true, "test": "Factory chrome: rust and sparks, a half-face plate, amber lenses (never red)." },
+    { "era": "street-chrome", "who": "woman", "preset": "street-chrome-desert", "tile": true, "test": "Desert nomads: golden hour, dust, denim and leather." }
+  ]
+}

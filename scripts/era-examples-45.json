@@ -1,0 +1,10 @@
+{
+  "$comment": "Round 45 (01.12.2026): more Night market and Seaside ruin (Marcin picked 1, 3, 10 and 12 of rounds 43-44, none of these two; 'make more'). New people for each.",
+  "round": 45,
+  "items": [
+    { "era": "street-chrome", "who": "woman", "preset": "street-chrome-market", "tile": true, "test": "Night market on Mira." },
+    { "era": "street-chrome", "who": "man2", "preset": "street-chrome-market", "tile": true, "test": "Night market on Samuel." },
+    { "era": "street-chrome", "who": "man", "preset": "street-chrome-seaside", "tile": true, "test": "Seaside ruin on Leo." },
+    { "era": "street-chrome", "who": "woman", "preset": "street-chrome-seaside", "tile": true, "test": "Seaside ruin on Mira." }
+  ]
+}

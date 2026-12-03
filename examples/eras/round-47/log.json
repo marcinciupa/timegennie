@@ -1,0 +1,58 @@
+[
+  {
+    "era": "street-chrome",
+    "who": "woman",
+    "preset": "street-chrome-heywoodday",
+    "tile": true,
+    "test": "Heywood by day on Mira.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. On a busy street of a poor, dense Latino city district at midday: run-down concrete apartment blocks with teal and terracotta facades and balconies, an overpass above, steam from vents, hand-painted Mexican-style shop fronts with colorful awnings and papel picado banners strung across the street, a wall mural of Day of the Dead skulls and the Santa Muerte folk saint as a robed skeleton with a scythe, candles and marigolds at its foot; a lowrider car gleaming in glossy metallic candy-apple paint with chrome wire wheels at the curb; hazy bright daylight; a white tank top under an open red patterned shirt, a bandana, gold chains and a gold cross, slicked-back hair, gold-plated chrome along the jawline and the ear, fine-line tattoos; red, white, gold, teal and terracotta, no readable text. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 639605614,
+    "cost": 0.04976669,
+    "seconds": 24,
+    "file": "examples/eras/round-47/street-chrome-woman-heywoodday.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T23:20:29.259Z"
+  },
+  {
+    "era": "street-chrome",
+    "who": "man",
+    "preset": "street-chrome-heywoodday",
+    "tile": true,
+    "test": "Heywood by day on Leo.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. On a busy street of a poor, dense Latino city district at midday: run-down concrete apartment blocks with teal and terracotta facades and balconies, an overpass above, steam from vents, hand-painted Mexican-style shop fronts with colorful awnings and papel picado banners strung across the street, a wall mural of Day of the Dead skulls and the Santa Muerte folk saint as a robed skeleton with a scythe, candles and marigolds at its foot; a lowrider car gleaming in glossy metallic candy-apple paint with chrome wire wheels at the curb; hazy bright daylight; a white tank top under an open red patterned shirt, a bandana, gold chains and a gold cross, slicked-back hair, gold-plated chrome along the jawline and the ear, fine-line tattoos; red, white, gold, teal and terracotta, no readable text. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 387718695,
+    "cost": 0.04976669,
+    "seconds": 26,
+    "file": "examples/eras/round-47/street-chrome-man-heywoodday.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T23:20:31.468Z"
+  },
+  {
+    "era": "street-chrome",
+    "who": "woman2",
+    "preset": "street-chrome-heywoodnight",
+    "tile": true,
+    "test": "Heywood street party at night on Ivy.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. At a street party at night in a poor, dense Latino city district: strings of warm bulbs and papel picado banners across the street between apartment blocks, a lowrider car in glossy metallic candy paint lifted on its hydraulics with its chrome wire wheels catching the light, the warm glow of a corner cantina, a mural of the Santa Muerte folk saint as a robed skeleton lit by many candles and marigolds, people dancing far behind in a soft blur; warm bulb light and candlelight on the face with red neon from the cantina; a white tank top under an open red patterned shirt, a bandana, heavy gold chains and a gold cross, gold-plated chrome along the jawline and the ear catching the light, fine-line tattoos; deep night blue, warm gold, candle orange and red, no readable text. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1761979887,
+    "cost": 0.04976669,
+    "seconds": 34,
+    "file": "examples/eras/round-47/street-chrome-woman2-heywoodnight.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T23:21:03.526Z"
+  },
+  {
+    "era": "street-chrome",
+    "who": "man2",
+    "preset": "street-chrome-heywoodnight",
+    "tile": true,
+    "test": "Heywood street party at night on Samuel.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. At a street party at night in a poor, dense Latino city district: strings of warm bulbs and papel picado banners across the street between apartment blocks, a lowrider car in glossy metallic candy paint lifted on its hydraulics with its chrome wire wheels catching the light, the warm glow of a corner cantina, a mural of the Santa Muerte folk saint as a robed skeleton lit by many candles and marigolds, people dancing far behind in a soft blur; warm bulb light and candlelight on the face with red neon from the cantina; a white tank top under an open red patterned shirt, a bandana, heavy gold chains and a gold cross, gold-plated chrome along the jawline and the ear catching the light, fine-line tattoos; deep night blue, warm gold, candle orange and red, no readable text. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1808751683,
+    "cost": 0.04976669,
+    "seconds": 35,
+    "file": "examples/eras/round-47/street-chrome-man2-heywoodnight.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T23:21:06.268Z"
+  }
+]

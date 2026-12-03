@@ -1,0 +1,16 @@
+[
+  {
+    "era": "street-chrome",
+    "who": "woman",
+    "preset": "street-chrome-walled",
+    "tile": true,
+    "test": "Walled district: dusk checkpoint, floodlights, container slums, a plate carrier with no insignia; still Mira.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. At a checkpoint in the huge concrete border wall of a walled-off district at dusk: stacked shipping-container slums behind razor wire, harsh white floodlights from a watchtower, dust in the air, far off a glass pyramid glowing green and gold over the rooftops; a paramilitary soldier's kit: an olive and khaki plate carrier over a worn field shirt, a radio at the shoulder, fingerless gloves, no insignia or patches, a chrome plate along the jaw and a small chrome tactical lens over one eye glowing pale green; olive, khaki, concrete grey and cold white light. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1808681432,
+    "cost": 0.04974113,
+    "seconds": 25,
+    "file": "examples/eras/round-42/street-chrome-woman-walled.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T22:38:13.568Z"
+  }
+]

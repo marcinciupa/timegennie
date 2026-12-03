@@ -1,0 +1,8 @@
+{
+  "$comment": "Round 39 (30.11.2026): the far-future stop page (mind-of-stars, the end of time): Samuel made of stars, and Ivy as the solid hologram, the stop's second look, never rendered before.",
+  "round": 39,
+  "items": [
+    { "era": "mind-of-stars", "who": "man2", "preset": "mind-of-stars-stars", "tile": true, "test": "Samuel made of stars: the look on an older face, beard and grey hair in galaxies." },
+    { "era": "mind-of-stars", "who": "woman2", "preset": "mind-of-stars-holo", "tile": true, "settings": { "as": "holo" }, "test": "Ivy as a solid hologram: the second look." }
+  ]
+}

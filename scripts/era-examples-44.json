@@ -1,0 +1,8 @@
+{
+  "$comment": "Round 44 (30.11.2026): the Valentinos street as dense city blocks, not a suburb (Marcin: it does not look like Heywood); the folk saint described as a robed skeleton with a scythe (round 43 drew a Madonna).",
+  "round": 44,
+  "items": [
+    { "era": "street-chrome", "who": "woman", "preset": "street-chrome-barrio", "tile": true, "test": "Lowrider block on Mira: tall blocks, overpass, skull murals, the saint as a robed skeleton." },
+    { "era": "street-chrome", "who": "man2", "preset": "street-chrome-barrio", "tile": true, "test": "Lowrider block on Samuel." }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "era": "street-chrome",
+    "who": "woman",
+    "preset": "street-chrome-desert",
+    "tile": true,
+    "test": "a stronger cyberpunk background: nomad racing jacket at sunset: right-side scratched chrome",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity, framed like an ordinary portrait: head and shoulders, the camera at eye level, the face large and sharp, the street soft behind. Clearly visible polished chrome cyberware set into the skin: solid raised plates at least a finger wide, with visible seams where metal meets skin, that read at a glance even in a small picture. On the face the chrome takes only one area, the one the scene names: either the lower face (the mouth, chin and jaw) or one side, from the temple down the cheek; the rest of the face stays bare skin. At least one eye is a natural human eye, the person's own, with its own iris color and a clear gaze, fully visible and uncovered. The person's own face shape, nose, brow and skin tone kept, the hair their own, restyled or dyed only where the scene says; any signs only blurred blocks of colored light, no logos. On a dusty desert road at sunset: an orange dust haze, yucca trees and dry scrub, on the horizon the jagged skyline of a colossal futuristic megacity of towering megastructures already glowing with neon, the lights of a flying car crossing the dusk sky, a battered holographic roadside sign flickering in the dust; warm golden side light, long shadows; a racing jacket in red, orange and yellow panels, goggles pushed up on the forehead, a bandana loose at the neck; the chrome on the right side of the face: one solid panel of scratched dull steel covering the right temple and the upper right cheek down to the level of the nose, about a quarter of the face, dented and dusty, with small rivets along its edge; the right eye untouched and the person's own; red, orange, dusty gold and dusk blue. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 398594363,
+    "cost": 0.05036137,
+    "seconds": 25,
+    "file": "examples/eras/round-53/street-chrome-woman-desert.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-12-02T05:21:27.608Z"
+  },
+  {
+    "era": "street-chrome",
+    "who": "man2",
+    "preset": "street-chrome-camp",
+    "tile": true,
+    "test": "a stronger cyberpunk background: ruined resort: heavy chrome jaw plate, muscled hooligan look",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity, framed like an ordinary portrait: head and shoulders, the camera at eye level, the face large and sharp, the street soft behind. Clearly visible polished chrome cyberware set into the skin: solid raised plates at least a finger wide, with visible seams where metal meets skin, that read at a glance even in a small picture. On the face the chrome takes only one area, the one the scene names: either the lower face (the mouth, chin and jaw) or one side, from the temple down the cheek; the rest of the face stays bare skin. At least one eye is a natural human eye, the person's own, with its own iris color and a clear gaze, fully visible and uncovered. The person's own face shape, nose, brow and skin tone kept, the hair their own, restyled or dyed only where the scene says; any signs only blurred blocks of colored light, no logos. By a dry, cracked hotel swimming pool of an abandoned seaside resort under a blazing midday sun: palms, sand drifted over the tiles, a rusted Ferris wheel and the sea far off, behind it half-finished futuristic hotel megatowers wrapped in huge flickering holographic billboards of abstract color shapes, cables hanging from bare concrete, a flying car over the sea; harsh bright sunlight; a huge muscled build in a sleeveless loud patterned shirt, a hooligan-style hood down on the shoulders, thick neck; the chrome on the lower face: a heavy reinforced chrome plate over the face from just under the nose down to the chin and back along the jaw to the ears, the mouth set behind a grille, a row of rivets along the jawline, both eyes bare above it; sun-bleached sand, sea blue, faded pink and chrome. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1648373507,
+    "cost": 0.05036137,
+    "seconds": 25,
+    "file": "examples/eras/round-53/street-chrome-man2-camp.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-12-02T05:21:27.828Z"
+  },
+  {
+    "era": "street-chrome",
+    "who": "man2",
+    "preset": "street-chrome-wraiths",
+    "tile": true,
+    "test": "a stronger cyberpunk background: desert raider: welded scrap on the right cheek and jaw",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity, framed like an ordinary portrait: head and shoulders, the camera at eye level, the face large and sharp, the street soft behind. Clearly visible polished chrome cyberware set into the skin: solid raised plates at least a finger wide, with visible seams where metal meets skin, that read at a glance even in a small picture. On the face the chrome takes only one area, the one the scene names: either the lower face (the mouth, chin and jaw) or one side, from the temple down the cheek; the rest of the face stays bare skin. At least one eye is a natural human eye, the person's own, with its own iris color and a clear gaze, fully visible and uncovered. The person's own face shape, nose, brow and skin tone kept, the hair their own, restyled or dyed only where the scene says; any signs only blurred blocks of colored light, no logos. On a cracked desert road under a hard midday sun among yucca trees: scrap pinwheel sculptures and broken wind turbines, the burnt-out hull of a crashed flying car, red mesas far off and beyond them the hazy neon towers of a colossal megacity, a flickering holographic roadside sign; harsh bright light and short shadows; a raider of the wastes: a teal-dyed mohawk, a hooded black leather coat over tattered dark clothes with teal touches, dust on everything; the chrome on the right side of the face: two or three rough welded scrap-metal plates bolted over the right cheek and jaw from the cheekbone down to the chin, crude and scratched, with bolt heads at the corners; the right eye untouched; a teal-painted respirator hanging loose at the neck; black, teal, sand and sky blue. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1587276359,
+    "cost": 0.05036137,
+    "seconds": 29,
+    "file": "examples/eras/round-53/street-chrome-man2-wraiths.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-12-02T05:21:31.537Z"
+  },
+  {
+    "era": "street-chrome",
+    "who": "man",
+    "preset": "street-chrome-barrio",
+    "tile": true,
+    "test": "a stronger cyberpunk background: Heywood barrio: gold chrome on the right side only, head and shoulders",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity, framed like an ordinary portrait: head and shoulders, the camera at eye level, the face large and sharp, the street soft behind. Clearly visible polished chrome cyberware set into the skin: solid raised plates at least a finger wide, with visible seams where metal meets skin, that read at a glance even in a small picture. On the face the chrome takes only one area, the one the scene names: either the lower face (the mouth, chin and jaw) or one side, from the temple down the cheek; the rest of the face stays bare skin. At least one eye is a natural human eye, the person's own, with its own iris color and a clear gaze, fully visible and uncovered. The person's own face shape, nose, brow and skin tone kept, the hair their own, restyled or dyed only where the scene says; any signs only blurred blocks of colored light, no logos. On a sunny barrio street of a Southern California megacity at midday: terracotta-orange pavement with bold yellow-and-white striped crossings, teal and orange steel stairways up the side of a big apartment block, walls covered in colorful hand-painted murals of saints, roses and Day of the Dead skulls, the glossy candy-pink roof of a lowrider with gold trim out of focus behind; above the block a wall of colossal futuristic megabuildings with giant glowing holographic billboards of abstract color shapes even in daylight, a flying car crossing the sky, tangled cables and bright neon tubes over every storefront; hazy, slightly smoggy sun with crisp shadows; an open dark leather jacket over a black tank top, layers of gold chains with religious medallions, a patterned bandana tied as a headband, fine-line tattoos on the neck; the chrome on the right side of the face: one solid gold-plated panel about the size of a palm, covering the right cheek from the cheekbone down to the jawline and back to the ear, engraved with fine scrollwork, raised from the skin with a clean seam at its edge, the right ear rimmed in gold; the left side of the face bare, both eyes the person's own; gold, terracotta orange, teal and pale blue sky; no readable text. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 868807957,
+    "cost": 0.05036137,
+    "seconds": 37,
+    "file": "examples/eras/round-53/street-chrome-man-barrio.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-12-02T05:21:40.043Z"
+  }
+]

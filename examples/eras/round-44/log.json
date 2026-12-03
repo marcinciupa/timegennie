@@ -1,0 +1,30 @@
+[
+  {
+    "era": "street-chrome",
+    "who": "woman",
+    "preset": "street-chrome-barrio",
+    "tile": true,
+    "test": "Lowrider block on Mira: tall blocks, overpass, skull murals, the saint as a robed skeleton.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. On a busy street in a dense megacity district at midday: tall concrete and teal-faced apartment blocks rising on both sides, an overpass and elevated roads above, steam from street vents, colorful shop signs, hazy bright daylight; at street level roll-up shop shutters and concrete walls painted with Day of the Dead skull murals, skeletal hands and a mural of the Santa Muerte folk saint as a robed skeleton holding a scythe, candles and flowers at its foot; a lowrider car gleaming in glossy metallic candy-apple and metal-flake paint with chrome wire wheels parked at the curb; a white tank top under an open red patterned shirt, a bandana, gold chains and a small gold cross, slicked-back hair, gold-plated chrome along the jawline and the ear, fine-line tattoos; red, white and gold against concrete and teal. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1393841708,
+    "cost": 0.04969344,
+    "seconds": 23,
+    "file": "examples/eras/round-44/street-chrome-woman-barrio.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T22:58:35.875Z"
+  },
+  {
+    "era": "street-chrome",
+    "who": "man2",
+    "preset": "street-chrome-barrio",
+    "tile": true,
+    "test": "Lowrider block on Samuel.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. On a busy street in a dense megacity district at midday: tall concrete and teal-faced apartment blocks rising on both sides, an overpass and elevated roads above, steam from street vents, colorful shop signs, hazy bright daylight; at street level roll-up shop shutters and concrete walls painted with Day of the Dead skull murals, skeletal hands and a mural of the Santa Muerte folk saint as a robed skeleton holding a scythe, candles and flowers at its foot; a lowrider car gleaming in glossy metallic candy-apple and metal-flake paint with chrome wire wheels parked at the curb; a white tank top under an open red patterned shirt, a bandana, gold chains and a small gold cross, slicked-back hair, gold-plated chrome along the jawline and the ear, fine-line tattoos; red, white and gold against concrete and teal. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1781388159,
+    "cost": 0.04969344,
+    "seconds": 30,
+    "file": "examples/eras/round-44/street-chrome-man2-barrio.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T22:58:43.208Z"
+  }
+]

@@ -1,0 +1,48 @@
+{
+ "$comment": "Round 49 (01.12.2026): six places written from Marcin's own screenshots (docs/research: \"Marcin's own screenshots\"), the 'hard data'.",
+ "round": 49,
+ "items": [
+  {
+   "era": "street-chrome",
+   "who": "man",
+   "preset": "street-chrome-camp",
+   "tile": true,
+   "test": "the nomad family camp from Marcin's screenshots: olive coveralls, red and orange straps"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman",
+   "preset": "street-chrome-boulevard",
+   "tile": true,
+   "test": "the orange walkway and yellow grid junction of the Glen and Wellsprings"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man2",
+   "preset": "street-chrome-militia",
+   "tile": true,
+   "test": "the Badlands militia: black with yellow honeycomb camouflage"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman2",
+   "preset": "street-chrome-kabukiday",
+   "tile": true,
+   "test": "Watson by day: teal tenements, red lanterns, tattooed arms"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman",
+   "preset": "street-chrome-wraiths",
+   "tile": true,
+   "test": "the desert raiders: teal mohawk, hooded black leather, hard sun"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man",
+   "preset": "street-chrome-ranch",
+   "tile": true,
+   "test": "the faded suburb: teal and pastel houses, blue sleeve bands"
+  }
+ ]
+}

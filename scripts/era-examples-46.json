@@ -1,0 +1,90 @@
+{
+ "$comment": "Round 46 (01.12.2026): twelve street-chrome examples, as different as possible, each a corner of the city from the district research (docs/research-2026-11-30-street-chrome.md); Marcin rates them.",
+ "round": 46,
+ "items": [
+  {
+   "era": "street-chrome",
+   "who": "woman2",
+   "preset": "street-chrome-bazaar",
+   "tile": true,
+   "test": "Kabuki at night: lanterns, blue neon, fresh raw implants"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man",
+   "preset": "street-chrome-seaside",
+   "tile": true,
+   "test": "Coastview at sunset: the textured cooling suit"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman",
+   "preset": "street-chrome-villa",
+   "tile": true,
+   "test": "North Oak morning: glass villa, patterned lawn, gold and leopard"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man2",
+   "preset": "street-chrome-suburb",
+   "tile": true,
+   "test": "Rancho Coronado afternoon: shabby identical houses, blue-led surplus"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman2",
+   "preset": "street-chrome-plaza",
+   "tile": true,
+   "test": "Corpo Plaza morning: fortress towers, floodlights, graphite suit"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man",
+   "preset": "street-chrome-oilfield",
+   "tile": true,
+   "test": "northern Badlands dusk: burning oil fields"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman",
+   "preset": "street-chrome-acid",
+   "tile": true,
+   "test": "eastern wastes: acid rain, landfill, a black-and-teal raider"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man2",
+   "preset": "street-chrome-cagefight",
+   "tile": true,
+   "test": "a fight pit: a mountain of muscle, split skin, the face kept"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman",
+   "preset": "street-chrome-downtown",
+   "tile": true,
+   "test": "Downtown night: hotel rooftop, holographic ads, metallic evening wear"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man2",
+   "preset": "street-chrome-littlechina",
+   "tile": true,
+   "test": "Little China midday: megabuilding, elevated train, a cyberarm"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman2",
+   "preset": "street-chrome-patrol",
+   "tile": true,
+   "test": "Badlands noon: a private military checkpoint, olive and tan"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man",
+   "preset": "street-chrome-club",
+   "tile": true,
+   "test": "a punk club: pink and cyan, latex, plastic-doll skin"
+  }
+ ]
+}

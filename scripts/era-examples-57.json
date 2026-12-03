@@ -1,0 +1,20 @@
+{
+ "$comment": "Round 57 (03.12.2026): round 56 read as an old brick alley with fire escapes; now red-painted concrete megablocks, walkways and a pipe bridge.",
+ "round": 57,
+ "items": [
+  {
+   "era": "street-chrome",
+   "who": "man",
+   "preset": "street-chrome-barrio",
+   "tile": true,
+   "test": "Heywood from Marcin's screenshots: a narrow canyon of red walls under a megabuilding deck (compare round 53)"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman2",
+   "preset": "street-chrome-barrio",
+   "tile": true,
+   "test": "the same on another person"
+  }
+ ]
+}

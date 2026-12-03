@@ -1,0 +1,16 @@
+[
+  {
+    "era": "street-chrome",
+    "who": "man",
+    "preset": "street-chrome-factory",
+    "tile": true,
+    "test": "Heavy rebuild: faceplate over the jaw, plating on one cheek, red optic cluster, steel neck; still Leo.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. On a factory floor at night: rusted machinery and black steel, smoke, a shower of white welding sparks behind, sodium-orange work lamps; the body heavily rebuilt in machine parts: a riveted black-and-chrome faceplate covering the lower face and jaw with exposed pistons and cables, metal plating replacing the skin across one cheek and the temple, several small round optic lenses set into the face around one eye, all glowing a hard deep red that casts red light on the metal and skin around them, the neck and shoulders turned into segmented steel with tubes, the other eye, the brow, the nose and the face shape still clearly the person's own; a torn, oil-stained work vest over the steel; rust, black, orange and red. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 127771593,
+    "cost": 0.04974113,
+    "seconds": 23,
+    "file": "examples/eras/round-41/street-chrome-man-factory.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T22:30:15.606Z"
+  }
+]

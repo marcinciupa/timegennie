@@ -1,0 +1,90 @@
+{
+ "$comment": "Round 50 (02.12.2026): street-chrome researched again (docs/research-2026-12-02-street-chrome.md): standard framing, face chrome over the lower face or one side, at least one human eye.",
+ "round": 50,
+ "items": [
+  {
+   "era": "street-chrome",
+   "who": "man",
+   "preset": "street-chrome-barrio",
+   "tile": true,
+   "test": "Heywood barrio: gold chrome on the right side only, head and shoulders"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman",
+   "preset": "street-chrome-walled",
+   "tile": true,
+   "test": "walled district: armored respirator over the lower face, both eyes bare"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man2",
+   "preset": "street-chrome-littlechina",
+   "tile": true,
+   "test": "lantern plaza at blue hour: chrome plates down the left side"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman2",
+   "preset": "street-chrome-factory",
+   "tile": true,
+   "test": "one-sided rebuild with a red optic cluster; the right eye human"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man",
+   "preset": "street-chrome-acid",
+   "tile": true,
+   "test": "east landfill: scrap respirator over the lower face"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman",
+   "preset": "street-chrome-desert",
+   "tile": true,
+   "test": "nomad racing jacket at sunset: right-side scratched chrome"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man2",
+   "preset": "street-chrome-camp",
+   "tile": true,
+   "test": "ruined resort: heavy chrome jaw plate, muscled hooligan look"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman2",
+   "preset": "street-chrome-boulevard",
+   "tile": true,
+   "test": "rainy lantern night: LED mask over the lower face"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man",
+   "preset": "street-chrome-militia",
+   "tile": true,
+   "test": "desert militia: right temple plate, lens beside a bare eye"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman",
+   "preset": "street-chrome-kabukiday",
+   "tile": true,
+   "test": "teal tenements: porcelain doll plating on the left cheek"
+  },
+  {
+   "era": "street-chrome",
+   "who": "man2",
+   "preset": "street-chrome-wraiths",
+   "tile": true,
+   "test": "desert raider: welded scrap on the right cheek and jaw"
+  },
+  {
+   "era": "street-chrome",
+   "who": "woman2",
+   "preset": "street-chrome-ranch",
+   "tile": true,
+   "test": "faded suburb: optic housing ringing a bare left eye"
+  }
+ ]
+}

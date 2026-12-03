@@ -1,0 +1,16 @@
+[
+  {
+    "era": "street-chrome",
+    "who": "man",
+    "preset": "street-chrome-militia",
+    "tile": true,
+    "test": "precise chrome: desert militia: right temple plate, lens beside a bare eye",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity, framed like an ordinary portrait: head and shoulders, the camera at eye level, the face large and sharp, the street soft behind. Clearly visible polished chrome cyberware set into the skin: solid raised plates at least a finger wide, with visible seams where metal meets skin, that read at a glance even in a small picture. On the face the chrome takes only one area, the one the scene names: either the lower face (the mouth, chin and jaw) or one side, from the temple down the cheek; the rest of the face stays bare skin. At least one eye is a natural human eye, the person's own, with its own iris color and a clear gaze, fully visible and uncovered. The person's own face shape, nose, brow and skin tone kept, the hair their own, restyled or dyed only where the scene says; any signs only blurred blocks of colored light, no logos. Beside a black armored patrol truck among huge round boulders and yucca trees in the desert under a hard blue sky, scrap wind turbines far off; harsh sun; a private militia soldier of the wastes: black armor plates and black fabric printed with a yellow honeycomb camouflage at the shoulders, a black helmet with its yellow visor raised high off the face, a radio, no logo, name or insignia anywhere; the chrome on the right side of the face: a solid chrome plate covering the right temple and the outer cheekbone, ending a thumb's width from the outer corner of the right eye, with a small round camera lens mounted on the plate just above the right ear; both eyes bare, open and the person's own, nothing in front of either; black and bright yellow against sand and blue. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1205497465,
+    "cost": 0.05036137,
+    "seconds": 33,
+    "file": "examples/eras/round-52/street-chrome-man-militia.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-12-02T05:16:04.448Z"
+  }
+]

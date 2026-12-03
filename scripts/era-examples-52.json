@@ -1,0 +1,13 @@
+{
+ "$comment": "Round 52 (02.12.2026): the desert militia again, the lens moved to the temple above the ear.",
+ "round": 52,
+ "items": [
+  {
+   "era": "street-chrome",
+   "who": "man",
+   "preset": "street-chrome-militia",
+   "tile": true,
+   "test": "precise chrome: desert militia: right temple plate, lens beside a bare eye"
+  }
+ ]
+}

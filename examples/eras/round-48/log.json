@@ -1,0 +1,31 @@
+[
+  {
+    "era": "street-chrome",
+    "who": "man2",
+    "preset": "street-chrome-barrio",
+    "tile": true,
+    "test": "Heywood boulevard by day on Samuel.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. On a wide multi-lane boulevard of a Southern California megacity district at midday: large terraced megabuildings with long horizontal bands of white and blue balconies, chunky retro-futurist towers and brick mid-rises, a heavy steel truss walkway crossing overhead, tall palms along the street, huge yellow fashion billboards on the facades, open-air market stalls with umbrellas on a plaza, yellow-and-black road barriers, steam from a vent, worn cracked asphalt; on a wall nearby a gang mural of Day of the Dead skulls and the Santa Muerte folk saint as a robed skeleton with a scythe; a lowrider in glossy metallic candy-apple paint with chrome wire wheels at the curb; hazy, slightly smoggy sun with crisp shadows; a white tank top under an open red patterned shirt, a bandana, gold chains and a gold cross, slicked-back hair, gold-plated chrome along the jawline and the ear, fine-line tattoos; no readable text. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 476879971,
+    "cost": 0.04980371,
+    "seconds": 22,
+    "file": "examples/eras/round-48/street-chrome-man2-heywoodday.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T23:25:39.011Z",
+    "note": "rendered as the tryout place heywoodday; picked by Marcin and renamed to the barrio place (Lowrider boulevard), 01.12.2026"
+  },
+  {
+    "era": "street-chrome",
+    "who": "woman",
+    "preset": "street-chrome-heywoodnight",
+    "tile": true,
+    "test": "Heywood boulevard at night on Mira.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Late-21st-century street portrait from a loud, crowded megacity: clearly visible polished chrome cyberware set into the skin that reads at a glance, the person's own face, hair and skin tone kept, any signs only blurred blocks of colored light, no logos. On a wide boulevard of a Southern California megacity district at night after rain: terraced megabuildings with bands of lit balconies, a steel truss walkway overhead, palms in silhouette, huge glowing screens and long neon strips in red, pink and amber on the facades, wet asphalt reflecting it all, tail lights streaking past; a lowrider in glossy metallic candy paint lifted on its hydraulics at the curb, its chrome wire wheels catching the neon, a small street shrine of candles under a gang mural of the Santa Muerte folk saint; neon and candlelight on the face; a white tank top under an open red patterned shirt, a bandana, heavy gold chains and a gold cross, gold-plated chrome along the jawline and the ear catching the light, fine-line tattoos; deep blue night, red and amber neon, gold; no readable text. Dressed and styled for the time: clothes and chrome of their own corner of the city. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1517710203,
+    "cost": 0.04980371,
+    "seconds": 26,
+    "file": "examples/eras/round-48/street-chrome-woman-heywoodnight.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T23:25:42.874Z"
+  }
+]

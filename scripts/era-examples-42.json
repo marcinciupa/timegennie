@@ -1,0 +1,7 @@
+{
+  "$comment": "Round 42 (30.11.2026): the walled district replaces the neon alley (Marcin: 'replace Mira in the alley with the paramilitary in the walled district'). Mira, as the alley's example was.",
+  "round": 42,
+  "items": [
+    { "era": "street-chrome", "who": "woman", "preset": "street-chrome-walled", "tile": true, "test": "Walled district: dusk checkpoint, floodlights, container slums, a plate carrier with no insignia; still Mira." }
+  ]
+}

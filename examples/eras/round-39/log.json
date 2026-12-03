@@ -1,0 +1,33 @@
+[
+  {
+    "era": "mind-of-stars",
+    "who": "man2",
+    "preset": "mind-of-stars-stars",
+    "tile": true,
+    "test": "Samuel made of stars: the look on an older face, beard and grey hair in galaxies.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Portrait drawn only in light on near-black space, like a deep telescope image: the face formed by the density of thousands of tiny galaxies in gold, white and pale blue, faint violet filaments of the cosmic web tracing the brow, nose, lips and jaw and branching out like neurons into the dark, hair dissolving into dark dust, the face clearly recognizable in the light. Dressed and styled for the time: minds, not bodies. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1493389253,
+    "cost": 0.04974113,
+    "seconds": 23,
+    "file": "examples/eras/round-39/mind-of-stars-man2-stars.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T21:50:32.987Z"
+  },
+  {
+    "era": "mind-of-stars",
+    "who": "woman2",
+    "preset": "mind-of-stars-holo",
+    "tile": true,
+    "settings": {
+      "as": "holo"
+    },
+    "test": "Ivy as a solid hologram: the second look.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Portrait drawn only in light on near-black space, like a deep telescope image: the face formed by the density of thousands of tiny galaxies in gold, white and pale blue, faint violet filaments of the cosmic web tracing the brow, nose, lips and jaw and branching out like neurons into the dark, hair dissolving into dark dust, the face clearly recognizable in the light. As a solid glowing hologram. Dressed and styled for the time: minds, not bodies. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1200015863,
+    "cost": 0.04974113,
+    "seconds": 31,
+    "file": "examples/eras/round-39/mind-of-stars-woman2-holo.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-11-30T21:50:40.897Z"
+  }
+]

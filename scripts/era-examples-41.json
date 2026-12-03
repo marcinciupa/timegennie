@@ -1,0 +1,7 @@
+{
+  "$comment": "Round 41 (30.11.2026): Factory chrome again (Marcin: the chrome cult rebuilds the body and face far more, and its optics glow red). Leo, as in round 40.",
+  "round": 41,
+  "items": [
+    { "era": "street-chrome", "who": "man", "preset": "street-chrome-factory", "tile": true, "test": "Heavy rebuild: faceplate over the jaw, plating on one cheek, red optic cluster, steel neck; still Leo." }
+  ]
+}

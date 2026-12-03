@@ -1,0 +1,16 @@
+{
+  "$comment": "Round 43 (30.11.2026): ten examples of the six street-chrome presets after the picture atlas (docs/research-2026-11-30-street-chrome.md); Marcin picks six.",
+  "round": 43,
+  "items": [
+    { "era": "street-chrome", "who": "man", "preset": "street-chrome-factory", "tile": true, "test": "Factory chrome, cut open on one side, red optic cluster: Leo." },
+    { "era": "street-chrome", "who": "man2", "preset": "street-chrome-factory", "tile": true, "test": "Factory chrome on Samuel: beard and grey." },
+    { "era": "street-chrome", "who": "woman", "preset": "street-chrome-walled", "tile": true, "test": "Walled district, black and acid lime, floodlight on the face: Mira." },
+    { "era": "street-chrome", "who": "man", "preset": "street-chrome-walled", "tile": true, "test": "Walled district on Leo." },
+    { "era": "street-chrome", "who": "woman", "preset": "street-chrome-barrio", "tile": true, "test": "Sunny barrio with the folk saint mural and a metallic lowrider: Mira." },
+    { "era": "street-chrome", "who": "man2", "preset": "street-chrome-barrio", "tile": true, "test": "Sunny barrio on Samuel." },
+    { "era": "street-chrome", "who": "woman2", "preset": "street-chrome-market", "tile": true, "test": "Night market, red satin and red gates: Ivy." },
+    { "era": "street-chrome", "who": "man", "preset": "street-chrome-market", "tile": true, "test": "Night market on Leo." },
+    { "era": "street-chrome", "who": "woman2", "preset": "street-chrome-seaside", "tile": true, "test": "Seaside ruin, the netrunner's layered coat and white lines: Ivy." },
+    { "era": "street-chrome", "who": "woman", "preset": "street-chrome-desert", "tile": true, "test": "Desert nomads, navy and orange in the dust haze: Mira." }
+  ]
+}
