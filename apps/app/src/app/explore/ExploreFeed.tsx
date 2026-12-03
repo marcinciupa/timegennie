@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Clock, Heart, Image, SquaresFour, TrendUp, VideoCamera } from "@phosphor-icons/react/dist/ssr";
-import { TimeGennieSays } from "@/components/TimeGennieSays";
+import { DotSays } from "@/components/TimeDot";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AppFooter } from "@/components/AppFooter";
@@ -154,11 +154,11 @@ export function ExploreFeed({ tab, kind, initial, signedIn }: { tab: ExploreTab;
       </TabStrip>
       <main className="mx-auto max-w-[1400px] px-4 pb-24 pt-6 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-          {/* TimeGennie's bubble is the tip here, so the old tip card is gone (13.11.2026); right of the title (24.11.2026) */}
+          {/* the dot's line is the tip here (03.12.2026: the dot speaks instead of a mascot), right of the title */}
           <h1 className="page-title">Exhibition</h1>
-          <TimeGennieSays side="left" mirror className="ml-auto max-w-xl">
+          <DotSays side="right" className="ml-auto max-w-2xl">
             {tab === "liked" ? "Here is everything you gave a heart." : `Looks other people made and chose to share${tab === "top" ? ", the most loved first" : ""}. See one you like? Make your own.`}
-          </TimeGennieSays>
+          </DotSays>
         </div>
 
         {items.length === 0 ? (
@@ -252,8 +252,9 @@ function FeedCard({ item, eager = false, onOpen, onLike }: { item: ExploreItem; 
   }, [item.kind]);
   const playing = hover || centered;
   const [copied, setCopied] = useState(false);
-  const ratio = item.aspect === "16:9" ? "16 / 9" : item.aspect === "1:1" ? "1 / 1" : "9 / 16";
-  const text = item.words ?? item.title;
+  // any "w:h" the picture has (TimeGennie's prints are 4:5; a 9:16 frame cut them into strips), else 9:16
+  const [aw, ah] = item.aspect.split(":").map(Number);
+  const ratio = aw > 0 && ah > 0 ? `${aw} / ${ah}` : "9 / 16";
 
   async function share(e: React.MouseEvent) {
     e.preventDefault();
@@ -342,9 +343,11 @@ function FeedCard({ item, eager = false, onOpen, onLike }: { item: ExploreItem; 
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          className={`pointer-events-auto text-left text-sm leading-snug text-white ${open ? "" : "line-clamp-2"}`}
+          className="pointer-events-auto text-left text-sm leading-snug text-white"
         >
-          {text}
+          {/* the title first (the stop, its year, who): what it is at a glance; a post's words under it, quieter */}
+          <span className="line-clamp-2 font-semibold">{item.title}</span>
+          {item.words && <span className={`mt-1 text-xs text-white/75 ${open ? "block" : "line-clamp-2"}`}>{item.words}</span>}
         </button>
       </div>
 

@@ -1,8 +1,8 @@
 // TimeGennie's campaigns by season (drops/christmas-2026/BRIEF.md, the TimeGennie part), read by the promo bar, the
-// phone bell, the landing's spotlight and the timeline (its tiles, chip and ruler stars). The colors are each holiday's
+// phone bell, the landing's spotlight and the timeline (its effect tile, chip and ruler stars). The colors are each holiday's
 // common ones (nobody owns them): Christmas evergreen, cranberry and candle cream; New Year's Eve midnight navy, gold and
-// champagne. Proposals for Marcin. Each "Try it" and each example opens the timeline on its stop with
-// its campaign preset picked (?stop=&preset=). The same file in apps/app and apps/web (the seasons import differs).
+// champagne. Proposals for Marcin. Each "Try it" and each example opens the timeline on its stop with the campaign's
+// effect switched on (?stop=&fx=; lib/eras/campaigns.ts, Marcin 01.12.2026: a campaign is an effect on any preset). The same file in apps/app and apps/web (the seasons import differs).
 import { stageSeason, type Season } from "@/lib/seasons";
 
 export type PromoExample = { after: string; before: string; label: string; href: string };
@@ -31,7 +31,7 @@ export type Promo = {
   spotlight: { f: string; year: string }[];
 };
 
-const at = (stop: string, id = "midnight") => `/timeline?stop=${stop}&preset=${stop}-${id}`;
+const at = (stop: string, fx: Season = "new-year") => `/timeline?stop=${stop}&fx=${fx}`;
 const xm = (stop: string) => at(stop, "christmas");
 
 export const PROMOS: Partial<Record<Season, Promo>> = {

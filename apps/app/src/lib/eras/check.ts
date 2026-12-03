@@ -2,6 +2,7 @@
 // Run: npx tsx apps/app/src/lib/eras/check.ts (from the repo root)   (exits 1 on any error)
 import { readFileSync } from 'node:fs';
 import { eraBands } from './bands';
+import { EFFECTS, NO_EFFECTS } from './campaigns';
 import { ALL_ERAS, FILTERS, FUTURE_ERAS, GLOBAL_SETTINGS, HOOKS, NEVER_CAME_ERAS, OVERLAYS, PAST_ERAS, PROFILE_ONLY } from './index';
 
 const errors: string[] = [];
@@ -111,6 +112,18 @@ for (const t of textOf([FILTERS, OVERLAYS, GLOBAL_SETTINGS])) {
   if (COPY.test(t)) err(`blocks: copy rule broken in "${t.slice(0, 80)}"`);
 }
 for (const id of [...HOOKS, ...PROFILE_ONLY]) if (!eraIds.has(id)) err(`hook or profile list names unknown era ${id}`);
+// the campaign effects (campaigns.ts): every stop kept free of them exists, and their words pass the same guards as the
+// eras' (brands, real titles, the copy rules for the name and the line)
+for (const id of Object.keys(NO_EFFECTS)) if (!eraIds.has(id)) err(`NO_EFFECTS names unknown era ${id}`);
+for (const fx of EFFECTS) {
+  for (const t of [fx.name, fx.line, fx.scene]) {
+    const b = BRANDS.exec(t);
+    if (b) err(`effect ${fx.season}: brand or name "${b[0]}" in: ${t.slice(0, 80)}`);
+    const m = TITLE_RE?.exec(t);
+    if (m) err(`effect ${fx.season}: a real title "${m[0]}"`);
+  }
+  for (const t of [fx.name, fx.line]) if (COPY.test(t)) err(`effect ${fx.season}: copy rule broken in "${t}"`);
+}
 
 // unused blocks are fine (Mix your own shows them) but worth knowing
 const used = new Set(ALL_ERAS.flatMap((e) => [...e.filters, ...e.overlays, ...e.presets.flatMap((p) => [...p.filters, ...p.overlays])]));

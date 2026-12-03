@@ -76,11 +76,12 @@ mono number that rolls like an odometer while the timeline moves.
 | Corners | soft, 12 to 16 px | rounded rects, slanted | crisp, 2 to 12 px | **move with the time**: round in the past, tight in the future |
 | Markers | | | | **pentagon arrows** (the playhead, the age dials) |
 | Motion | sparkles, mirror bulbs | Sebastian hovers | smoke tail, jolt | timeline snap, the ruler's sway, the shimmer on the next step |
-| Mascot | white round bubble | bubble by Sebastian | cream card, accent edge | **none for now** (Marcin, 30.11.2026) |
+| Mascot | white round bubble | bubble by Sebastian | cream card, accent edge | **none: the dot speaks** (Marcin, 03.12.2026), one dot that moves between the logo, Now on the axis and the line it says; its color and face follow the line's time |
 
 ## Open for Marcin
 
-1. The mascot: none for now.
+1. No mascot (Marcin, 03.12.2026): the dot is the voice (`components/TimeDot.tsx`); its tense colors are the
+   accent anchors of `lib/timeTone.ts`, a proposal like them.
 2. The tone anchors and the kind colors are proposals in code (`lib/timeTone.ts`, `TimeMachine.tsx` KIND_GROUPS); the
    token files still hold the starter's light palette, unused since the app is dark only.
 

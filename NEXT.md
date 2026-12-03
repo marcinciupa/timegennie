@@ -14,7 +14,7 @@ Delete this file once the list is done. Not sure how to do something? Look at ho
 2. The look (Marcin): TimeGennie's own palette, fonts and page pattern in `design-system/tokens` (the skeleton's are a
    neutral starter), the title and text fonts in both layouts (`--font-title`, `--font-text`), then
    `cd design-system && npm ci && npm run sync`.
-3. Brand: logo, icon and mascot in `brand/`; replace the gray placeholders in `apps/*/public` (`mascot/`, icons,
+3. Brand: logo and icon in `brand/` (no mascot: the dot speaks, Marcin 03.12.2026); replace the gray placeholders in `apps/*/public` (icons,
    `og.png`), `apps/*/src/app/{icon,apple-icon}.png`, `favicon.ico` and the email mark (`lib/email/mark.ts`).
 4. Words: the landing (`apps/web/src/app/page.tsx`, the layout's metadata, `about`), the looks catalog
    (`apps/app/src/lib/effects.ts` and its copy `apps/web/src/effects.ts`, `apps/web/src/seo.ts`), legal texts.
@@ -26,6 +26,7 @@ Delete this file once the list is done. Not sure how to do something? Look at ho
 9. Family: `eventFiles` and `catalogs` in ../apps.json, then `node scripts/install-hooks.mjs` and
    `node scripts/catalog.mjs`. Ideas for the first looks: ../core/CATALOG.md and the retros in ../drops/, translated
    into TimeGennie's world (../METODA.md, "Odpowiedniki").
-10. Mobile is not in the skeleton yet (web only for now).
+10. Mobile: first version in `apps/mobile` (01.12.2026, see its README): the five tabs, the Timeline, data from
+    `api/mobile/timeline`. Still open there: the real Develop pipeline, magic-link sign-in, the review round.
 11. First version running: `node scripts/lessons.mjs --check timegennie` (the family's known mistakes), then the five
     review agents (reviews/briefs/, ../CLAUDE.md "A new app"); every finding goes to reviews/lessons.json.

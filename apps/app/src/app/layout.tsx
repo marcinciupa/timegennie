@@ -10,6 +10,7 @@ import { legalUrl } from "@/lib/legal";
 import { PromoBar } from "@/components/PromoBar";
 import { currentPromo } from "@/components/promos";
 import { stageSeason } from "@/lib/seasons";
+import { TheDot } from "@/components/TimeDot";
 
 // Self-hosted at build time: visitors never connect to Google (no IP sent to fonts.googleapis.com — GDPR).
 // TimeGennie's three voices (design-system/README.md, a proposal for Marcin): Hanken Grotesk for text, Instrument Serif
@@ -47,6 +48,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <PromoBar className="hidden md:block" day={preview?.toISOString()} />
         {stageSeason(preview) && <div aria-hidden="true" className={`tg-season-bg tg-season-${stageSeason(preview)}`} />}
         {children}
+        {/* the one dot, TimeGennie's voice (components/TimeDot.tsx) */}
+        <TheDot />
         <CookieConsent policyUrl={legalUrl("cookies")} />
         <ConsentScripts />
       </body>

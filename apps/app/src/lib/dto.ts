@@ -1,5 +1,10 @@
 import type { Generation } from "@prisma/client";
 import { modelName } from "./modelNames";
+import { ALL_ERAS } from "./eras";
+import { formatTime } from "./eras/bands";
+
+// TimeGennie: a print says the stop it was developed at ("Wet plate", "1890"), never its long prompt.
+const STOPS = new Map(ALL_ERAS.map((e) => [e.id, { name: e.name, when: formatTime({ year: e.snap, exp10: e.exp10 }) }]));
 
 // What an owner sees of their own jobs: nothing an admin took down, and no model samples an admin ran on their own account.
 export const OWNER_VISIBLE = { removedAt: null, platform: { not: "sample" } };
@@ -39,6 +44,8 @@ export interface GenerationDto {
   /** made from the product's picks (lib/product.ts): the picks and the photo, to open it again (owner's view only) */
   picks: unknown | null;
   picksFrom: { id: string; url: string } | null;
+  /** TimeGennie: the stop on the timeline it was developed at (its effect), or null */
+  stop: { name: string; when: string } | null;
   /** the rest the product kept on it (lib/product.ts ProductPlan.meta), owner's view only */
   inputs: Record<string, unknown> | null;
 }
@@ -78,5 +85,6 @@ export function toDto(g: Generation): GenerationDto {
     picks: (g.inputs as { picks?: unknown } | null)?.picks ?? null,
     picksFrom: (g.inputs as { picksFrom?: { id: string; url: string } } | null)?.picksFrom ?? null,
     inputs: (g.inputs as Record<string, unknown> | null) ?? null,
+    stop: (g.effect && STOPS.get(g.effect)) || null,
   };
 }

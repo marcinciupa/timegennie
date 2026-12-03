@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { TimeGennieSays } from "@/components/TimeGennieSays";
+import { DotSays } from "@/components/TimeDot";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Header } from "@/components/Header";
@@ -89,7 +89,7 @@ export default function LibraryPage() {
             <h1 className="page-title">My album</h1>
             <span className="text-sm text-muted">{shown.length} items</span>
           </div>
-          <TimeGennieSays side="left" mirror className="ml-auto max-w-xl">Everything you develop is kept here. Tap one to save it or share it.</TimeGennieSays>
+          <DotSays side="right" className="ml-auto max-w-2xl">Everything you develop is kept here. Tap one to save it or share it.</DotSays>
         </div>
 
         {loaded && shown.length === 0 && (

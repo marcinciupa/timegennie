@@ -6,7 +6,8 @@ import type { Metadata } from "next";
 import { eraBands, formatTime, timeToX } from "@/lib/eras/bands";
 import { FUTURE_ERAS, NEVER_CAME_ERAS, PAST_ERAS, type Era } from "@/lib/eras";
 import SUBJECTS from "@/lib/subjects.json";
-import { live, stageSeason } from "@/lib/seasons";
+import { stageSeason } from "@/lib/seasons";
+import { effectsFor } from "@/lib/eras/campaigns";
 import { TimeMachine, type TimelineEra } from "./TimeMachine";
 
 // The Timeline: TimeGennie's way in (lib/product.ts PRODUCT_TABS), where the Garage is in NitroGennie. The photo in the
@@ -20,7 +21,7 @@ export const metadata: Metadata = {
 };
 
 // an era's example pictures on the sample people (examples/eras, scripts/render-era-examples.mts): every file named
-// <era>-<who>[-<more>].jpg, newest round last
+// <era>-<who>[-<more>].webp (scripts/example-ages.mjs turns a copied JPEG into it, and a 128 px thumb/), newest round last
 const EXAMPLES = path.join(process.cwd(), "public/examples/eras");
 // read on every render, not once per module (Marcin, 30.11.2026: new examples did not show until the module reloaded)
 let files: string[] = [];
@@ -28,37 +29,20 @@ let files: string[] = [];
 let AGES: Record<string, number> = {};
 let PRESETS: Record<string, string> = {};
 function readExamples() {
-  files = existsSync(EXAMPLES) ? readdirSync(EXAMPLES).filter((f) => f.endsWith(".jpg")) : [];
+  files = existsSync(EXAMPLES) ? readdirSync(EXAMPLES).filter((f) => f.endsWith(".webp")) : [];
   AGES = existsSync(path.join(EXAMPLES, "ages.json")) ? JSON.parse(readFileSync(path.join(EXAMPLES, "ages.json"), "utf8")) : {};
   PRESETS = existsSync(path.join(EXAMPLES, "presets.json")) ? JSON.parse(readFileSync(path.join(EXAMPLES, "presets.json"), "utf8")) : {};
 }
 const examplesOf = (id: string) =>
   files
-    .map((f) => ({ f, m: new RegExp(`^${id.replace(/[-]/g, "\\-")}-(${WHO})(?:-(.+))?\\.jpg$`).exec(f) }))
+    .map((f) => ({ f, m: new RegExp(`^${id.replace(/[-]/g, "\\-")}-(${WHO})(?:-(.+))?\\.webp$`).exec(f) }))
     .filter((x) => x.m)
-    .map(({ f, m }) => ({ src: `/examples/eras/${f}`, who: SUBJECTS.find((x) => x.id === m![1])?.name ?? m![1], from: SUBJECTS.find((x) => x.id === m![1])?.age ?? 30, age: AGES[f] ?? 30, preset: PRESETS[f] ?? "", note: m![2]?.replace(/-/g, " ") ?? "round 1" }))
+    .map(({ f, m }) => ({ src: `/examples/eras/${f}`, thumb: `/examples/eras/thumb/${f}`, who: SUBJECTS.find((x) => x.id === m![1])?.name ?? m![1], from: SUBJECTS.find((x) => x.id === m![1])?.age ?? 30, age: AGES[f] ?? 30, preset: PRESETS[f] ?? "", note: m![2]?.replace(/-/g, " ") ?? "round 1" }))
     // the newest round first
     .sort((a, b) => b.note.localeCompare(a.note, "en", { numeric: true }));
 // the sample people (lib/subjects.json): longest ids first, so "man2" is never read as "man"
 const WHO = SUBJECTS.map((x) => x.id).sort((a, b) => b.length - a.length).join("|");
 const bandOf = new Map(eraBands.map((b) => [b.id, b]));
-
-// Now's examples mixed (Marcin, 30.11.2026): the same order on every render (no hydration change), never the same
-// person twice in a row, older and younger taking turns where they can
-const hash = (t: string) => [...t].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
-function mixed<T extends { src: string; who: string; preset: string }>(list: T[]): T[] {
-  const rest = [...list].sort((a, b) => hash(a.src) - hash(b.src));
-  const out: T[] = [];
-  while (rest.length) {
-    const prev = out[out.length - 1];
-    const way = (x: T) => (x.preset.includes("younger") ? "y" : "o");
-    const iBoth = rest.findIndex((x) => !prev || (x.who !== prev.who && way(x) !== way(prev)));
-    const iWho = rest.findIndex((x) => !prev || x.who !== prev.who);
-    const i = iBoth >= 0 ? iBoth : iWho >= 0 ? iWho : 0;
-    out.push(rest.splice(i, 1)[0]);
-  }
-  return out;
-}
 
 const slim = (e: Era): TimelineEra => {
   const when = e.exp10 !== undefined ? { exp10: e.exp10 } : { year: e.snap };
@@ -73,10 +57,9 @@ const slim = (e: Era): TimelineEra => {
     band: e.band,
     palette: e.palette.slice(0, 4),
     free: e.cost === "code",
-    // a campaign's presets only while it holds the stage, first in the row, with its season (lib/seasons.ts)
-    presets: live(e.presets, DAY)
-      .slice(0, 6)
-      .map((p) => ({ id: p.id, name: p.name, line: p.line, ...(p.season ? { season: p.season } : {}) })),
+    presets: e.presets.slice(0, 6).map((p) => ({ id: p.id, name: p.name, line: p.line })),
+    // the campaign effects this stop offers today, put on top of any preset (lib/eras/campaigns.ts, Marcin 01.12.2026)
+    effects: effectsFor(e, DAY),
     ...(e.madeIn !== undefined ? { madeIn: e.madeIn } : {}),
     ...(e.lane === "never-came" || (e.inspired && !["science", "tech"].includes(e.inspired.kind)) ? { fiction: true } : {}),
     // the side box: the context of the time and its look
@@ -91,11 +74,14 @@ const slim = (e: Era): TimelineEra => {
       mood: e.mood ?? "",
       about: e.certainty === "about" || e.certainty === "style",
       ...(e.inspired ? { inspired: e.inspired } : {}),
-      // in the order of the stop's presets (Marcin, 30.11.2026), the newest first within one preset, any others last
+      // in the order of the stop's presets (Marcin, 30.11.2026), the newest first within one preset
       examples: examplesOf(e.id)
-        // a campaign preset's examples show only while it is on stage (nothing seasonal off the stage)
-        .filter((x) => { const p = e.presets.find((q) => q.id === x.preset); return !p?.season || live(e.presets, DAY).some((q) => q.id === p.id); })
-        .map((x, i) => ({ x, i, p: live(e.presets, DAY).findIndex((q) => q.id === x.preset) }))
+        // an example made with a preset the stop no longer has (the campaign presets before the effects, 01.12.2026)
+        // shows a prompt nobody gets today: it leaves the panel until a refresh round renders it again
+        // and only a preset with a tile (the first six): every example in the panel stands for a tile, in the tiles' order
+        // (Marcin, 03.12.2026: the presets and the examples in one order)
+        .filter((x) => e.presets.slice(0, 6).some((q) => q.id === x.preset))
+        .map((x, i) => ({ x, i, p: e.presets.findIndex((q) => q.id === x.preset) }))
         .sort((a, b) => (a.p < 0 ? 99 : a.p) - (b.p < 0 ? 99 : b.p) || a.i - b.i)
         .map(({ x }) => x),
     },
@@ -115,7 +101,8 @@ export default async function TimelinePage() {
   const eras = [...PAST_ERAS.filter((e) => e.id !== "now"), ...FUTURE_ERAS].map(slim);
   const neverCame = NEVER_CAME_ERAS.map(slim);
   const bands = eraBands.map((b) => ({ id: b.id, name: b.name, width: b.width, color: b.color, side: b.side }));
-  // Now's own examples: the sample people only older or younger (round 34, Marcin 30.11.2026)
-  const nowExamples = mixed(examplesOf("now"));
+  // Now's own examples: the sample people only older or younger (round 34, Marcin 30.11.2026), youngest first, in
+  // the order of its age presets (Marcin, 03.12.2026: the presets and the examples in one order)
+  const nowExamples = examplesOf("now").sort((a, b) => a.age - b.age);
   return <TimeMachine eras={eras} neverCame={neverCame} bands={bands} nowExamples={nowExamples} />;
 }

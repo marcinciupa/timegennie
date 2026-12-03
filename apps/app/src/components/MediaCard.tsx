@@ -18,8 +18,9 @@ export function MediaCard({ g, onOpen }: { g: GenerationDto; onOpen: (g: Generat
   // what the card says: a creation made from the product's picks says what was picked (lib/product.ts), anything else
   // its words, never a long prompt built from picks (those start "Edit this photo")
   const picked = g.picks != null;
-  const caption = picked ? productNames(g.picks).join(", ") || null : g.prompt.startsWith("Edit this photo") ? null : g.prompt;
-  const tag = picked ? PRODUCT_TAG : kindLabel(g);
+  // TimeGennie: a print says its stop on the timeline (its name, its year as the tag), never the prompt behind it
+  const caption = g.stop ? g.stop.name : picked ? productNames(g.picks).join(", ") || null : g.prompt.startsWith("Edit this photo") ? null : g.prompt;
+  const tag = g.stop ? g.stop.when : picked ? PRODUCT_TAG : kindLabel(g);
   const from = g.picksFrom;
   const again = picked ? productAgain(g.id) : null;
   // What to do next with it, on the card while the pointer is on it: open it again on the product's page, save it.
@@ -42,7 +43,8 @@ export function MediaCard({ g, onOpen }: { g: GenerationDto; onOpen: (g: Generat
       className="group relative block w-full overflow-hidden rounded-xl bg-raised text-left max-sm:rounded-none"
     >
       {/* On a phone every tile has the same shape, whatever the creation's own. */}
-      <span className={`relative block ${RATIO_CLASS[g.aspect] ?? "aspect-video"} bg-raised max-sm:!aspect-[3/4]`}>
+      {/* any "w:h" the creation has (TimeGennie's prints are 4:5), not only the three video shapes */}
+      <span className={`relative block ${RATIO_CLASS[g.aspect] ?? (ratioOf(g.aspect) ? "" : "aspect-video")} bg-raised max-sm:!aspect-[3/4]`} style={RATIO_CLASS[g.aspect] ? undefined : { aspectRatio: ratioOf(g.aspect) ?? undefined }}>
         {g.status === "DONE" && (g.poster || g.url) ? (
           <>
             {g.poster ? (
@@ -90,7 +92,7 @@ export function MediaCard({ g, onOpen }: { g: GenerationDto; onOpen: (g: Generat
         )}
         {caption && !busy && g.status === "DONE" && (
           <span className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-3 pt-10 max-sm:hidden ${from ? "pr-16" : ""}`}>
-            <span className="line-clamp-2 block text-[13px] font-semibold leading-snug text-white">{caption}</span>
+            <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-white">{caption}</span>
           </span>
         )}
       </span>
@@ -116,4 +118,10 @@ export function MediaCard({ g, onOpen }: { g: GenerationDto; onOpen: (g: Generat
     )}
     </div>
   );
+}
+
+/** "4:5" as a CSS aspect-ratio ("4 / 5"), or null when it is not a w:h pair. */
+function ratioOf(aspect: string | null | undefined) {
+  const [w, h] = (aspect ?? "").split(":").map(Number);
+  return w > 0 && h > 0 ? `${w} / ${h}` : null;
 }

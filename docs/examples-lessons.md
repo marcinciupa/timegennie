@@ -244,3 +244,61 @@ green hills all hit.
   wrong for anything that sits on the face: pasted ears missed the head, and a blur pass washed the skin grey.
 - **The model draws a face lens when asked plainly** (round 4 only said the look was code's job): ears on the head, a
   puppy nose, blush. And it does a believable beauty retouch by itself. Both now come from the model.
+
+## Round 39 (30.11.2026): mind-of-stars
+
+- Samuel made of stars: a hit (the beard and the grey hair turn into galaxies, still clearly him). In the panel.
+- Ivy as a "solid hologram": a miss. The model kept the galaxy portrait and only softened it, and her red hair went
+  brown. The hologram setting needs its own prompt, not a phrase added to the star one. Not in the panel.
+
+## Round 40 (30.11.2026): street-chrome as six corners of the city
+
+The stop was rebuilt after Marcin's notes ("too much yellow, pink and cyan; it is loud and varied; places belong to
+gangs", docs/research-2026-11-30-street-chrome.md). Each place is now a whole scene (`scenes: true` in future.ts): the
+era's prompt carries only what they share (visible chrome, a loud megacity, no logos), the place brings its light,
+colors and clothes. The old "the background is X instead" gave alleys with a ceiling.
+
+- All six are hits, and the six palettes differ at a glance: noon gold and turquoise, lantern red and violet, a pink
+  sunset, rust and sparks, golden dust, and the yellow and cyan alley.
+- The chrome reads now that it is named as plates, rings, lenses and cables, not "small inlays".
+- Watch: the market and the barrio drew crowds behind (blurred enough here) and sign-like letters in the market; the
+  alley put Leo in a bright yellow puffer, close to the work's brand yellow. Keep an eye on these when the look is used.
+- The old tower and desert examples (round 22) left the panel: their presets are gone or changed.
+- Round 41: Factory chrome again (Marcin: "Maelstrom rebuilds the body and face far more, and the light of its optics
+  is usually red"). Naming each machine part (a faceplate over the jaw with pistons, plating on one cheek, a cluster of
+  red lenses that throws red light on the skin, a segmented steel neck) and saying what stays the person's own (the
+  other eye, the brow, the nose, the face shape) gave a heavy rebuild that is still Leo. It replaces round 40's.
+- Round 42: the walled district replaces the neon alley (Marcin, 30.11.2026), and with it the last yellow-and-cyan
+  look leaves the stop. Mira at a dusk checkpoint: the wall, the container slums, the floodlit tower and the glowing
+  pyramid read well, and the kit has no insignia. Weak: her face is lit flat and evenly, not by the floodlights, so it
+  looks pasted in; next time name the light on the face ("hard white floodlight from above and one side").
+
+## Rounds 50 to 52 (02.12.2026): street-chrome researched again, precise face chrome
+
+Marcin's rules: standard framing, face chrome only over the lower face or one side, at least one human eye
+(docs/research-2026-12-02-street-chrome.md). Round 50 kept every rule, but some chrome was weak. Round 51 made each
+scene precise, and the weak ones read now:
+- **Give the chrome a size and two edges:** "one solid panel about the size of a palm, from the cheekbone down to the
+  jawline and back to the ear", "about a quarter of the face". "A line of small plates" drew a thin wire.
+- **Say what stays bare:** "the left side bare, both eyes the person's own" stops the chrome from spreading.
+- **Masks over the lower face need a top edge:** "from just under the nose down to the chin and back to the ears".
+- **A lens "beside the eye" lands on the eye** (rounds 50 and 51). Mount it somewhere else entirely ("on the plate just
+  above the right ear") and say "nothing in front of either eye" (round 52).
+- "No cap or helmet, the forehead bare" took off the cap the soldier's kit had added.
+- **Marcin's six (round 51):** Lowrider boulevard, Walled district, Factory chrome, Desert nomads, Ruined resort and
+  Desert raiders are the stop's presets now; the other six corners stay as places only.
+- **Round 53: daylight lost the genre** (Marcin: "on some the cyberpunk is too weak in the background"). A sunny barrio,
+  a desert road, a resort pool and a raiders' road read as today's California. Naming the future city behind them
+  fixed all four: colossal megabuildings or a megacity skyline already lit with neon, giant holographic billboards of
+  abstract color shapes even by day, a flying car in the sky, a flickering holographic roadside sign, a crashed flying
+  car. Round 53's four replaced round 51's in the panel.
+- **Rounds 54 and 55: the corporate plaza and a corporate guard** (Marcin: "try the corporate plaza and a corporate
+  agent"). "Brutalist skyscrapers of dark glass" drew today's office towers; "futuristic megatowers of no present-day
+  design, stepped, angular and windowless at the base like fortresses" drew the future. "One sleek panel" came out a
+  thin strip again; "three or four solid plates, each as wide as a thumb, fitted edge to edge" read. A plate "from
+  under the nose to the chin" sat on the chin; "covers the mouth and lips completely" covered them.
+- **Rounds 56 and 57: Heywood is a canyon of red walls** (Marcin: "rather red walls, and the streets usually narrower,
+  closed in by higher and high buildings"; his screenshots looked at again, larger). "Rust-red brick" with "stairways up
+  the walls" drew an old brick alley with fire escapes; "slab-sided concrete megablocks painted rust red and
+  terracotta, upper floors stacked out over the street, steel walkways and a pipe bridge crossing high above, the
+  underside of a megabuilding deck overhanging half the street" drew the district. Round 57's Leo replaced round 53's.

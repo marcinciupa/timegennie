@@ -12,6 +12,7 @@
 //   6. the age, when the dial moved
 //   7. NO_TEXT
 import { FILTERS, GLOBAL_SETTINGS } from './blocks';
+import { effectOf } from './campaigns';
 import { IDENTITY_GUARD, NO_TEXT, type Era, type Setting } from './types';
 
 export type Mix = {
@@ -116,11 +117,14 @@ export function agePrompt(age?: AgeChange): string | null {
   ].join(' ');
 }
 
-/** The prompt of one of the era's presets (with optional extra settings, e.g. from an experiment). */
-export function presetPrompt(era: Era, presetId: string, extra: Record<string, string> = {}, age?: AgeChange): string {
+/** The prompt of one of the era's presets (with optional extra settings, e.g. from an experiment), and a campaign
+ *  effect on top when one is given (lib/eras/campaigns.ts): its scene goes just before the closing "no text" line. Who
+ *  may use which effect where is the caller's check (effectAllowed). */
+export function presetPrompt(era: Era, presetId: string, extra: Record<string, string> = {}, age?: AgeChange, effect?: string): string {
   const p = era.presets.find((x) => x.id === presetId);
   if (!p) throw new Error(`${era.id}: no preset ${presetId}`);
   const built = buildPrompt(era, { recorder: p.recorder, filters: p.filters, overlays: p.overlays, settings: { ...p.settings, ...extra } }, age);
-  // a campaign preset's scene goes just before the closing "no text" line
-  return p.scene ? built.replace(NO_TEXT.trim(), `${sentence(p.scene)} ${NO_TEXT.trim()}`) : built;
+  const fx = effect ? effectOf(effect) : undefined;
+  if (effect && !fx) throw new Error(`no effect ${effect}`);
+  return fx ? built.replace(NO_TEXT.trim(), `${sentence(fx.scene)} ${NO_TEXT.trim()}`) : built;
 }

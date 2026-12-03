@@ -50,18 +50,21 @@ export type StopConfig = {
   faq: { h2: string; items: (edit: number) => { q: string; a: string }[] };
 };
 
-const ex = (c: StopConfig, f: string) => `/examples/stops/${c.stop}/${f}.jpg`;
-const selfie = (who: string) => `/examples/stops/selfie-${who}.jpg`;
+// pictures in WebP (picture review, 30.11.2026: about 40% lighter than the JPEGs); the share card stays a JPEG, which
+// every network reads; the selfies are the 640 px originals, since they show at up to 368 px
+const ex = (c: StopConfig, f: string) => `/examples/stops/${c.stop}/${f}.webp`;
+const card = (c: StopConfig) => `/examples/stops/${c.stop}/${c.card.f}.jpg`;
+const selfie = (who: string) => `/examples/stops/selfie-${who}.webp`;
 const open = (stop: string, preset?: string, age?: number) => `${APP}/timeline?stop=${stop}${preset ? `&preset=${preset}` : ""}${age ? `&age=${age}` : ""}`;
 
 export function stopMetadata(c: StopConfig): Metadata {
-  const card = { url: ex(c, c.card.f), width: 1200, height: 630, alt: c.card.alt };
+  const shareCard = { url: card(c), width: 1200, height: 630, alt: c.card.alt };
   return {
     title: `${c.title} | TimeGennie`,
     description: c.description,
     alternates: { canonical: `/through-time/${c.slug}` },
-    openGraph: { title: c.title, description: c.description, url: `/through-time/${c.slug}`, type: "article", images: [card] },
-    twitter: { card: "summary_large_image", title: c.title, description: c.description, images: [card.url] },
+    openGraph: { title: c.title, description: c.description, url: `/through-time/${c.slug}`, type: "article", images: [shareCard] },
+    twitter: { card: "summary_large_image", title: c.title, description: c.description, images: [shareCard.url] },
   };
 }
 

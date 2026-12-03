@@ -70,10 +70,6 @@ export type Preset = {
   settings?: Record<string, string>;
   /** the era's hero for marketing and the first card under the timeline */
   hero?: boolean;
-  /** a campaign preset (lib/eras/campaigns.ts): listed only while its season holds the stage */
-  season?: import('../seasons').Season;
-  /** a campaign's scene, one sentence added to the prompt */
-  scene?: string;
 };
 
 export type Era = {

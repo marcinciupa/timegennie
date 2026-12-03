@@ -15,7 +15,7 @@ const POSTS_CARD = "/examples/stops/school-portrait/1980s-yearbook-photo-card.jp
 
 export const metadata: Metadata = {
   title: "Blog: Your Photo Through Time | TimeGennie",
-  description: "Looks from every time, shown on real examples: 1930s glamour, 1970s instant photos, 1980s yearbook photos, the Y2K digicam, cyberpunk, and yourself older or younger.",
+  description: "Looks from every time, shown on real examples: 1930s glamour, 1970s instant photos, 1980s yearbook photos, the Y2K digicam, cyberpunk, galaxy portraits, and yourself older or younger.",
   alternates: { canonical: "/blog" },
   openGraph: { title: "Stories from the timeline | TimeGennie", url: "/blog", type: "website", images: [{ url: POSTS_CARD, width: 1200, height: 630, alt: "A selfie and the same face in another time" }] },
 };
@@ -28,7 +28,7 @@ export default function BlogPage() {
         <Crumbs items={[{ label: "Home", href: "/" }, { label: "Blog" }]} />
         <h1 className="mt-6 text-hero-title sm:text-display">Stories from the timeline</h1>
         <p className="mt-3 max-w-2xl text-lg text-muted">One look of one time in each, told with real pictures of our sample people, and how to make yours.</p>
-        <p className="mt-3 max-w-2xl text-muted">Old photo styles and vintage photo looks, from a 1930s studio portrait to a Y2K party flash, a cyberpunk street and yourself older or younger. Each story shows the selfie it started from.</p>
+        <p className="mt-3 max-w-2xl text-muted">Old photo styles and vintage photo looks, from a 1930s studio portrait to a Y2K party flash, a cyberpunk street, a face made of stars and yourself older or younger. Each story shows the selfie it started from.</p>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -5,6 +5,7 @@ import path from "node:path";
 import { NextResponse } from "next/server";
 import { getJob, submitImageEdit } from "@/lib/deapi";
 import { ALL_ERAS } from "@/lib/eras";
+import { effectAllowed } from "@/lib/eras/campaigns";
 import { formatOf } from "@/lib/eras/formats";
 import { agePrompt, presetPrompt } from "@/lib/eras/prompt";
 
@@ -42,7 +43,10 @@ export async function POST(req: Request) {
   if (!(photo instanceof File) || !photo.type.startsWith("image/") || photo.size > 15_000_000) return NextResponse.json({ error: "A photo up to 15 MB" }, { status: 400 });
   if (!now && (!era || !era.presets.some((p) => p.id === preset))) return NextResponse.json({ error: "Unknown era or preset" }, { status: 400 });
   const age = from >= 5 && from <= 95 && to >= 5 && to <= 95 ? { from, to } : undefined;
-  const prompt = now ? agePrompt(age) : presetPrompt(era!, preset, {}, age);
+  // a campaign effect on top (lib/eras/campaigns.ts): only on a stop and a day that offer it, never at Now
+  const fx = String(form.get("fx") ?? "");
+  if (fx && (now || !effectAllowed(era!, fx))) return NextResponse.json({ error: "This effect is not available here" }, { status: 400 });
+  const prompt = now ? agePrompt(age) : presetPrompt(era!, preset, {}, age, fx || undefined);
   if (!prompt) return NextResponse.json({ error: "At Now, move the age to show at least 5 years first" }, { status: 400 });
   const eraId = now ? "now" : era!.id;
   const format = formatOf(String(form.get("format") ?? ""));
@@ -72,7 +76,7 @@ export async function POST(req: Request) {
         await mkdir(keep, { recursive: true });
         await writeFile(path.join(keep, photo.type === "image/png" ? "photo.png" : "photo.jpg"), photoBytes);
         await writeFile(path.join(keep, "result.png"), bytes);
-        await writeFile(path.join(keep, "meta.json"), JSON.stringify({ era: eraId, preset, format: format.id, age, prompt, model: MODEL, cost: job.price?.amount ?? null, at: new Date().toISOString() }, null, 2));
+        await writeFile(path.join(keep, "meta.json"), JSON.stringify({ era: eraId, preset, ...(fx ? { fx } : {}), format: format.id, age, prompt, model: MODEL, cost: job.price?.amount ?? null, at: new Date().toISOString() }, null, 2));
         return new NextResponse(bytes, {
           headers: { "Content-Type": res.headers.get("content-type") ?? "image/png", "X-Cost": String(job.price?.amount ?? ""), "Cache-Control": "no-store" },
         });

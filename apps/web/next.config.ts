@@ -32,7 +32,13 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     if (process.env.NODE_ENV !== "production") return []; // the dev server needs eval and a websocket
-    return [{ source: "/:path*", headers: [{ key: "Content-Security-Policy", value: CSP }] }];
+    // pictures from public/ (Next sends them with max-age=0): a day fresh, a week served stale while it checks, since a
+    // file may be replaced under the same name (picture review, 30.11.2026)
+    const pictures = { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" };
+    return [
+      { source: "/:path*", headers: [{ key: "Content-Security-Policy", value: CSP }] },
+      ...["/examples/:path*", "/promo/:path*", "/mascot/:path*", "/guides/:path*"].map((source) => ({ source, headers: [pictures] })),
+    ];
   },
   // Legal texts are plain Markdown files (src/legal/docs/*.md), imported as strings.
   webpack(config) {

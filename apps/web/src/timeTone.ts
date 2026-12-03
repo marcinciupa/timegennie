@@ -10,7 +10,7 @@ const VARS = ["bg", "low", "panel", "raised", "line", "line-strong", "muted-surf
 // the three anchors, in the order of VARS
 const WARM = ["#14120F", "#1B1915", "#221F1A", "#2B2721", "#3A352D", "#4A443A", "#6B6457", "#EFE9DC", "#B3AA99", "#E8892E", "#E8892E"];
 const NEUTRAL = ["#121212", "#191919", "#202020", "#282828", "#363636", "#464646", "#6A6A6A", "#EDEDED", "#ABABAB", "#FF5F45", "#FF5F45"];
-const COLD = ["#0D1117", "#131A22", "#19212B", "#212B36", "#2E3A48", "#3D4B5B", "#5D6C7E", "#E5EDF5", "#A1AFC0", "#FF6A3D", "#FF6A3D"];
+const COLD = ["#0D1117", "#131A22", "#19212B", "#212B36", "#2E3A48", "#3D4B5B", "#5D6C7E", "#E5EDF5", "#A1AFC0", "#F2606F", "#F2606F"];
 
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const mix = (a: string, b: string, t: number) =>

@@ -373,21 +373,24 @@ export function Header({ me, guest, tools }: { me: Me | null; guest?: Guest | nu
         {PHONE_TABS.map((t) => {
           const on = isOn(t.href);
           return (
-            <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className={`flex h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${on ? "text-ink" : "text-muted"}`}>
+            <Link key={t.href} href={t.href} aria-current={on ? "page" : undefined} className={`relative flex h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${LOUD.has(t.href) ? "font-semibold text-accent-ink" : on ? "text-ink" : "text-muted"}`}>
               {LOUD.has(t.href) ? (
-                <span className="-mt-7 mb-1 flex h-14 w-14 items-center justify-center">
-                  <span className="flex h-10 w-10 rotate-45 items-center justify-center rounded-md bg-[image:var(--gradient-cta)] text-accent-ink">
-                    <span className="-rotate-45">
-                      <TabGlyph name={t.glyph} size={22} />
-                    </span>
+                <>
+                  {/* the way in stands on the timeline playhead's lower arrow (Marcin, 01.12.2026): a 56 px pentagon in the
+                      playhead's color pointing up, its shoulders on the bar's top edge and its point 18 px over the bar on
+                      the timeline, running down to the screen's bottom edge; the icon and the label stay level with the
+                      other tabs' */}
+                  <span aria-hidden="true" className="absolute -top-[18px] bottom-[calc(-1*env(safe-area-inset-bottom))] left-1/2 w-14 -translate-x-1/2 bg-brand" style={{ clipPath: "polygon(50% 0, 100% 18px, 100% 100%, 0 100%, 0 18px)" }} />
+                  <span className="relative flex h-8 w-16 items-center justify-center">
+                    <TabGlyph name={t.glyph} size={22} />
                   </span>
-                </span>
+                </>
               ) : (
                 <TabPill on={on}>
                   <TabGlyph name={t.glyph} size={22} />
                 </TabPill>
               )}
-              {t.label}
+              <span className="relative">{t.label}</span>
             </Link>
           );
         })}

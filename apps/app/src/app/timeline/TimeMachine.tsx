@@ -10,6 +10,7 @@ import { usePublicPricing } from "@/components/usePublicPricing";
 import { OverlayScroll } from "@/components/OverlayScroll";
 import { TOUR, TimelineTour, setTourOff, setTourOn, tourState } from "./TimelineTour";
 import { NOW_AT } from "@/lib/eras/bands";
+import { DotSays, DotSpot, type Tense } from "@/components/TimeDot";
 import { type AgeEstimate, estimateAge, startAge } from "@/lib/ageEstimate";
 import { exampleUrl } from "@/lib/exampleUrl";
 import { applyTone, clearTone } from "@/lib/timeTone";
@@ -39,7 +40,9 @@ export type TimelineEra = {
   palette: string[];
   /** every block is code: no paid edit needed */
   free: boolean;
-  presets: { id: string; name: string; line: string; season?: string }[];
+  presets: { id: string; name: string; line: string }[];
+  /** the campaign effects this stop offers today (lib/eras/campaigns.ts): one at a time, on top of any preset */
+  effects?: { id: string; name: string; line: string; season?: string }[];
   /** the never-came lane: the year the work that imagined it was made */
   madeIn?: number;
   /** imagined by a work of fiction (a film, a book, a game, a fair...), not science or the past as it was */
@@ -59,16 +62,19 @@ export type TimelineEra = {
     /** example pictures on the sample people (the right-hand panel) */
     /** the medium in one plain line (its recorder's line); `made` holds the specs */
     madeLine?: string;
-    examples: { src: string; who: string; from?: number; age: number; preset: string; note: string }[];
+    examples: { src: string; thumb?: string; who: string; from?: number; age: number; preset: string; note: string }[];
   };
 };
 type Band = { id: string; name: string; width: number; color: string; side: "past" | "future" };
 
 /** where "now" sits on the track (lib/eras/bands.ts NOW_AT): the past to the left, the future to the right */
 const NOW_X = NOW_AT;
+/** Now's age presets (Marcin, 03.12.2026): one tap sets the age to show; the dial shows it and can fine-tune it. No
+ *  child's age here: the youngest on offer is 20 (the dial still goes down to 5, under the minors' rules). */
+const NOW_AGES = [20, 40, 60, 80];
 const NOW = {
   context: { band: "Now", color: "#CC3B21", medium: "Today's phone", made: "Many frames merged into one by the phone itself: shadows lifted, everything sharp, skin a little smoothed.", people: "You, today.", region: "", mood: "", about: false, examples: [] },
-  id: "now", name: "Now", line: "Your photo as it is. Free.", label: "2026", x: NOW_X, band: "now", palette: [], free: true, presets: [{ id: "as-shot", name: "As shot", line: "Or set an age to show" }] } satisfies TimelineEra;
+  id: "now", name: "Now", line: "Your photo as it is. Free.", label: "2026", x: NOW_X, band: "now", palette: [], free: true, presets: [{ id: "as-shot", name: "As shot", line: "Or set an age to show" }, ...NOW_AGES.map((a) => ({ id: `age-${a}`, name: `At ${a}`, line: "Just your age" }))] } satisfies TimelineEra;
 
 // A rough, free look of each band while the timeline moves (the real one is the era's code blocks and the edit).
 const BAND_LOOK: Record<string, { filter: string; grain: number }> = {
@@ -128,9 +134,9 @@ const KIND_GROUPS: { id: string; label: string; kinds: string[]; color: string }
   { id: "fair", label: "Fairs and print", kinds: ["fair", "magazine", "ad"], color: "#BFA992" },
   { id: "belief", label: "Myth and belief", kinds: ["belief"], color: "#DCCFA6" },
 ];
-/** A campaign preset's tile wears the campaign's own colors (Marcin, 30.11.2026), the same as its bar and spotlight
+/** A campaign effect's tile wears the campaign's own colors (Marcin, 30.11.2026), the same as its bar and spotlight
  *  (components/promos.ts): Christmas evergreen with cranberry, New Year's Eve midnight navy with gold. Only a stage
- *  campaign has an icon here; an off-stage mod has none (a small "New" instead, no campaign colors). */
+ *  campaign has its icon and colors here; an off-stage mod has none (a small "New" instead, a plain sparkle). */
 const CAMPAIGN_ICON: Record<string, typeof Confetti> = { "new-year": Confetti, christmas: TreeEvergreen };
 const isCampaign = (s?: string): boolean => !!s && !!CAMPAIGN_ICON[s] && !!promoOf(s as never);
 const campaignTile = (s: string | undefined, on: boolean): React.CSSProperties | undefined => {
@@ -650,6 +656,29 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
     return () => clearTimeout(t);
   }, [era]);
   const [preset, setPreset] = useState(0);
+  // a preset picked by hand lights the phone's Examples button in the accent, which then fades (Marcin, 03.12.2026: on
+  // a phone the examples hide behind that button, so switching looks points at it); a new value restarts it
+  const [exHint, setExHint] = useState(0);
+  // the first preset picked in this browser: the dot says where the examples are, under the phone's Examples button
+  // (Marcin, 03.12.2026); once said, never again
+  const [exTip, setExTip] = useState(false);
+  useEffect(() => {
+    if (!exTip) return;
+    const t = setTimeout(() => setExTip(false), 7000);
+    return () => clearTimeout(t);
+  }, [exTip]);
+  const firstPick = () => {
+    try {
+      if (localStorage.getItem("tg-ex-tip")) return;
+      localStorage.setItem("tg-ex-tip", "1");
+    } catch {
+      return;
+    }
+    setExTip(true);
+  };
+  // the campaign effect switched on (Marcin, 01.12.2026: a campaign is an effect on top of any preset): it stays on
+  // while the timeline moves, and works on every stop that offers it today (never at Now, never on NO_EFFECTS stops)
+  const [fx, setFx] = useState<string | null>(null);
   // the age to show ("Then"): empty means the age in the photo, no change (Marcin, 30.11.2026: both dials work alike)
   const [age, setAge] = useState<number | null>(null);
   const [photo, setPhoto] = useState<string | null>(null);
@@ -759,11 +788,15 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
     goTo(s);
     const i = s.presets.findIndex((p) => p.id === q.get("preset"));
     if (i >= 0) setTimeout(() => setPreset(i), 0);
+    // ?fx=christmas: the campaign's effect on (the promo bar, the bell, the spotlight)
+    const f = q.get("fx");
+    if (f && s.effects?.some((e) => e.id === f)) setFx(f);
     setRulerTouched(true);
     // a way in, used once (Marcin, 30.11.2026: "it jumps straight to 2000"): left in the address, every reload, and on a
     // dev server every hot reload, sent the timeline back to the linked stop. The address goes back to plain /timeline.
     q.delete("stop");
     q.delete("preset");
+    q.delete("fx");
     q.delete("age");
     const rest = q.toString();
     history.replaceState(history.state, "", `${location.pathname}${rest ? `?${rest}` : ""}${location.hash}`);
@@ -789,23 +822,6 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
 
   // development only: the stops of this lane that have ready examples, to step through them (arrows, [ and ])
   const DEV = process.env.NODE_ENV === "development";
-  // the campaign's stops (their presets carry the season): marked on the ruler and stepped through by the campaign chip
-  const campaignStops = useMemo(() => stops.filter((x) => x.presets.some((p) => isCampaign(p.season))), [stops]);
-  // the stops with an off-stage mod inside its window (Marcin, 30.11.2026: the desert premiere meets the desert stop we
-  // already have): a small neutral "New" over their tick, no campaign colors
-  const newStops = useMemo(() => stops.filter((x) => x.presets.some((p) => p.season && !isCampaign(p.season))), [stops]);
-  // the campaign on stage that these stops belong to (its colors, icon and words for the chip and the stars)
-  const stageSeasonId = campaignStops[0]?.presets.find((p) => isCampaign(p.season))?.season;
-  const stageLook = promoOf(stageSeasonId as never);
-  const StageIcon = (stageSeasonId && CAMPAIGN_ICON[stageSeasonId]) || Confetti;
-  const nextCampaign = () => {
-    if (!campaignStops.length) return;
-    const after = campaignStops.find((x) => x.x > era.x + 1e-9) ?? campaignStops[0];
-    goTo(after);
-    const i = after.presets.findIndex((p) => isCampaign(p.season));
-    if (i >= 0) setTimeout(() => setPreset(i), 0);
-    setRulerTouched(true);
-  };
   const withExamples = useMemo(() => stops.filter((x) => (x.context?.examples.length ?? 0) > 0), [stops]);
   const stepExample = (dir: 1 | -1) => {
     if (!withExamples.length) return;
@@ -949,6 +965,14 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
   // user's age is far from it, the edit starts from the estimate (Marcin, 30.11.2026)
   const [estimate, setEstimate] = useState<AgeEstimate | null>(null);
   const [estimating, setEstimating] = useState(false);
+  // the dot's guess (Marcin, 03.12.2026): when our estimate of a photo of your own comes back, the dot says it in the
+  // slot for a few seconds, squashing "hmm" (docs/RESEARCH.md: "I'd guess about 30. Am I close?")
+  const [guess, setGuess] = useState<number | null>(null);
+  useEffect(() => {
+    if (guess === null) return;
+    const t = setTimeout(() => setGuess(null), 4500);
+    return () => clearTimeout(t);
+  }, [guess]);
   const estimateTicket = useRef(0);
   const pick = (f: File | undefined) => {
     if (!f || !f.type.startsWith("image/")) return;
@@ -959,6 +983,7 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
       return url;
     });
     setEstimate(null);
+    setGuess(null);
     setPhotoAge(null);
     setEstimating(true);
     const ticket = ++estimateTicket.current;
@@ -967,6 +992,7 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
         // a newer photo or a sample took the slot while this one was read: drop the stale answer
         if (ticket !== estimateTicket.current) return;
         setEstimate(est);
+        if (est.faces) setGuess(est.age);
         // both dials stay empty for the user to set: nothing ages until "Then" is set
       })
       .catch(() => ticket === estimateTicket.current && setEstimate(null))
@@ -992,6 +1018,7 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
     // a sample person's age is known (lib/subjects.json): it stands in for the estimate
     const age = SUBJECTS.find((x) => x.id === id)?.age ?? 30;
     setEstimate({ age, faces: 1 });
+    setGuess(null);
     setPhotoAge(null);
     setPhoto((old) => {
       if (old?.startsWith("blob:")) URL.revokeObjectURL(old);
@@ -1006,10 +1033,19 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
   const [results, setResults] = useState<Record<string, string>>({});
   const [developing, setDeveloping] = useState<string | null>(null);
   const [devError, setDevError] = useState<string | null>(null);
+  // the dot's "done" moment after a picture comes back (Marcin, 03.12.2026): a short line, then it goes home to the axis
+  const [devDone, setDevDone] = useState<string | null>(null);
+  useEffect(() => {
+    if (!devDone) return;
+    const t = setTimeout(() => setDevDone(null), 3200);
+    return () => clearTimeout(t);
+  }, [devDone]);
   const [before, setBefore] = useState(false);
-  const presetId = era.presets[preset]?.id ?? "";
+  // at Now every preset is an age on the dial: the edit itself is "as shot" with the age changed
+  const presetId = era.id === "now" ? "as-shot" : (era.presets[preset]?.id ?? "");
   const fromAge = photoAge === null ? (estimate?.faces ? estimate.age : 30) : startAge(photoAge, estimate);
-  const resultKey = photo ? `${photo}|${era.id}|${presetId}|${fromAge}|${age}|${format}` : "";
+  const fxOn = fx && era.effects?.some((e) => e.id === fx) ? fx : null;
+  const resultKey = photo ? `${photo}|${era.id}|${presetId}|${fromAge}|${age}|${format}|${fxOn ?? ""}` : "";
   const result = results[resultKey];
   // Cancel while developing (Marcin, 30.11.2026): stops waiting for this picture; the job already sent may still run
   const devAbort = useRef<AbortController | null>(null);
@@ -1023,6 +1059,7 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
     const key = resultKey;
     setDeveloping(key);
     setDevError(null);
+    setDevDone(null);
     // the way out exists before the first wait (review round 3: a Cancel while the photo was read aborted nothing)
     const ctrl = new AbortController();
     devAbort.current = ctrl;
@@ -1034,12 +1071,14 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
       fd.append("from", String(fromAge));
       fd.append("to", String(age ?? fromAge));
       fd.append("format", format);
+      if (fxOn) fd.append("fx", fxOn);
       if (ctrl.signal.aborted) return;
       const res = await fetch("/api/dev/develop", { method: "POST", body: fd, signal: ctrl.signal });
       if (!res.ok) throw new Error(((await res.json().catch(() => ({}))) as { error?: string }).error ?? `Error ${res.status}`);
       const url = URL.createObjectURL(await res.blob());
       setResults((r) => ({ ...r, [key]: url }));
       setBefore(false);
+      setDevDone(key);
     } catch (e) {
       if ((e as Error).name !== "AbortError") setDevError((e as Error).message);
     } finally {
@@ -1052,6 +1091,13 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
 
   const look = BAND_LOOK[era.band] ?? BAND_LOOK.now;
   const isNow = era.id === "now";
+  // at Now the dial and the age presets are one choice: an age on the dial that is a preset marks that preset, any
+  // other age (or none) marks As shot (which then says Older or Younger)
+  useEffect(() => {
+    if (isNow) setPreset(age === null ? 0 : NOW_AGES.indexOf(age) + 1);
+  }, [age, isNow]);
+  /** the time the current stop is in: the dot's color and the face of what it says about it */
+  const tense: Tense = isNow ? "now" : era.x < NOW_X ? "past" : "future";
   // At Now the age dial alone makes a picture (Marcin, 30.11.2026): only older or younger, the photo otherwise kept.
   // The same 5 years as the prompt (lib/eras/prompt.ts ageMoves): less is no change at all.
   const ageOnly = isNow && age !== null && Math.abs(age - fromAge) >= 5;
@@ -1096,8 +1142,16 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
     tourFrom.current = { preset };
     setTour(stepFor());
   };
-  // the stop as the example panels see it: at Now, the sample people only older or younger
-  const panelEra: TimelineEra = isNow ? { ...era, context: { ...era.context!, examples: nowExamples } } : era;
+  // the stop as the example panels see it: at Now, the sample people only older or younger; an example shown at one of
+  // Now's preset ages belongs to that preset (Marcin, 03.12.2026: Now's presets linked to their examples), so its tile
+  // shows it and the panel marks it
+  const panelEra: TimelineEra = useMemo(
+    () =>
+      isNow
+        ? { ...era, context: { ...era.context!, examples: nowExamples.map((x) => (NOW_AGES.includes(x.age) ? { ...x, preset: `age-${x.age}` } : x)) } }
+        : era,
+    [isNow, era, nowExamples],
+  );
 
   return (
     <>
@@ -1127,13 +1181,19 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
             className="absolute right-4 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-line-strong text-ink lg:hidden"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true"><path d="M4 5h11v14H4zM15 8h5v11h-5M7 15l2.5-3 2 2 1.5-2" /></svg>
+            {exHint > 0 && (panelEra.context?.examples.length ?? 0) > 0 && <span key={exHint} aria-hidden="true" className="ex-hint pointer-events-none absolute -inset-[1.5px] rounded-full border-[1.5px] border-accent" />}
             {(panelEra.context?.examples.length ?? 0) > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 min-w-[18px] rounded-full bg-ink px-1 font-mono text-[10px] leading-[18px] text-bg">{panelEra.context?.examples.length}</span>
+              <span key={`b${exHint}`} className={`absolute -right-0.5 -top-0.5 min-w-[18px] rounded-full bg-ink px-1 font-mono text-[10px] leading-[18px] text-bg ${exHint > 0 ? "ex-hint-badge" : ""}`}>{panelEra.context?.examples.length}</span>
             )}
           </button>
-          {/* the year and the name on one line (Marcin, 30.11.2026: a little more air in the middle); between the phone's
-              two round buttons the name gives way first */}
-          <div className="mx-auto flex max-w-[calc(100%-120px)] items-baseline justify-center gap-2.5 lg:max-w-none">
+          {exTip && tour === null && drawer === null && (
+            <div className="pointer-events-none absolute right-[18px] top-[58px] z-30 flex justify-end lg:hidden">
+              <DotSays float side="right" size="sm" role="status">Check examples</DotSays>
+            </div>
+          )}
+          {/* the year and the name on one line (Marcin, 30.11.2026: a little more air in the middle); on phones the year
+              stands above the name (Marcin, 03.12.2026: one line has no room for both between the two round buttons) */}
+          <div className="mx-auto flex max-w-[calc(100%-120px)] items-baseline justify-center gap-2.5 max-md:flex-col max-md:items-center max-md:gap-0 lg:max-w-none">
             <span className="shrink-0 font-mono text-[24px] font-bold leading-tight tabular-nums md:text-[28px]"><Year label={era.label} /></span>
             {/* the name and the kind of imagined work as one group: the group's baseline is the name's, so the name sits
                 on the year's line, and the pill centers on the name's height (Marcin, 30.11.2026) */}
@@ -1193,7 +1253,9 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
         </div>
         {/* the middle (Marcin, 30.11.2026: use it better): the photo as large as the row allows, the dials exactly its
             height, small gaps on phones */}
-        <div className="flex min-h-0 items-center justify-center gap-1 px-3 md:gap-1 md:px-4" style={{ ["--slot-h" as string]: "min(100%, 520px, calc((100vw - 120px) * 1.25))" }}>
+        {/* the slot's height: 4:5 on wide screens; on phones it fills the row, up to 9:16, and the photo shows whole
+            inside it, never cropped (Marcin, 01.12.2026) */}
+        <div className="flex min-h-0 items-center justify-center gap-1 px-3 [--slot-h:min(100%,520px,calc((100vw-120px)*1.25))] max-md:[--slot-h:min(100%,calc((100vw-120px)*1.7778))] md:gap-1 md:px-4">
           {/* the age in the photo, on the left (the sample people are about thirty) */}
           <AgeDial
             label="Your age"
@@ -1206,12 +1268,12 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
             note={estimating ? "reading" : photoAge === null ? (estimate?.faces ? `est. ${estimate.age}` : "tap to set") : fromAge !== photoAge ? `using ${fromAge}` : "set by you"}
             side="left"
           />
-          {/* the photo in its paper mount (concentric: 14 outside, 8 padding, 6 inside); 4:5, as tall as the row allows,
-              but never wider than the screen less the two age dials (2 x 44) and the gaps */}
+          {/* the photo, no mount and no outline (Marcin, 01.12.2026: the picture itself fills the slot, at the lg corner);
+              4:5, as tall as the row allows, but never wider than the screen less the two age dials (2 x 44) and the gaps */}
           <div
             style={{ height: "var(--slot-h)" }}
             data-tour="photo"
-            className="relative aspect-[4/5] shrink-0 rounded-lg bg-raised p-2 shadow-[0_12px_28px_rgba(20,18,15,.2)]"
+            className="relative aspect-[4/5] shrink-0 rounded-lg max-md:aspect-auto max-md:w-[calc(100vw-120px)]"
           >
           <button
             type="button"
@@ -1221,16 +1283,16 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
             aria-hidden={!photo}
             aria-label={photo && !sample ? "Change the photo" : "Add your photo"}
           >
-            <span className="relative block h-full w-full overflow-hidden rounded-[max(2px,calc(var(--radius-lg)-8px))] bg-line">
+            <span className="relative block h-full w-full overflow-hidden rounded-lg bg-line">
               {photo && result && !before ? (
                 <FormatSheet value={format}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={result} alt={`${sample ? (SUBJECTS.find((x) => x.id === sample)?.name ?? "The sample person") : "Your photo"} developed as ${era.name}`} className="h-full w-full object-cover" />
+                  <img src={result} alt={`${sample ? (SUBJECTS.find((x) => x.id === sample)?.name ?? "The sample person") : "Your photo"} developed as ${era.name}`} className="h-full w-full object-cover max-md:object-contain" />
                 </FormatSheet>
               ) : photo ? (
                 <FormatSheet value={format}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={photo} alt={sample ? (SUBJECTS.find((x) => x.id === sample)?.name ?? "The sample person") : "Your photo"} className={`h-full w-full ${format === DEFAULT_FORMAT ? "object-cover" : "object-contain"} transition-[filter] duration-300`} style={{ filter: result ? "none" : look.filter }} />
+                  <img src={photo} alt={sample ? (SUBJECTS.find((x) => x.id === sample)?.name ?? "The sample person") : "Your photo"} className={`h-full w-full ${format === DEFAULT_FORMAT ? "object-cover max-md:object-contain" : "object-contain"} transition-[filter] duration-300`} style={{ filter: result ? "none" : look.filter }} />
                 </FormatSheet>
               ) : (
                 <span className="block h-full" />
@@ -1248,9 +1310,13 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
           </button>
           {photo && !developing && <FormatPicker value={format} onChange={setFormat} />}
           {developing && (
-            <div className="pointer-events-none absolute inset-2 flex flex-col items-center justify-center gap-3 rounded-[max(2px,calc(var(--radius-lg)-8px))] bg-ink/45 text-[13px] font-semibold text-bg backdrop-blur-md" aria-live="polite">
-              <span className="h-8 w-8 animate-spin rounded-full border-2 border-bg/30 border-t-bg" />
-              Developing, about half a minute
+            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-lg bg-ink/45 px-6 text-center text-[13px] font-semibold text-bg backdrop-blur-md" aria-live="polite">
+              {/* the dot leaves the axis and develops the picture here: its color sweeps through time toward the era
+                  (cold to warm into the past, warm to cold into the future), with a sonar ring (Marcin, 03.12.2026) */}
+              <DotSays stay tense={tense} mood="loading" toward={tense}>
+                {tense === "past" ? `Going back to ${era.label}…` : tense === "future" ? `Going forward to ${era.label}…` : `Making you ${age ?? fromAge}…`}
+              </DotSays>
+              <span className="text-[12px] font-medium opacity-80">about half a minute</span>
               {/* a quiet way out instead of the X (Marcin, 30.11.2026) */}
               <button
                 type="button"
@@ -1276,13 +1342,24 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
             </button>
           )}
           {estimate && estimate.faces === 0 && !devError && (
-            <div role="status" className="absolute inset-x-4 top-4 rounded-md bg-ink/80 px-3 py-2 text-[12px] font-semibold text-bg">
-              We can&apos;t find a face in this photo. A face looking at the camera works best.
+            <div className="absolute left-4 right-[68px] top-4">
+              <DotSays stay float size="sm" mood="oops" sayKey={photo} role="status">We can&apos;t find a face in this photo. A face looking at the camera works best.</DotSays>
             </div>
           )}
+          {guess !== null && photoAge === null && !developing && !result && !devError && (
+            <div className="absolute left-4 right-[68px] top-4">
+              <DotSays float size="sm" mood="hmm" role="status">{`I'd guess about ${guess}. Am I close?`}</DotSays>
+            </div>
+          )}
+          {/* the dot says it: done (two blinks), or oops (a small shake, never red: red is the brand's) */}
           {devError && !developing && (
-            <div role="alert" className="absolute inset-x-4 top-4 rounded-md bg-danger px-3 py-2 text-[12px] font-semibold text-white">
-              {devError}
+            <div className="absolute left-4 right-[68px] top-4">
+              <DotSays stay float size="sm" mood="oops" role="alert">{devError}</DotSays>
+            </div>
+          )}
+          {devDone && devDone === resultKey && result && !developing && (
+            <div className="absolute inset-x-4 bottom-[72px] flex justify-center">
+              <DotSays float tense={tense} mood="done" role="status">{isNow ? `There you are, at ${age ?? fromAge}.` : `There you are, in ${era.label}.`}</DotSays>
             </div>
           )}
           {/* the sample people: at the foot of the slot while there is no photo of your own; the one in the slot is inked */}
@@ -1305,7 +1382,10 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
             // one column that fits the slot's own height (low-resolution review, 30.11.2026: at 320 x 568 and 1024 x 600 the
             // content overflowed and the samples covered Gallery): short of room, the face guide goes first, then the
             // line; the samples stay in one row (globals.css .tg-slot-empty)
-            <div data-hint={needHint ? "" : undefined} className="tg-slot-empty absolute inset-2 flex flex-col items-center justify-evenly gap-2 px-3 py-3 text-center md:gap-3">
+            <div data-hint={needHint ? "" : undefined} className="tg-slot-empty absolute inset-2 flex flex-col items-center justify-evenly gap-2 px-3 py-3 text-center max-md:pb-7 md:gap-3">
+              {/* on phones the sample people stand at the slot's bottom (Marcin, 03.12.2026) and the rest centers above
+                  them; on wider screens this wrapper steps aside (contents) and the column stays as it was */}
+              <div className="flex min-h-0 w-full flex-1 flex-col items-center justify-evenly gap-2 md:contents">
               {/* a neutral face to say what to bring (Marcin, 30.11.2026; Genniefer's PhotoGuides idea, our own drawing:
                   scripts/render-guide.mjs). A mask, so the line takes the muted text color in every tone */}
               <span
@@ -1313,7 +1393,8 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
                 className="tg-guide block h-[72px] w-[72px] shrink-0 bg-current text-muted opacity-70 md:h-[120px] md:w-[120px]"
                 style={{ mask: "url(/guides/face.png) center / contain no-repeat", WebkitMask: "url(/guides/face.png) center / contain no-repeat" }}
               />
-              <p className="tg-empty-line text-[13px] leading-[17px] text-muted md:text-sm">Add a photo of a face, looking at the camera</p>
+              {/* the dot waits here for the photo, nudging (Marcin, 03.12.2026: the dot where it fits) */}
+              <DotSays size="sm" mood="wait" className="tg-empty-line">Add a photo of a face, looking at the camera</DotSays>
               <div className="flex w-full max-w-[176px] flex-col gap-2 md:max-w-[240px] md:gap-2.5">
                 <button
                   type="button"
@@ -1334,7 +1415,8 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
                   Camera
                 </button>
               </div>
-            <div className="flex w-full flex-wrap justify-center gap-1.5">
+              </div>
+            <div className="flex w-full shrink-0 flex-wrap justify-center gap-1.5">
               <p className="tg-empty-line mb-0.5 w-full text-center text-xs text-muted">or try it on our samples</p>
               {/* four sample people (Marcin, 30.11.2026): a face each, the age in its label and title */}
               {SUBJECTS.map(({ id, name, age }) => (
@@ -1349,7 +1431,7 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
                 >
                   {/* the face fills the whole button, no ring around it (Marcin, 30.11.2026: no outlines on the samples) */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={exampleUrl(`/examples/subjects/${id}.jpg`)} alt="" className="h-full w-full rounded-full object-cover object-top" />
+                  <img src={exampleUrl(`/examples/subjects/thumb/${id}.webp`)} alt="" className="h-full w-full rounded-full object-cover object-top" />
                 </button>
               ))}
             </div>
@@ -1381,6 +1463,36 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
           <div ref={presetRow} className="mx-auto flex h-[68px] items-center gap-2 px-4 md:h-20 md:w-full md:px-0 lg:w-[calc(100%-2*clamp(220px,20vw,300px)-48px)] md:justify-center">
           {/* when even the folded row is too wide, it scrolls and fades out at the right (Develop stays outside) */}
           <div data-noswipe data-tour="presets" className={`flex min-w-0 flex-1 items-center gap-2 overflow-x-auto [scrollbar-width:none] md:flex-initial md:justify-center-safe ${rowW > 0 && (era.presets.length - 1) * 64 + 176 + 192 > rowW ? "[mask-image:linear-gradient(to_right,black_calc(100%-32px),transparent)] pr-6" : ""}`}>
+            {/* the campaign effects first (Marcin, 01.12.2026): a tile that switches the effect on or off on top of the
+                chosen preset; off, its square with the campaign's icon; on, open with its name, ringed in its color */}
+            {!isNow && (era.effects ?? []).map((e) => {
+              const on = fxOn === e.id;
+              const stage = isCampaign(e.season);
+              const Icon = (stage && CAMPAIGN_ICON[e.season!]) || Sparkle;
+              const look = stage ? promoOf(e.season as never) : null;
+              return (
+                <button
+                  key={`fx-${e.id}`}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => setFx(on ? null : e.id)}
+                  title={`${e.name}: ${e.line}`}
+                  style={stage ? campaignTile(e.season, on) : undefined}
+                  className={`flex h-12 shrink-0 items-center gap-2 overflow-hidden rounded-lg border-[1.5px] bg-panel p-1 text-left transition-[width] duration-200 md:h-14 ${on ? "w-[136px] md:w-[168px]" : "w-12 md:w-14 md:hover:w-[168px] md:focus-visible:w-[168px]"} ${!stage ? (on ? "border-cta shadow-[inset_0_0_0_1px_var(--color-cta)]" : "border-line") : ""}`}
+                >
+                  <span className="flex aspect-square h-full shrink-0 items-center justify-center rounded-[max(2px,calc(var(--radius-lg)-5.5px))]" style={look ? { background: look.dark } : { background: "color-mix(in srgb, var(--color-ink) 8%, transparent)" }}>
+                    <Icon size={20} weight="fill" aria-hidden="true" style={{ color: look ? look.light : "var(--color-ink)" }} />
+                  </span>
+                  <span className="min-w-0 pr-1">
+                    <span className="block truncate text-xs font-semibold leading-[15px]">
+                      {e.season && !stage && <span className="mr-1 rounded-xs border border-line-strong px-1 text-[9px] font-bold uppercase tracking-wide text-ink">New</span>}
+                      {on ? `+ ${e.name}` : e.name}
+                    </span>
+                    <span className="mt-0.5 block truncate text-[10px] leading-[13px] text-muted max-md:hidden" style={look ? { color: look.soft } : undefined}>{on ? "On, tap to take it off" : e.line}</span>
+                  </span>
+                </button>
+              );
+            })}
             {era.presets.map((p, i) => {
               const fold = era.presets.length > 1;
               return (
@@ -1388,17 +1500,43 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
                 key={p.id}
                 type="button"
                 aria-pressed={i === preset}
-                onClick={() => setPreset(i)}
+                onClick={() => {
+                  if (i !== preset) {
+                    setExHint((n) => n + 1);
+                    if ((panelEra.context?.examples.length ?? 0) > 0 && window.matchMedia("(max-width: 1023px)").matches) firstPick();
+                  }
+                  setPreset(i);
+                  // at Now a preset is an age: it sets the dial (As shot empties it)
+                  if (isNow) setAge(i === 0 ? null : NOW_AGES[i - 1]);
+                }}
                 title={p.name}
-                style={campaignTile(p.season, i === preset)}
                 className={`flex h-12 shrink-0 items-center gap-2 overflow-hidden rounded-lg border-[1.5px] bg-panel p-1 text-left transition-[width] duration-200 md:h-14 ${fold && i !== preset ? "w-12 md:w-14 md:hover:w-[168px] md:focus-visible:w-[168px]" : "w-[136px] md:w-[168px]"} ${i === preset ? "border-cta shadow-[inset_0_0_0_1px_var(--color-cta)]" : "border-line"}`}
               >
                 {/* the preset's own example when there is one (Marcin, 30.11.2026), else the era's palette */}
                 {(() => {
-                  const ex = era.context?.examples.find((x) => x.preset === p.id);
+                  // As shot at Now: your own photo, just as it is (Marcin, 03.12.2026: the first preset next to the ages);
+                  // with no photo yet, the slot's face guide
+                  if (isNow && i === 0)
+                    return photo ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={photo} alt="" className="aspect-square h-full shrink-0 rounded-[max(2px,calc(var(--radius-lg)-5.5px))] object-cover object-top" />
+                    ) : (
+                      <span className="flex aspect-square h-full shrink-0 items-center justify-center rounded-[max(2px,calc(var(--radius-lg)-5.5px))] bg-raised">
+                        <span aria-hidden="true" className="block h-[80%] w-[80%] bg-current text-muted" style={{ mask: "url(/guides/face.png) center / contain no-repeat", WebkitMask: "url(/guides/face.png) center / contain no-repeat" }} />
+                      </span>
+                    );
+                  // an age preset at Now: its example on a sample person at that age, else the age as the machine's
+                  // readout (the year's mono), on the panel
+                  const ex = (isNow ? panelEra : era).context?.examples.find((x) => x.preset === p.id);
+                  if (isNow && i > 0 && !ex)
+                    return (
+                      <span className="flex aspect-square h-full shrink-0 items-center justify-center rounded-[max(2px,calc(var(--radius-lg)-5.5px))] bg-raised font-mono text-[15px] font-bold tabular-nums text-ink md:text-[17px]">
+                        {NOW_AGES[i - 1]}
+                      </span>
+                    );
                   return ex ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={exampleUrl(ex.src)} alt="" className="aspect-square h-full shrink-0 rounded-[max(2px,calc(var(--radius-lg)-5.5px))] object-cover object-top" />
+                    <img src={exampleUrl(ex.thumb ?? ex.src)} alt="" className="aspect-square h-full shrink-0 rounded-[max(2px,calc(var(--radius-lg)-5.5px))] object-cover object-top" />
                   ) : (
                     <span className="flex aspect-square h-full shrink-0 overflow-hidden rounded-[max(2px,calc(var(--radius-lg)-5.5px))]">
                       {(isNow ? ["#C9C2B4", "#9A8F80"] : era.palette).map((c) => (
@@ -1409,15 +1547,12 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
                 })()}
                 <span className="min-w-0 pr-1">
                   <span className="block truncate text-xs font-semibold leading-[15px]">
-                    {isCampaign(p.season) && (() => { const I = CAMPAIGN_ICON[p.season!]; const c = promoOf(p.season as never); return <I size={13} weight="fill" aria-label={c?.tag} className="mr-1 inline-block align-[-2px]" style={{ color: c?.light }} />; })()}
-                    {/* an off-stage mod inside its window: a small "New", no campaign colors */}
-                    {p.season && !isCampaign(p.season) && <span className="mr-1 rounded-xs border border-line-strong px-1 text-[9px] font-bold uppercase tracking-wide text-ink">New</span>}
-                    {isNow && ageOnly ? (age! > fromAge ? "Older" : "Younger") : p.name}
+                    {isNow && i === 0 && ageOnly ? (age! > fromAge ? "Older" : "Younger") : p.name}
                   </span>
-                  {isNow && ageOnly ? (
+                  {isNow && i === 0 && ageOnly ? (
                     <span className="mt-0.5 block truncate text-[10px] leading-[13px] text-muted max-md:hidden">At {age}, nothing else changes</span>
                   ) : p.line !== era.line && !p.line.startsWith(`${era.name},`) && (
-                    <span className="mt-0.5 block truncate text-[10px] leading-[13px] text-muted max-md:hidden" style={isCampaign(p.season) ? { color: promoOf(p.season as never)?.soft } : undefined}>{p.line}</span>
+                    <span className="mt-0.5 block truncate text-[10px] leading-[13px] text-muted max-md:hidden">{p.line}</span>
                   )}
                 </span>
               </button>
@@ -1440,7 +1575,7 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
               onClick={DEV ? develop : undefined}
               title={!photo ? "Add a photo first" : DEV ? (waitsForTime ? "Pick a time on the timeline, or an age to show" : "Development only: a real edit on deAPI, about $0.05") : "Developing comes next"}
               data-live={photo && !waitsForTime && !developing ? "" : undefined}
-              className="tg-develop flex h-12 w-[136px] shrink-0 items-center gap-2 rounded-lg border-[1.5px] border-cta bg-[image:var(--gradient-cta)] p-1 text-left text-accent-ink md:shadow-[var(--glow-cta)] transition hover:brightness-110 active:translate-y-px disabled:cursor-not-allowed disabled:border-transparent disabled:bg-none disabled:bg-panel disabled:text-muted disabled:opacity-70 disabled:shadow-none md:static md:ml-2 md:h-14 md:w-[184px]"
+              className="tg-develop flex h-12 w-[136px] shrink-0 items-center gap-2 rounded-lg border-[1.5px] border-transparent bg-[image:var(--gradient-cta)] p-1 text-left text-accent-ink md:shadow-[var(--glow-cta)] transition hover:brightness-110 active:translate-y-px disabled:cursor-not-allowed disabled:border-transparent disabled:bg-none disabled:bg-panel disabled:text-muted disabled:opacity-70 disabled:shadow-none md:static md:ml-2 md:h-14 md:w-[184px]"
             >
               <span className="flex aspect-square h-full shrink-0 items-center justify-center rounded-[max(2px,calc(var(--radius-lg)-5.5px))] bg-black/15">
                 {developing ? (
@@ -1500,22 +1635,6 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
                 </span>
               </button>
             </div>
-            {/* the campaign's chip: each click jumps to its next stop with the campaign preset picked */}
-            {campaignStops.length > 0 && (
-              <div className="absolute right-3 top-[26px] z-20 md:right-[144px] md:top-8">
-                <button
-                  type="button"
-                  onClick={nextCampaign}
-                  title={stageLook?.chipTitle}
-                  className="inline-flex h-11 items-center gap-1.5 rounded-full border-[1.5px] px-3 text-[12px] font-semibold shadow-sm md:h-8"
-                  style={stageLook ? { background: `linear-gradient(135deg, ${stageLook.dark}, ${stageLook.dark2})`, borderColor: stageLook.light, color: stageLook.ink } : undefined}
-                >
-                  <StageIcon size={15} weight="fill" aria-hidden="true" style={{ color: stageLook?.light }} />
-                  <span className="max-md:hidden">{stageLook?.chip}</span>
-                  <span className="font-mono text-[11px] opacity-80">{campaignStops.length}</span>
-                </button>
-              </div>
-            )}
             {/* the ruler's controls in a box over its right end, the twin of the rows' box on the left (Marcin, 30.11.2026):
                 above the axis a step to the stop before and after; below it a jump to the era before and after (Marcin,
                 30.11.2026: instead of the first and the last stop) and back to Now. The keys do the same (onKey: the
@@ -1610,22 +1729,18 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
                   <div key={e.id} className="absolute bottom-[55px] h-[18px] w-0.5 -translate-x-1/2 bg-ink" style={{ left: e.x * trackW }} />
                 ),
               )}
-              <div className="absolute bottom-[43px] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-brand ring-4 ring-brand/25" style={{ left: NOW_X * trackW }} />
-              {/* the campaign's stops: a gold star above their tick, while the campaign holds the stage */}
-              {campaignStops.map((e) => (
-                <Sparkle key={`c-${e.id}`} size={12} weight="fill" aria-hidden="true" className="absolute bottom-[75px] -translate-x-1/2" style={{ left: e.x * trackW, color: stageLook?.light }} />
-              ))}
-              {newStops.map((e) => (
-                <span key={`n-${e.id}`} aria-hidden="true" className="absolute bottom-[75px] -translate-x-1/2 rounded-xs border border-line-strong bg-panel px-1 text-[9px] font-bold uppercase leading-[13px] tracking-wide text-ink" style={{ left: e.x * trackW }}>New</span>
-              ))}
+              {/* Now on the axis: a spot of the one dot (components/TimeDot.tsx); when the dot has something to say elsewhere
+                  it goes out here and lights up there */}
+              <DotSpot rank={1} color="var(--color-brand)" className="absolute bottom-[43px] h-2.5 w-2.5 -translate-x-1/2" style={{ left: NOW_X * trackW }} />
             </div>
             </div>
             {/* the playhead (Marcin, 30.11.2026): a double arrow like the age dials' markers, two pentagons pointing at the
                 axis from above and below, joined by a hairline through it */}
             <div className="pointer-events-none absolute inset-y-0 left-1/2 w-0 -translate-x-1/2">
-              <span className="absolute inset-y-1 left-1/2 w-0.5 -translate-x-1/2 bg-brand" />
+              <span className="absolute inset-y-1 left-1/2 w-0.5 -translate-x-1/2 bg-brand max-md:bottom-0" />
               <span className="absolute left-1/2 top-0 h-5 w-4 -translate-x-1/2 bg-brand shadow" style={{ clipPath: "polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%)" }} />
-              <span className="absolute bottom-0 left-1/2 h-5 w-4 -translate-x-1/2 bg-brand shadow" style={{ clipPath: "polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%)" }} />
+              {/* on phones the tab bar's Timeline arrow is the lower one (Marcin, 01.12.2026): the hairline runs down to it */}
+              <span className="absolute bottom-0 left-1/2 h-5 w-4 -translate-x-1/2 bg-brand shadow max-md:hidden" style={{ clipPath: "polygon(50% 0, 100% 40%, 100% 100%, 0 100%, 0 40%)" }} />
             </div>
           </div>
         </div>
@@ -1633,3 +1748,4 @@ export function TimeMachine({ eras, neverCame, bands, nowExamples = [] }: { eras
     </>
   );
 }
+

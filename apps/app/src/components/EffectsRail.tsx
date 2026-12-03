@@ -32,8 +32,8 @@ export function EffectsRail() {
                     <span className="chip-media absolute left-2 top-2">Your photo</span>
                   )}
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2 pt-8 md:p-3 md:pt-12">
-                    <span className="line-clamp-2 block text-sm font-semibold leading-tight text-white md:line-clamp-none md:text-[15px]">{e.name}</span>
-                    <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-white/75 md:line-clamp-none">{e.blurb}</span>
+                    <span className="line-clamp-2 text-sm font-semibold leading-tight text-white md:line-clamp-none md:text-[15px]">{e.name}</span>
+                    <span className="mt-0.5 line-clamp-2 text-xs leading-snug text-white/75 md:line-clamp-none">{e.blurb}</span>
                   </span>
                 </Link>
               ))}

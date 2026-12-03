@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { abs } from "@/seo";
 import { STOP_POSTS } from "@/stopPages";
+import { DotSays } from "@/components/TimeDot";
 
 // the home page's own canonical (the layout has none, SEO audit 30.11.2026)
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -16,10 +17,10 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 // product: the headline carries the search phrase (applamp rule), one person seen across the timeline, then the three
 // ways in (the past as it was, the futures and fiction, the age), the price from publicPricing() only, and questions.
 // The pictures are real example renders on our invented sample people (public/examples/landing, copies of the app's
-// curated examples). The mascot has no face yet, so no speech bubbles here until Marcin draws it.
+// curated examples). No mascot: the dot speaks (components/TimeDot.tsx).
 
 const T = "/timeline";
-const ex = (f: string) => `/examples/landing/${f}.jpg`;
+const ex = (f: string) => `/examples/landing/${f}.webp`; // WebP (picture review, 30.11.2026)
 
 /** one person across the timeline, from the cave wall to past the far future */
 const STRIP = [
@@ -115,7 +116,8 @@ export default async function Home() {
             <a href={`${APP}${T}`} className="btn-primary btn-lg min-w-60">
               Open the timeline
             </a>
-            <p className="text-sm text-muted">Free Moments every day. Try it on our sample people first.</p>
+            {/* the dot leaves the logo to say the offer (Marcin, 03.12.2026: the dot where it fits) */}
+            <DotSays className="mx-auto w-fit max-w-[22rem] text-left">Free Moments every day. Try it on our sample people first.</DotSays>
           </div>
         </section>
 

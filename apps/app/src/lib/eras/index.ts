@@ -4,7 +4,6 @@ import { ANALOG_ERAS, ANALOG_HOOKS } from './analog';
 import { FILTERS, GLOBAL_SETTINGS, OVERLAYS } from './blocks';
 import { DIGITAL_ERAS, DIGITAL_HOOKS } from './digital';
 import { FUTURE_ERAS as FUTURE_RAW, FUTURE_HOOKS, PLAUSIBLE } from './future';
-import { withCampaigns } from './campaigns';
 import { NEVER_CAME_ERAS as NEVER_CAME_RAW, NEVER_CAME_HOOKS } from './never-came';
 import { PAINTING_ERAS, PAINTING_HOOKS, PROFILE_ONLY } from './painting';
 import type { Era } from './types';
@@ -13,10 +12,10 @@ export * from './types';
 export { FILTERS, GLOBAL_SETTINGS, OVERLAYS, PROFILE_ONLY, FUTURE_ERAS, NEVER_CAME_ERAS, PLAUSIBLE };
 
 /** all past eras, sorted by their snap year (the order of the stops on the timeline) */
-export const PAST_ERAS: Era[] = withCampaigns([...PAINTING_ERAS, ...ANALOG_ERAS, ...DIGITAL_ERAS].sort((a, b) => a.snap - b.snap));
-// every list carries its campaign presets (lib/eras/campaigns.ts); the page lists them only on their stage's days
-const FUTURE_ERAS: Era[] = withCampaigns(FUTURE_RAW);
-const NEVER_CAME_ERAS: Era[] = withCampaigns(NEVER_CAME_RAW);
+export const PAST_ERAS: Era[] = [...PAINTING_ERAS, ...ANALOG_ERAS, ...DIGITAL_ERAS].sort((a, b) => a.snap - b.snap);
+// a campaign is an effect on top of any preset now (lib/eras/campaigns.ts), not a preset of its own
+const FUTURE_ERAS: Era[] = FUTURE_RAW;
+const NEVER_CAME_ERAS: Era[] = NEVER_CAME_RAW;
 
 /** the first reel and the marketing order: one hook per band, then the rest */
 export const HOOKS = [...PAINTING_HOOKS, ...ANALOG_HOOKS, ...DIGITAL_HOOKS, ...FUTURE_HOOKS, ...NEVER_CAME_HOOKS];
