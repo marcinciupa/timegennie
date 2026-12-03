@@ -101,6 +101,14 @@ picked preset lights the Examples button in the accent, which fades, and the fir
 under the button "Check examples" (Marcin: two words, it may lie over other things) (once, `tg-ex-tip`, web and app); the preset row starts from the first tile on
 each stop.
 
+## The app icon (03.12.2026)
+
+`assets/icon.png`, `adaptive-icon.png` and `splash-icon.png` are rendered from Marcin's T•G icon
+(`brand/icon-tg.html`) by `node brand/render-icons.mjs`; never hand-edit them. The icon is a full square without
+transparency (iOS and the launchers cut the corners); Android's adaptive foreground is transparent with the icon's
+square in its middle two thirds, the part a launcher's mask shows (before, the whole icon sat there and a round mask
+showed only the dot). A new icon reaches an APK only with `./tools/build-apk.sh --prebuild`.
+
 ## Open
 
 - For Marcin: the Moments glyph (the web's star is used now, the first version had an hourglass); whether the Exhibition shows the public feed first (now the curated examples);
