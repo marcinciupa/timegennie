@@ -9,6 +9,8 @@ import Link from "next/link";
 import { abs } from "@/seo";
 import { STOP_POSTS } from "@/stopPages";
 import { DotSays } from "@/components/TimeDot";
+import { HeroTimeline } from "@/components/HeroTimeline";
+import { ClockCounterClockwise, ImageSquare, MagicWand } from "@phosphor-icons/react/dist/ssr";
 
 // the home page's own canonical (the layout has none, SEO audit 30.11.2026)
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -22,31 +24,47 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 const T = "/timeline";
 const ex = (f: string) => `/examples/landing/${f}.webp`; // WebP (picture review, 30.11.2026)
 
-/** one person across the timeline, from the cave wall to past the far future */
+/** Ivy across the timeline, from the cave wall to the far future */
 const STRIP = [
-  { f: "rock-shelter", year: "6000 BCE", name: "Rock shelter" },
-  { f: "egyptian-relief", year: "1350 BCE", name: "Sunk relief" },
-  { f: "neoclassical-oil", year: "1800", name: "Neoclassical oil" },
-  { f: "round-snapshot", year: "1890", name: "Round snapshot" },
-  { f: "pocket-grain", year: "1975", name: "Pocket camera" },
-  { f: "megapixel-digicam", year: "2000", name: "Millennium digicam" },
-  { f: "hue-scan", year: "2112", name: "Mind-scanned citizen" },
-  { f: "neptune-choir", year: "2 billion years", name: "The last humans" },
-];
+  // Ivy can be told at a glance in every one (Marcin, 03.12.2026): her face toward us, her red hair and freckles kept
+  { f: "rock-shelter", y: -6000, year: "6000 BCE", name: "Rock shelter painting" },
+  { f: "neoclassical-oil", y: 1800, year: "1800", name: "Neoclassical oil" },
+  { f: "color-dots-woman2-round-24", y: 1912, year: "1912", name: "First color plate" },
+  { f: "pocket-grain", y: 1975, year: "1975", name: "Pocket camera" },
+  { f: "flash-date-woman2-round-22-clean", y: 1989, year: "1989", name: "Flash and date stamp" },
+  { f: "megapixel-digicam", y: 2000, year: "2000", name: "Millennium digicam" },
+  { f: "neon-grid-woman2-round-22-sea", y: 2040, year: "2040", name: "Inside the glowing grid", fiction: "#C9A86A" }, // a film: films hang gold
+  { f: "star-officer-woman2-round-23-promenade", y: 2183, year: "2183", name: "Galactic officer", fiction: "#86A9CC" }, // a game: steel blue
+]
 
+// Every section shows other people (Marcin, 03.12.2026: "all the examples look the same"): the hero follows Ivy, the
+// past Leo, the imagined worlds all four, the age Mira. Each picture is a curated panel example (apps/app examples/eras).
 const IMAGINED = [
-  { f: "nile-technicolor", kind: "Film", name: "A Technicolor Nile court" },
-  { f: "misty-marches", kind: "Game", name: "Misty monster-hunter marches" },
-  { f: "candy-regency", kind: "TV series", name: "A candy-colored Regency" },
-  { f: "taisho-lantern", kind: "Anime", name: "A lantern-lit Taisho night" },
-  { f: "neon-bay", kind: "Game", name: "A neon bay in 1986" },
-  { f: "green-simulation", kind: "Film", name: "A green-lit simulation" },
+  { f: "maiden-voyage-man2-round-21", kind: "Film", name: "A maiden voyage, 1912", who: "Samuel" },
+  { f: "candy-regency-woman2-round-21", kind: "TV series", name: "A candy-colored Regency", who: "Ivy" },
+  { f: "telescreen-1984-woman-round-3", kind: "Book", name: "A wall-screen ministry, 1984", who: "Mira" },
+  { f: "bay-mech-1999-woman-round-23-alley", kind: "Anime", name: "Bay-reclamation Tokyo, 1999", who: "Mira" },
+  { f: "acid-rain-2019-man-round-2", kind: "Film", name: "An acid-rain megacity, 2019", who: "Leo" },
 ];
 
+/** the past: Leo's own photo, then two times that made pictures their own way */
+const PAST = [
+  { f: "mirror-plate-man-round-2", year: "1845", name: "Mirror plate" },
+  { f: "baroque-oil-man-round-2", year: "1620", name: "Chiaroscuro oil" },
+];
+
+/** the age: Mira, one face at three ages */
+const AGES = [
+  { f: "roman-fresco-woman-round-4", age: 30, where: "a Roman fresco" },
+  { f: "cabinet-card-woman-round-12", age: 50, where: "an 1890 cabinet card" },
+  { f: "dutch-portrait-woman-round-12", age: 70, where: "a Dutch portrait" },
+];
+
+// each step wears the glyph the panel shows for it (Phosphor Light): the Gallery button, the timeline's tab, Develop
 const STEPS = [
-  { n: 1, title: "Add a photo of your face", say: "From your gallery, your camera, or try one of our sample people first." },
-  { n: 2, title: "Drag the timeline", say: "From the first cave paintings through every camera to futures past the last star." },
-  { n: 3, title: "Develop", say: "Your face, kept as yours, made the way that time made pictures. You see the price first." },
+  { n: 1, Icon: ImageSquare, title: "Add a photo of your face", say: "From your gallery, your camera, or try one of our sample people first." },
+  { n: 2, Icon: ClockCounterClockwise, title: "Drag the timeline", say: "From the first cave paintings through every camera to futures past the last star." },
+  { n: 3, Icon: MagicWand, title: "Develop", say: "Your face, kept as yours, made the way that time made pictures. You see the price first." },
 ];
 
 const faqOf = (p: PublicPricing) => [
@@ -89,9 +107,77 @@ const jsonLdOf = (FAQ: ReturnType<typeof faqOf>) => ({
   ],
 });
 
-function Shot({ f, alt }: { f: string; alt: string }) {
-  // eslint-disable-next-line @next/next/no-img-element
-  return <img src={ex(f)} alt={alt} loading="lazy" className="aspect-[3/4] w-full rounded-lg object-cover" />;
+/** the campaign's featured years (one per sample person: two faces taking turns looked odd, Marcin 03.12.2026), else
+ * five of its years spread evenly (eight were too many) */
+function pickPrints<T extends { year: string }>(all: T[], featured?: string[]): T[] {
+  const chosen = featured ? all.filter((m) => featured.includes(m.year)) : [];
+  if (chosen.length) return chosen;
+  if (all.length <= 5) return all;
+  return [0, 1, 2, 3, 4].map((i) => all[Math.round((i * (all.length - 1)) / 4)]);
+}
+
+/** a print with its year and medium on it; `big` fills its column */
+function Print({ m, alt, big = false }: { m: { f: string; year: string; name: string }; alt: string; big?: boolean }) {
+  return (
+    <figure className={`relative overflow-hidden rounded-lg ${big ? "h-full" : ""}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={ex(m.f)} alt={alt} loading="lazy" className={`w-full object-cover ${big ? "h-full min-h-full" : "aspect-[3/4]"}`} />
+      <figcaption className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-2.5 pt-8 text-white">
+        <span className="block font-mono text-[11px] text-white/75">{m.year}</span>
+        <span className={`block font-semibold leading-tight ${big ? "text-base" : "text-[13px]"}`}>{m.name}</span>
+      </figcaption>
+    </figure>
+  );
+}
+
+
+/** the picture over each step of How it works (decorative: the step's words say it) */
+function StepArt({ n }: { n: number }) {
+  const img = (f: string, cls: string) => (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={ex(f)} alt="" loading="lazy" className={`object-cover shadow-[0_12px_28px_-10px_rgba(0,0,0,.8)] ${cls}`} />
+  );
+  if (n === 1)
+    // Mira's photo dropped into the slot: the slot's corner marks around it
+    return (
+      <div className="relative p-3">
+        {["left-0 top-0 border-l border-t", "right-0 top-0 border-r border-t", "bottom-0 left-0 border-b border-l", "bottom-0 right-0 border-b border-r"].map((c) => (
+          <span key={c} className={`absolute h-5 w-5 border-[#FF5F45]/70 ${c}`} />
+        ))}
+        {img("subject-woman", "h-40 w-[120px] rounded-md")}
+      </div>
+    );
+  if (n === 2)
+    // three of Samuel's times fanned over a stretch of the axis, the marker under the one shown
+    return (
+      <div className="flex flex-col items-center">
+        <div className="flex items-end">
+          {img("stained-glass-man2-round-18", "relative z-0 h-28 w-[84px] -rotate-6 rounded-md opacity-80")}
+          {img("photo-postcard-man2-round-24", "relative z-10 -mx-3 h-32 w-24 rounded-md")}
+          {img("mars-drifter-man2-round-18", "relative z-0 h-28 w-[84px] rotate-6 rounded-md opacity-80")}
+        </div>
+        <div className="relative mt-5 h-3 w-56">
+          <span className="absolute inset-x-0 top-1/2 h-px bg-line-strong" />
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <span key={i} className="absolute top-1/2 h-2 w-px -translate-y-1/2 bg-ink/40" style={{ left: `${(i / 6) * 100}%` }} />
+          ))}
+          <span className="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FF5F45] shadow-[0_0_0_4px_rgba(255,95,69,.18)]" />
+        </div>
+        <div className="mt-2 flex w-56 justify-between font-mono text-[11px] text-muted">
+          <span>1250</span>
+          <span className="text-[#FF5F45]">1912</span>
+          <span>2071</span>
+        </div>
+      </div>
+    );
+  // the photo Leo gave, and the print it developed into
+  return (
+    <div className="flex items-center gap-3">
+      {img("subject-man", "h-24 w-[72px] rounded-md opacity-70 grayscale-[.3]")}
+      <span className="font-mono text-lg text-[#FF5F45]">&rarr;</span>
+      {img("seventies-print-man-round-4", "h-40 w-[120px] rotate-3 rounded-sm border-[6px] border-b-[18px] border-[#F7F2E8]")}
+    </div>
+  );
 }
 
 export default async function Home() {
@@ -106,73 +192,89 @@ export default async function Home() {
       <SiteHeader />
       <main>
         {/* the promise, with the search phrase */}
-        <section className="mx-auto max-w-[1200px] px-4 pt-14 text-center sm:px-6 sm:pt-20">
-          <p className="font-mono text-sm tracking-wide text-muted">36,000 BCE to the end of time</p>
-          <h1 className="mx-auto mt-3 max-w-3xl text-display text-balance sm:text-display-lg">An AI time machine for your photo</h1>
-          <p className="mx-auto mt-5 max-w-lg text-lg text-muted">
-            Drag a timeline and see your own face as a cave painting, a daguerreotype, a 1990s snapshot or a picture from a future that never came.
-          </p>
-          <div className="mt-8 flex flex-col items-center gap-3">
-            <a href={`${APP}${T}`} className="btn-primary btn-lg min-w-60">
-              Open the timeline
-            </a>
-            {/* the dot leaves the logo to say the offer (Marcin, 03.12.2026: the dot where it fits) */}
-            <DotSays className="mx-auto w-fit max-w-[22rem] text-left">Free Moments every day. Try it on our sample people first.</DotSays>
+        {/* the promise beside one face moving through time (the old eight-tile strip, Marcin 03.12.2026: too many) */}
+        <section id="through-time" className="mx-auto grid max-w-[1200px] scroll-mt-20 items-center gap-8 px-4 pt-6 sm:px-6 md:grid-cols-[1fr_minmax(0,340px)] md:gap-16 md:pt-16">
+          <div className="text-center md:text-left">
+            <p className="font-mono text-sm tracking-wide text-muted">36,000 BCE to the end of time</p>
+            <h1 className="mt-3 text-display text-balance sm:text-display-lg">An AI time machine for your photo</h1>
+            <p className="mx-auto mt-5 max-w-lg text-lg text-muted md:mx-0">
+              Drag a timeline and see your own face as a cave painting, a daguerreotype, a 1990s snapshot or a picture from a future that never came.
+            </p>
+            <div className="mt-8 flex flex-col items-center gap-3 md:items-start">
+              <a href={`${APP}${T}`} className="btn-primary btn-lg min-w-60">
+                Open the timeline
+              </a>
+              {/* the dot leaves the logo to say the offer (Marcin, 03.12.2026: the dot where it fits) */}
+              <DotSays className="w-fit max-w-[22rem] text-left">Free Moments every day. Try it on our sample people first.</DotSays>
+            </div>
+          </div>
+          {/* on a phone the picture comes first, over the title (Marcin, 03.12.2026) */}
+          <div className="order-first md:order-none">
+            <HeroTimeline moments={STRIP.map((m) => ({ src: ex(m.f), alt: `Ivy, one of our sample people, as a ${m.name.toLowerCase()}, ${m.year}`, year: m.y, label: m.year, name: m.name, fiction: "fiction" in m ? m.fiction : undefined }))} />
           </div>
         </section>
 
         {/* the campaign's spotlight, only while it holds the stage (applamp CLAUDE.md "A season is promoted") */}
         {spot && (
-          <section id={stage ?? undefined} className="mx-auto mt-14 max-w-[1400px] scroll-mt-20 px-3">
-            <div className="rounded-xl p-5 sm:p-8" style={{ background: `linear-gradient(135deg, ${spot.dark}, ${spot.dark2} 60%, ${spot.dark})` }}>
-              <div className="flex flex-wrap items-end justify-between gap-4">
-                <div>
-                  <p className="text-[12px] font-bold uppercase tracking-[.12em]" style={{ color: spot.light }}>{spot.tag}</p>
-                  <h2 className="mt-1 text-hero-title sm:text-display" style={{ color: spot.ink }}>{spot.name}</h2>
-                  <p className="mt-2 max-w-xl" style={{ color: spot.soft }}>{spot.line} Free Moments every day.</p>
-                </div>
-                <a href={`${APP}${spot.href}`} className="inline-flex h-12 items-center rounded-full px-6 font-semibold" style={{ background: spot.light, color: spot.dark }}>
-                  {spot.cta}
-                </a>
-              </div>
-              <ol className="mt-6 grid grid-cols-4 gap-2 sm:gap-3 lg:grid-cols-8">
-                {spot.spotlight.map((m) => (
-                  <li key={m.f}>
+          <section id={stage ?? undefined} className="relative mt-6 scroll-mt-20 overflow-hidden pb-12 pt-8 sm:mt-8 sm:pb-16 sm:pt-12">
+            {/* no box (Marcin, 03.12.2026: the heavy block, the empty middle; "make it fun, instant prints at an angle"): the
+                campaign's color as a soft glow behind, the words in the middle, and three of its years scattered across the
+                width as prints, one per sample person (Marcin: eight were too many, two faces taking turns looked odd), each a way into that Christmas on the timeline. Generic frames only: a white mount,
+                deeper at the foot, never an instant brand's proportions or stripe (TimeGennie CLAUDE.md). */}
+            {/* the glow fades out inside the section, never cut off by its edges (Marcin, 03.12.2026) */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(transparent,#000_18%,#000_72%,transparent)]" style={{ background: `radial-gradient(60% 70% at 50% 55%, ${spot.dark2}cc, ${spot.dark}66 55%, transparent 80%)` }} />
+            <div className="relative mx-auto max-w-[1200px] px-4 text-center sm:px-6">
+              <p className="text-[12px] font-bold uppercase tracking-[.12em]" style={{ color: spot.light }}>{spot.tag}</p>
+              <h2 className="mt-1 text-hero-title sm:text-display" style={{ color: spot.ink }}>{spot.name}</h2>
+              <p className="mx-auto mt-2 max-w-xl" style={{ color: spot.soft }}>{spot.line} Free Moments every day.</p>
+            </div>
+            <ol className="relative mx-auto mt-10 flex max-w-[1240px] snap-x snap-mandatory justify-center gap-0 overflow-x-auto px-4 pb-8 pt-4 [scrollbar-width:none] md:justify-center md:overflow-visible md:px-4">
+              {pickPrints(spot.spotlight, spot.featured).map((m, i) => (
+                <li key={m.f} className="-ml-3 shrink-0 snap-center first:ml-0 hover:!z-20 focus-within:!z-20 md:-ml-4" style={{ zIndex: i % 2 ? 2 : 1 }}>
+                  <a
+                    href={`${APP}/timeline?stop=${m.f.replace(/^[a-z]+-/, "")}&fx=${stage}`}
+                    aria-label={`Open ${spot.word} ${m.year} on the timeline`}
+                    className="group/print relative block w-[124px] rounded-[3px] bg-[#F7F2E8] p-2 pb-9 shadow-[0_14px_30px_-12px_rgba(0,0,0,.75)] [transform:rotate(var(--r))_translateY(var(--y))] transition-[transform,scale] duration-300 ease-out hover:z-10 hover:scale-110 hover:[--r:0deg] hover:[--y:-10px] focus-visible:z-10 focus-visible:scale-110 focus-visible:[--r:0deg] focus-visible:[--y:-10px] sm:w-[200px] lg:w-[232px]"
+                    style={{ ["--r" as string]: `${[-7, 4, -3, 6, -5, 3, -6, 5][i % 8]}deg`, ["--y" as string]: `${[10, -8, 14, -4, 8, -10, 6, -6][i % 8]}px` }}
+                  >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={ex(m.f)} alt={`The sample person, ${spot.word} ${m.year}`} loading="lazy" className="aspect-[3/4] w-full rounded-lg object-cover" />
-                    <p className="mt-1.5 font-mono text-[12px]" style={{ color: spot.light }}>{m.year}</p>
-                  </li>
-                ))}
-              </ol>
+                    <img src={ex(m.f)} alt={`A sample person, ${spot.word} ${m.year}`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+                    <span className="absolute inset-x-0 bottom-1.5 text-center text-[19px] leading-none text-[#2A2622]" style={{ fontFamily: "var(--font-title-past), ui-serif, Georgia, serif", fontStyle: "italic" }}>
+                      {m.year}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+            <div className="relative mt-4 flex justify-center px-4">
+              <a href={`${APP}${spot.href}`} className="inline-flex h-12 items-center rounded-full px-6 font-semibold" style={{ background: spot.light, color: spot.dark }}>
+                {spot.cta}
+              </a>
             </div>
           </section>
         )}
 
-        {/* one person through time */}
-        <section id="through-time" className="mx-auto max-w-[1400px] scroll-mt-20 px-3 pt-14">
-          <div className="flex items-end justify-between gap-4 px-1">
-            <h2 className="text-h1">One face, through time</h2>
-            <p className="hidden text-sm text-muted sm:block">The same sample person in eight moments</p>
-          </div>
-          <ol className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-            {STRIP.map((s) => (
-              <li key={s.f}>
-                <Shot f={s.f} alt={`The sample person as a ${s.name.toLowerCase()}, ${s.year}`} />
-                <p className="mt-2 font-mono text-[12px] text-muted">{s.year}</p>
-                <p className="text-sm font-semibold leading-tight">{s.name}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
+        {/* how it works, shown as well as said (Marcin, 03.12.2026: "could look more attractive"): each step over a
+            picture of it, each with another of our people (Marcin, 03.12.2026: not Ivy over and over, she is the hero): Mira's own
+            photo in the slot, Samuel on a stretch of the axis in three times, then Leo's print beside the photo it came from */}
         <section id="how" className="mx-auto max-w-[1200px] scroll-mt-20 px-4 pt-24 sm:px-6">
           <h2 className="text-center text-hero-title sm:text-display">How it works</h2>
           <ol className="mt-10 grid gap-4 md:grid-cols-3">
             {STEPS.map((s) => (
-              <li key={s.n} className="rounded-xl bg-panel p-6">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[image:var(--gradient-cta)] text-lg font-bold text-accent-ink">{s.n}</span>
-                <h3 className="mt-4 text-h1">{s.title}</h3>
-                <p className="mt-2 text-muted">{s.say}</p>
+              <li key={s.n} className="overflow-hidden rounded-xl bg-panel">
+                <div aria-hidden="true" className="relative flex h-56 items-center justify-center overflow-hidden bg-[radial-gradient(70%_80%_at_50%_45%,rgba(255,95,69,.14),transparent_70%)]">
+                  <StepArt n={s.n} />
+                </div>
+                <div className="relative px-6 pb-6">
+                  <div className="-mt-6 flex items-end justify-between">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[image:var(--gradient-cta)] text-accent-ink shadow-[0_0_0_6px_var(--color-panel)]">
+                      <s.Icon size={26} weight="light" aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-sm text-muted">Step {s.n}</span>
+                  </div>
+                  <h3 className="mt-4 text-h1">{s.title}</h3>
+                  <p className="mt-2 text-muted">{s.say}</p>
+                </div>
               </li>
             ))}
           </ol>
@@ -191,10 +293,19 @@ export default async function Home() {
                 Start in the past
               </a>
             </div>
-            <div className="grid grid-cols-3 gap-3">
-              <Shot f="rock-shelter" alt="A cave painting of the sample person" />
-              <Shot f="round-snapshot" alt="An 1890s round snapshot of the sample person" />
-              <Shot f="pocket-grain" alt="A 1970s pocket camera print of the sample person" />
+            {/* Leo's own photo, small, and the same face made two ways: one large print, one under his photo */}
+            <div className="grid grid-cols-[1fr_1.5fr] gap-3">
+              <div className="flex flex-col gap-3">
+                <figure className="relative">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={ex("subject-man")} alt="Leo, one of our sample people, in his own photo" loading="lazy" className="aspect-[3/4] w-full rounded-lg object-cover" />
+                  <figcaption className="absolute left-2 top-2 rounded-md bg-black/65 px-2 py-0.5 text-[11px] font-semibold text-white">His photo</figcaption>
+                </figure>
+                {PAST.slice(1).map((m) => (
+                  <Print key={m.f} m={m} alt={`Leo as a ${m.name.toLowerCase()}, ${m.year}`} />
+                ))}
+              </div>
+              <Print m={PAST[0]} big alt={`Leo as a ${PAST[0].name.toLowerCase()}, ${PAST[0].year}`} />
             </div>
           </div>
         </section>
@@ -206,12 +317,16 @@ export default async function Home() {
             Below the timeline hang the worlds that films, books, games and anime imagined: tomorrows that came true, futures that never
             came, and the past the way the screen remembers it. Each one only by its look, never by its name.
           </p>
-          <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {IMAGINED.map((s) => (
-              <li key={s.f}>
-                <Shot f={s.f} alt={`The sample person in ${s.name.toLowerCase()}`} />
-                <p className="mt-2 text-[12px] font-semibold uppercase tracking-wide text-muted">{s.kind}</p>
-                <p className="text-sm font-semibold leading-tight">{s.name}</p>
+          {/* one large world and four smaller ones, each with another of our people, the caption on the picture */}
+          <ul className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {IMAGINED.map((m, i) => (
+              <li key={m.f} className={`relative overflow-hidden rounded-lg ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={ex(m.f)} alt={`${m.who}, one of our sample people, in ${m.name.toLowerCase()}`} loading="lazy" className="aspect-[3/4] h-full w-full object-cover" />
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3 pt-10">
+                  <span className="block text-[11px] font-semibold uppercase tracking-wide text-white/75">{m.kind}</span>
+                  <span className={`block font-semibold leading-tight text-white ${i === 0 ? "text-lg" : "text-sm"}`}>{m.name}</span>
+                </span>
               </li>
             ))}
           </ul>
@@ -220,11 +335,17 @@ export default async function Home() {
         {/* the age */}
         <section id="age" className="mx-auto max-w-[1200px] scroll-mt-20 px-4 pt-24 sm:px-6">
           <div className="grid items-center gap-8 md:grid-cols-2">
-            <div className="grid grid-cols-3 gap-3 md:order-2">
-              <Shot f="film-sim-man-round-12" alt="Leo, one of our sample people, at about 45" />
-              <Shot f="dutch-portrait-woman-round-12" alt="Mira, one of our sample people, at about 70" />
-              <Shot f="platinum-print-man-round-12" alt="Leo at about 80" />
-            </div>
+            {/* one face at three ages, the age large on each, the prints growing a little with the years */}
+            <ol className="grid grid-cols-3 items-end gap-3 md:order-2">
+              {AGES.map((m, i) => (
+                <li key={m.f} style={{ paddingTop: `${(2 - i) * 24}px` }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={ex(m.f)} alt={`Mira, one of our sample people, at about ${m.age} in ${m.where}`} loading="lazy" className="aspect-[3/4] w-full rounded-lg object-cover" />
+                  <p className="mt-2 font-mono text-2xl leading-none">{m.age}</p>
+                  <p className="mt-1 text-[12px] text-muted">{m.where}</p>
+                </li>
+              ))}
+            </ol>
             <div>
               <h2 className="text-hero-title sm:text-display">Older or younger, in any time</h2>
               <p className="mt-4 text-lg text-muted">

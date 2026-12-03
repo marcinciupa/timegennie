@@ -26,10 +26,12 @@ for (const t of webTargets) {
 }
 // TimeGennie: the era bands and the timeline's scale (tokens/eras.ts) are read by the app's code too (lib/eras), and the
 // app cannot import from outside its folder: a generated copy, never edited by hand.
-const bandsOut = join(root, 'apps', 'app', 'src', 'lib', 'eras', 'bands.ts');
-mkdirSync(dirname(bandsOut), { recursive: true });
-writeFileSync(bandsOut, `// GENERATED from design-system/tokens/eras.ts by design-system/scripts/sync.ts. Do not edit by hand.\n${readFileSync(join(tokens, 'eras.ts'), 'utf8')}`);
-console.log('bands ←', bandsOut);
+// The landing reads them too (its hero's small ruler, components/HeroTimeline.tsx).
+for (const bandsOut of [join(root, 'apps', 'app', 'src', 'lib', 'eras', 'bands.ts'), join(root, 'apps', 'web', 'src', 'bands.ts')]) {
+  mkdirSync(dirname(bandsOut), { recursive: true });
+  writeFileSync(bandsOut, `// GENERATED from design-system/tokens/eras.ts by design-system/scripts/sync.ts. Do not edit by hand.\n${readFileSync(join(tokens, 'eras.ts'), 'utf8')}`);
+  console.log('bands ←', bandsOut);
+}
 if (existsSync(mobileTheme)) {
   for (const f of readdirSync(tokens)) {
     if (!f.endsWith('.ts')) continue;

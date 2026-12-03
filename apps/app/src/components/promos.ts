@@ -29,6 +29,8 @@ export type Promo = {
   chipTitle: string;
   cta: string;
   spotlight: { f: string; year: string }[];
+  /** the years the landing's spotlight shows, one per sample person (without it, five spread evenly) */
+  featured?: string[];
 };
 
 const at = (stop: string, fx: Season = "new-year") => `/timeline?stop=${stop}&fx=${fx}`;
@@ -68,6 +70,7 @@ export const PROMOS: Partial<Record<Season, Promo>> = {
       { f: "xm-disposable", year: "1996" },
       { f: "xm-film-sim", year: "2024" },
     ],
+    featured: ["1890", "1958", "1996"], // Mira, Samuel, Ivy: each person once (Marcin, 03.12.2026)
   },
   "new-year": {
     name: "Every midnight since 1900",
