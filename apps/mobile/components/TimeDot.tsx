@@ -129,12 +129,18 @@ export function DotSpot({ id: given, rank = 0, tense = 'now', mood = 'idle', tow
   const pulse = useSharedValue(0); // the mood's loop, 0 → 1
   const blink = useSharedValue(1);
   const sweep = useSharedValue(0);
-  // in and out: it goes out by shrinking in place (180 ms), and lights up with a pop where it lands
+  const fade = useSharedValue(isHere ? 1 : 0);
+  // in and out by scaling and fading at once, with a light bounce (Marcin, 03.12.2026; the web's tdot-in and
+  // tdot-out): it goes out where it stood (a touch bigger, then away, slowing to the end, 340 ms) and lights up where
+  // it lands (from nothing a little past its size, settling softly, 520 ms). Marcin, 03.12.2026: not abrupt
   useEffect(() => {
-    if (reduced) return void (shown.value = isHere ? 1 : 0);
+    if (reduced) return void (shown.value = fade.value = isHere ? 1 : 0);
     shown.value = isHere
-      ? withDelay(180, withSequence(withTiming(1.2, { duration: 190, easing: Easing.out(Easing.back(2)) }), withTiming(1, { duration: 130 })))
-      : withTiming(0, { duration: 180, easing: Easing.in(Easing.quad) });
+      ? withDelay(340, withSequence(withTiming(1.07, { duration: 285, easing: Easing.bezier(0.22, 1, 0.36, 1) }), withTiming(1, { duration: 235, easing: Easing.inOut(Easing.quad) })))
+      : withSequence(withTiming(1.06, { duration: 75, easing: Easing.out(Easing.quad) }), withTiming(0, { duration: 265, easing: Easing.bezier(0.45, 0, 0.25, 1) }));
+    fade.value = isHere
+      ? withDelay(340, withTiming(1, { duration: 285, easing: Easing.bezier(0.22, 1, 0.36, 1) }))
+      : withDelay(75, withTiming(0, { duration: 265, easing: Easing.bezier(0.45, 0, 0.25, 1) }));
   }, [isHere, reduced]); // eslint-disable-line react-hooks/exhaustive-deps
   // a new line from the spot that already holds it: a pop
   useEffect(() => {
@@ -177,14 +183,14 @@ export function DotSpot({ id: given, rank = 0, tense = 'now', mood = 'idle', tow
     } else if (mood === 'oops') tx = Math.sin(pulse.value * Math.PI * 2) * 2;
     else if (mood === 'wait') ty = 2 * pulse.value;
     const bg = mood === 'loading' ? interpolateColor(sweep.value, [0, 0.5, 1], [from, sweepMid, sweepEnd]) : fill;
-    return { backgroundColor: bg, transform: [{ translateX: tx }, { translateY: ty }, { scaleX: sx }, { scaleY: sy }] };
+    return { backgroundColor: bg, opacity: fade.value, transform: [{ translateX: tx }, { translateY: ty }, { scaleX: sx }, { scaleY: sy }] };
   });
   // the halo: the same 4 px ring as Now on the axis; breathing it grows a little, loading it goes out as a sonar ring
   const halo = useAnimatedStyle(() => {
     const s = shown.value * blink.value;
-    if (mood === 'loading') return { opacity: s * (1 - pulse.value) * 0.5, transform: [{ scale: s * (1 + (24 / (size + 2 * ring)) * pulse.value) }] };
+    if (mood === 'loading') return { opacity: fade.value * s * (1 - pulse.value) * 0.5, transform: [{ scale: s * (1 + (24 / (size + 2 * ring)) * pulse.value) }] };
     const grow = mood === 'idle' ? 1 + 0.12 * pulse.value : 1;
-    return { opacity: s * 0.25 * (mood === 'idle' ? 1 + 0.28 * pulse.value : 1), transform: [{ scale: s * grow }] };
+    return { opacity: fade.value * s * 0.25 * (mood === 'idle' ? 1 + 0.28 * pulse.value : 1), transform: [{ scale: s * grow }] };
   });
   const box = size + 2 * ring;
   const shift = lean && !reduced ? (tense === 'past' ? -3 : tense === 'future' ? 3 : 0) : 0;
@@ -261,11 +267,22 @@ export function DotSays({ children, tense = 'now', mood = 'idle', toward, sayKey
     open.value = reduced ? (isHere ? 1 : 0) : isHere ? withDelay(120, withTiming(1, { duration: 500, easing: Easing.bezier(0.2, 0.8, 0.2, 1) })) : withTiming(0, { duration: 220, easing: Easing.in(Easing.quad) });
   }, [isHere, reduced]); // eslint-disable-line react-hooks/exhaustive-deps
   const ground = useAnimatedStyle(() => ({ opacity: Math.min(1, open.value * 1.6), transform: [{ scale: 0.15 + 0.85 * open.value }] }));
+  // the dot makes its own room (Marcin, 03.12.2026: "the text stands where the dot would start, and the dot pushes it
+  // aside"): while it is elsewhere its place and the gap close up and the words start where it would stand; coming
+  // back it opens them and the words move over. It goes out in place first (340 ms), then the room closes.
+  const room = useSharedValue(isHere ? 1 : 0);
+  useEffect(() => {
+    room.value = reduced ? (isHere ? 1 : 0) : isHere ? withTiming(1, { duration: 280 }) : withDelay(340, withTiming(0, { duration: 280 }));
+  }, [isHere, reduced]); // eslint-disable-line react-hooks/exhaustive-deps
+  const roomStyle = useAnimatedStyle(() => ({ width: (z.dot + z.gap) * room.value }));
   const whole = useAnimatedStyle(() => ({ opacity: float ? open.value : 1 }));
   const words = useAnimatedStyle(() => ({ color: interpolateColor(open.value, [0, 1], [c.text.secondary, '#F1EDE6']) }));
   const body = (
     <Animated.View
-      style={[s.trail, { flexDirection: flip ? 'row-reverse' : 'row', gap: z.gap, paddingVertical: z.pv, paddingLeft: flip ? z.pFar : z.pNear, paddingRight: flip ? z.pNear : z.pFar }, whole]}
+      style={[s.trail, { flexDirection: flip ? 'row-reverse' : 'row', paddingVertical: z.pv, paddingLeft: flip ? z.pFar : z.pNear, paddingRight: flip ? z.pNear : z.pFar },
+        // in the page's flow the dot's edge is the container's edge and the ground reaches past it (Marcin, 03.12.2026)
+        !float && (flip ? { marginRight: -z.pNear } : { marginLeft: -z.pNear }),
+        whole]}
       accessibilityRole={role === 'alert' ? 'alert' : 'text'}
       accessibilityLiveRegion={role ? (role === 'alert' ? 'assertive' : 'polite') : undefined}
       accessibilityLabel={children}
@@ -289,7 +306,9 @@ export function DotSays({ children, tense = 'now', mood = 'idle', toward, sayKey
           style={[s.hair, flip ? { right: z.dx, left: 10 } : { left: z.dx, right: 10 }]}
         />
       </Animated.View>
-      <DotSpot id={id} rank={2} tense={tense} mood={mood} toward={toward} sayKey={key} hold={hold} size={z.dot} ring={z.ring} lean={false} style={{ marginTop: z.dotTop }} />
+      <Animated.View style={[{ alignItems: flip ? 'flex-end' : 'flex-start' }, roomStyle]}>
+        <DotSpot id={id} rank={2} tense={tense} mood={mood} toward={toward} sayKey={key} hold={hold} size={z.dot} ring={z.ring} lean={false} style={{ marginTop: z.dotTop }} />
+      </Animated.View>
       <Animated.Text style={[lineFace(tense, size), { flexShrink: 1, textAlign: flip ? 'right' : 'left' }, words]}>{children}</Animated.Text>
     </Animated.View>
   );

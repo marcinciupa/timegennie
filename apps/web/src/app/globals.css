@@ -543,7 +543,13 @@ body {
 /* the places the dot can stand (DotSpot) draw it themselves, in the page: until the script runs each shows a still
    dot; then only the one the dot stands in (data-here, TheDot), and it goes out (data-out) by shrinking in place */
 .dot-live .tdot:not([data-here]) { visibility: hidden; }
-.tdot[data-out] { scale: 0; animation: none; transition: scale .18s ease-in; }
+.tdot[data-out] { animation: tdot-out .34s cubic-bezier(.45, 0, .25, 1) forwards; }
+/* it lights up and goes out by scaling and fading at once, with a light bounce (Marcin, 03.12.2026): in, it grows
+   from nothing a little past its size and settles softly; out, it swells a touch and shrinks away, slowing down to
+   the end (Marcin, 03.12.2026: the first try was too abrupt, its end most of all) */
+.tdot[data-in] { animation: tdot-in .52s cubic-bezier(.22, 1, .36, 1); }
+@keyframes tdot-in { 0% { scale: 0; opacity: 0; } 55% { scale: 1.07; opacity: 1; animation-timing-function: cubic-bezier(.45, 0, .55, 1); } 100% { scale: 1; opacity: 1; } }
+@keyframes tdot-out { 0% { scale: 1; opacity: 1; } 22% { scale: 1.06; opacity: 1; } 100% { scale: 0; opacity: 0; } }
 /* the logo's dot (Marcin, 03.12.2026): when it is out speaking elsewhere, "Time" and "Gennie" close up the gap it
    leaves, and open it again when it comes home */
 .tdot-logo { transition: background-color .4s ease, box-shadow .4s ease, width .28s ease, margin .28s ease; }
@@ -584,12 +590,12 @@ body {
 }
 .dot-trail-past { --c: var(--tense-past); }
 .dot-trail-future { --c: var(--tense-future); }
-.dot-trail-md { --trail-r: 20px; --trail-r2: 5px; --trail-dx: 20px; --trail-dy: 20px; gap: 10px; padding: 9px 16px 9px 15px; }
+.dot-trail-md { --trail-r: 20px; --trail-r2: 5px; --trail-dx: 20px; --trail-dy: 20px; --trail-gap: 10px; --trail-pad: 15px; gap: var(--trail-gap); padding: 9px 16px 9px var(--trail-pad); }
 .dot-trail-md .dot-trail-dot { width: 10px; height: 10px; margin-top: 6px; }
 .dot-trail-md .tdot-line { font-size: 15px; line-height: 22px; }
 .dot-trail-md .tdot-line-past { font-size: 18px; }
 .dot-trail-md .tdot-line-future { font-size: 17px; }
-.dot-trail-sm { --trail-r: 16px; --trail-r2: 4px; --trail-dx: 16px; --trail-dy: 16px; gap: 8px; padding: 7px 12px 7px 12px; }
+.dot-trail-sm { --trail-r: 16px; --trail-r2: 4px; --trail-dx: 16px; --trail-dy: 16px; --trail-gap: 8px; --trail-pad: 12px; gap: var(--trail-gap); padding: 7px 12px 7px var(--trail-pad); }
 .dot-trail-sm .dot-trail-dot { width: 8px; height: 8px; margin-top: 5px; --ring: 3px; }
 .dot-trail-sm .tdot-line { font-size: 13px; line-height: 18px; }
 .dot-trail-sm .tdot-line-past { font-size: 15px; }
@@ -598,14 +604,28 @@ body {
 /* the dot on the right (DotSays side="right", a tour card left of its target): the dot at the right end, the text
    right-aligned, flush to it */
 .dot-trail-flip { --cx: calc(100% - var(--trail-dx)); flex-direction: row-reverse; text-align: right; }
+/* the dot's edge is the container's edge (Marcin, 03.12.2026: "the start of the dot is the start of the container;
+   the ribbon may stick out of it"): a line in the page's flow (DotSays, not the tour's card nor a float laid over the
+   page) is pulled out by its own padding, so the dot (and the words, while
+   the dot is elsewhere) line up with what stands above and below it, and the dark ground reaches past the edge */
+.dot-trail-edge { margin-left: calc(-1 * var(--trail-pad)); max-width: calc(100% + var(--trail-pad)); }
+.dot-trail-edge.dot-trail-flip { margin-left: 0; margin-right: calc(-1 * var(--trail-pad)); }
 .dot-trail-flip::before { border-radius: var(--trail-r2) var(--trail-r) var(--trail-r) var(--trail-r2); }
-.dot-trail-md.dot-trail-flip { padding: 9px 15px 9px 16px; }
+.dot-trail-md.dot-trail-flip { padding: 9px var(--trail-pad) 9px 16px; }
+.dot-trail-sm.dot-trail-flip { padding: 7px var(--trail-pad) 7px 12px; }
 .dot-trail-flip::after { left: 10px; right: var(--trail-dx); background: linear-gradient(270deg, color-mix(in srgb, var(--c) 80%, transparent), transparent); }
 /* the dot is elsewhere: the ground closes into the dot's place, the words stay, quieter */
 .dot-live .dot-trail:not(:has([data-here])) { color: var(--color-muted); }
 .dot-live .dot-trail:not(:has([data-here]))::before { clip-path: circle(0px at var(--cx) var(--trail-dy)); transition: clip-path .22s ease-in; }
 .dot-live .dot-trail:not(:has([data-here]))::after { opacity: 0; transition: opacity .15s ease; }
 .dot-live .dot-trail-float:not(:has([data-here])) { opacity: 0; }
+/* the dot makes its own room (Marcin, 03.12.2026: "the text stands where the dot would start, and the dot pushes it
+   aside to make room"): while it is elsewhere its place and the gap close up, so the words start where the dot would
+   stand; when it comes back it opens them again and the words move over. It goes out in place first (data-out),
+   then the room closes, like the logo's dot between "Time" and "Gennie" */
+.dot-trail-dot { transition: background-color .4s ease, box-shadow .4s ease, width .28s ease, margin .28s ease; }
+.dot-live .dot-trail:not(:has([data-here])) .dot-trail-dot:not([data-out]) { width: 0; margin-right: calc(-1 * var(--trail-gap)); }
+.dot-live .dot-trail-flip:not(:has([data-here])) .dot-trail-dot:not([data-out]) { margin-right: 0; margin-left: calc(-1 * var(--trail-gap)); }
 @media (prefers-reduced-motion: reduce) { .dot-trail::before, .dot-live .dot-trail:not(:has([data-here]))::before { transition: none; } }
 @media (prefers-reduced-motion: reduce) {
   .tdot, .tdot-line { animation: none !important; transition: background-color .4s ease; translate: none; }

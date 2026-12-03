@@ -84,22 +84,25 @@ export function TheDot() {
     const root = document.documentElement;
     root.classList.add("dot-live");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const OUT = 180; // ms it takes to go out
+    // it goes out and lights up by scaling and fading at once, with a light bounce (Marcin, 03.12.2026; globals.css)
+    const OUT = 340; // ms it takes to go out (tdot-out)
     let cur: Spot | null = null;
     let lastSaid = 0;
     let leaving: { el: HTMLElement; timer: number } | null = null;
     let popTimer = 0;
     let raf = 0;
-    const pop = (el: HTMLElement) => {
+    // data-pop: it says something new where it stands; data-in: it lights up where it lands
+    const pop = (el: HTMLElement, attr = "data-pop") => {
       el.removeAttribute("data-pop");
+      el.removeAttribute("data-in");
       void el.offsetWidth;
-      el.setAttribute("data-pop", "");
+      el.setAttribute(attr, "");
       clearTimeout(popTimer);
-      popTimer = window.setTimeout(() => el.removeAttribute("data-pop"), 340);
+      popTimer = window.setTimeout(() => el.removeAttribute(attr), 560);
     };
     const light = (s: Spot) => {
       s.el.setAttribute("data-here", "");
-      pop(s.el);
+      pop(s.el, "data-in");
     };
     const goOut = (el: HTMLElement, then: () => void) => {
       if (leaving) { clearTimeout(leaving.timer); leaving.el.removeAttribute("data-here"); leaving.el.removeAttribute("data-out"); }
@@ -122,8 +125,9 @@ export function TheDot() {
       for (const s of spots) {
         if (now - s.said > s.hold || !s.el.isConnected) continue; // it has said its piece: the dot goes home
         const r = s.el.getBoundingClientRect();
-        // a spot that is not laid out has no box; the logo's spot keeps its height while its width closes up
-        if ((!r.width && !r.height) || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
+        // a spot that is not laid out has no box; the logo's spot keeps its height while its width closes up. Its layout
+        // size, not the drawn one: the dot arrives from scale 0, and a drawn box of 0 made it flicker between spots
+        if ((!s.el.offsetWidth && !s.el.offsetHeight) || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
         if (!best || s.rank > best.rank || (s.rank === best.rank && s.said > best.said)) best = s;
       }
       if (best === cur) {
@@ -155,7 +159,10 @@ export function TheDot() {
  *  halo), the far end is cut almost square, and a hairline in the line's time runs along its foot from the dot and
  *  fades out, like a stretch of the timeline. The text starts at the dot and every line keeps that edge. The trail is
  *  out only while the dot stands in it: when the dot goes somewhere else it rolls back into it, and it unrolls again
- *  when the dot comes back. `float`: laid over the page (a guess, a done, an oops), never taking a click.
+ *  when the dot comes back. While the dot is elsewhere its place closes up and the words start where it would stand;
+ *  coming back, it pushes them aside to make its room (Marcin, 03.12.2026; globals.css).
+ *  In the page's flow the dot's edge is the container's edge and the dark ground reaches past it (Marcin, 03.12.2026).
+ *  `float`: laid over the page (a guess, a done, an oops), never taking a click.
  *  One time per line: a line about two times is two lines. */
 export function DotSays({ children, tense = "now", mood = "idle", toward, sayKey, size = "md", side = "left", stay = false, float = false, role, className = "" }: {
   children: React.ReactNode;
@@ -176,13 +183,17 @@ export function DotSays({ children, tense = "now", mood = "idle", toward, sayKey
   className?: string;
 }) {
   const text = typeof children === "string" ? children : undefined;
+  // key: each time it says the line (the dot pops); said: each new line (the words fade in). Pointing at the line says
+  // it again without fading the words out and back in (Marcin, 03.12.2026: the text vanished and came back on hover)
   const [key, setKey] = useState(0);
+  const [said, setSaid] = useState(0);
   const last = useRef<unknown>(sayKey ?? text);
   useEffect(() => {
     const now = sayKey ?? text;
     if (last.current === now) return;
     last.current = now;
     setKey((k) => k + 1);
+    setSaid((k) => k + 1);
   }, [text, sayKey]);
   // about as long as it takes to read it: 2.5 s and a little per letter, 4 to 9 s
   const words = text ?? (typeof children === "string" ? children : "");
@@ -195,9 +206,9 @@ export function DotSays({ children, tense = "now", mood = "idle", toward, sayKey
   const listen = !stay && !float;
   return (
     <div ref={box} onPointerEnter={listen ? again : undefined} onFocus={listen ? again : undefined} className={`w-fit max-w-full ${className}`}>
-    <div role={role} className={`dot-trail dot-trail-${size} dot-trail-${tense} ${side === "right" ? "dot-trail-flip" : ""} ${float ? "dot-trail-float pointer-events-none" : ""}`}>
+    <div role={role} className={`dot-trail dot-trail-${size} dot-trail-${tense} ${side === "right" ? "dot-trail-flip" : ""} ${float ? "dot-trail-float pointer-events-none" : "dot-trail-edge"}`}>
       <DotSpot rank={2} tense={tense} mood={mood} toward={toward} sayKey={key} hold={hold} className="dot-trail-dot shrink-0" />
-      <p key={key} className={`tdot-line tdot-line-${tense}`}>{children}</p>
+      <p key={said} className={`tdot-line tdot-line-${tense}`}>{children}</p>
     </div>
     </div>
   );
