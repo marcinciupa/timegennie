@@ -33,7 +33,6 @@ const num2 = (v: number | undefined) => (v === undefined ? "" : String(v));
 
 export default async function Models({ searchParams }: { searchParams: Promise<{ msg?: string; err?: string }> }) {
   const admin = await requireAdmin();
-  const askCode = admin.enrolled && !admin.recent;
   const { msg, err } = await searchParams;
   const [slots, catalog, draft, live, history, samples, week, month, menuItems, liveMenuItems] = await Promise.all([
     liveSlots(),
@@ -138,7 +137,7 @@ export default async function Models({ searchParams }: { searchParams: Promise<{
                     Why (kept in the log)
                     <input name="reason" required maxLength={500} placeholder="New version of the model" className={`${input} mt-2 block w-full`} />
                   </label>
-                  <CodeField needed={askCode} />
+                  <CodeField admin={admin} />
                   <button disabled={preview.blocked.length > 0} className="btn-primary disabled:opacity-50">
                     Publish
                   </button>
@@ -379,7 +378,7 @@ export default async function Models({ searchParams }: { searchParams: Promise<{
                 ) : (
                   <form action={rollbackModelVersion} className="flex items-end justify-end gap-2">
                     <input type="hidden" name="id" value={h.id} />
-                    <CodeField needed={askCode} />
+                    <CodeField admin={admin} />
                     <button className="btn-ghost">Go back to this</button>
                   </form>
                 )}

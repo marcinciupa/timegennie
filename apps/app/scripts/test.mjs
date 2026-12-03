@@ -12,7 +12,7 @@ if (!/\/[^/?]*test[^/?]*(\?|$)/.test(url)) {
 
 const run = (args) => execFileSync("npx", args, { stdio: "inherit" });
 run(["prisma", "migrate", "reset", "--force", "--skip-seed", "--skip-generate"]);
-for (const name of (process.env.TESTS ?? "emails,credits,payments,allowance").split(",")) {
+for (const name of (process.env.TESTS ?? "emails,credits,payments,allowance,admin-google").split(",")) {
   console.log(`\n# test-${name}`);
   // scripts/tsconfig.test.json swaps "server-only" for a stub: the real package throws outside a Next.js server
   run(["tsx", "--tsconfig", "scripts/tsconfig.test.json", `scripts/test-${name}.ts`]);

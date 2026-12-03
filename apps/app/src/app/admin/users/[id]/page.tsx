@@ -78,7 +78,7 @@ export default async function UserPage({ params, searchParams }: { params: Promi
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[1.4fr_1fr]">
         <Panel title="Add or remove credits">
-          <form action={adjustCredits} className={`grid gap-3 sm:items-end ${admin.enrolled && !admin.recent ? "sm:grid-cols-[120px_1fr_auto_auto]" : "sm:grid-cols-[120px_1fr_auto]"}`}>
+          <form action={adjustCredits} className={`grid gap-3 sm:items-end ${admin.ask ? "sm:grid-cols-[120px_1fr_auto_auto]" : "sm:grid-cols-[120px_1fr_auto]"}`}>
             <input type="hidden" name="userId" value={u.id} />
             <label className="text-[13px] text-muted">
               Credits
@@ -88,7 +88,7 @@ export default async function UserPage({ params, searchParams }: { params: Promi
               Why (kept in the history)
               <input name="note" placeholder="Apology for a failed render" required className={`${input} mt-2 block w-full`} />
             </label>
-            <CodeField needed={admin.enrolled && !admin.recent} hint="Code, for large changes" />
+            <CodeField admin={admin} hint="Code, for large changes" googleHint="Confirm with Google, for large changes" />
             <button className="btn-primary">Apply</button>
           </form>
           <p className="mt-2 text-xs text-faint">100 credits = $1. A minus removes credits; more than the balance is refused. The user sees “Added by TimeGennie”.</p>
@@ -338,7 +338,7 @@ export default async function UserPage({ params, searchParams }: { params: Promi
                 <input name="confirm" required autoComplete="off" className={`${input} mt-2 block w-full`} />
               </label>
             </div>
-            <CodeField needed={admin.enrolled && !admin.recent} />
+            <CodeField admin={admin} />
             <button className={`${dangerButton} block`}>Delete this account</button>
           </form>
         </div>

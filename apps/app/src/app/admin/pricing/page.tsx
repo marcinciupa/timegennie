@@ -16,7 +16,6 @@ const SOURCE: Record<string, string> = { markup: "from markup", fixed: "fixed pr
 
 export default async function Pricing({ searchParams }: { searchParams: Promise<{ msg?: string; err?: string }> }) {
   const admin = await requireAdmin();
-  const askCode = admin.enrolled && !admin.recent;
   const { msg, err } = await searchParams;
   const [live, liveRev, draft, history, slots] = await Promise.all([livePricing(), liveRevision("pricing"), openDraft("pricing"), revisionHistory("pricing"), liveSlots()]);
   const form: PricingData = draft ? { ...defaultPricing(), ...(draft.data as Partial<PricingData>) } : live;
@@ -64,7 +63,7 @@ export default async function Pricing({ searchParams }: { searchParams: Promise<
                 Why (kept in the log)
                 <input name="reason" required maxLength={500} placeholder="Higher cost at the platform" className={`${input} mt-2 block w-full`} />
               </label>
-              <CodeField needed={askCode} />
+              <CodeField admin={admin} />
               <button disabled={preview.blocked.length > 0} className="btn-primary disabled:opacity-50">
                 Publish
               </button>
@@ -218,7 +217,7 @@ export default async function Pricing({ searchParams }: { searchParams: Promise<
                 ) : (
                   <form action={rollbackPricingVersion} className="flex items-end justify-end gap-2">
                     <input type="hidden" name="id" value={h.id} />
-                    <CodeField needed={askCode} />
+                    <CodeField admin={admin} />
                     <button className="btn-ghost">Go back to this</button>
                   </form>
                 )}

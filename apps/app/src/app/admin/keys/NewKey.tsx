@@ -2,11 +2,12 @@
 
 import { useActionState, useState } from "react";
 import { createApiKey, type KeyFormState } from "../actions";
+import { GoogleConfirm } from "../GoogleConfirm";
 import { input } from "../ui";
 
 const SENSITIVE = new Set(["read:prompts", "write:credits", "publish"]);
 
-export function NewKey({ scopes, askCode }: { scopes: [string, string][]; askCode: boolean }) {
+export function NewKey({ scopes, ask, email }: { scopes: [string, string][]; ask: "code" | "google" | null; email: string }) {
   const [state, action, busy] = useActionState<KeyFormState, FormData>(createApiKey, {});
   const [copied, setCopied] = useState(false);
 
@@ -71,7 +72,8 @@ export function NewKey({ scopes, askCode }: { scopes: [string, string][]; askCod
             <option value="365">1 year</option>
           </select>
         </label>
-        {askCode && (
+        {ask === "google" && <GoogleConfirm email={email} className="btn-ghost self-start" />}
+        {ask === "code" && (
           <label className="block text-[13px] text-muted">
             Code from your app
             <input name="code" required inputMode="numeric" pattern="[0-9]{6}" autoComplete="one-time-code" placeholder="123456" className={`${input} mt-2 block w-32`} />

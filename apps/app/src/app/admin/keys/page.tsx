@@ -39,7 +39,7 @@ export default async function Keys({ searchParams }: { searchParams: Promise<{ m
       )}
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
         <Panel title="New key">
-          <NewKey scopes={CHOICES} askCode={admin.enrolled && !admin.recent} />
+          <NewKey scopes={CHOICES} ask={admin.ask} email={admin.email} />
         </Panel>
         <Panel title="Keys" flush>
           <Table head={["Name", "Scopes", "Addresses", "Last used", "Ends", ""]} empty={keys.length ? undefined : "No keys yet."}>

@@ -3,17 +3,21 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { adminLog, type Actor } from "./admin";
 import { adminAlert } from "./adminAlert";
+import { googleConfigured } from "./googleSignIn";
 import { OpError } from "./opError";
 import { prisma } from "./prisma";
 import { decryptSecret, matchStep } from "./totp";
 
-// The second factor of the panel: after signing in, a code from an authenticator app.
+// The second factor of the panel, after signing in: a Google sign-in, or a code from an authenticator app.
+// Google counts for an admin with a @gmail.com address once Google sign-in is set up, and only for a sign-in where Google
+// confirmed that address (auth.ts, viaGoogle). A link from email is no second factor: it travels through the mail provider
+// and through any rule someone set up in the mailbox.
+// The code is set up and reset only by the server command (scripts/admin-2fa.mjs).
 // A pass lasts 12 hours and belongs to one sign-in: a new sign-in starts over, and so does an old session that comes back.
-// Set up and reset only by the server command (scripts/admin-2fa.mjs). Until an admin has it, nothing changes for them,
-// unless ADMIN_2FA_REQUIRED=true, which closes the panel to anyone without it.
+// For an admin with neither, nothing changes, unless ADMIN_2FA_REQUIRED=true, which closes the panel to them.
 
 const PASS_MS = 12 * 3_600_000;
-const RECENT_MS = 5 * 60_000; // a sensitive action right after a code needs no second code
+const RECENT_MS = 5 * 60_000; // a sensitive action right after a code or a Google sign-in needs no new one
 const MAX_FAILURES = 5;
 const LOCK_MS = 15 * 60_000;
 const COOKIE = "gt_admin_pass";
@@ -34,11 +38,38 @@ function readPass(raw: string | undefined, uid: string, authAt: number, now = Da
   return want.length === got.length && timingSafeEqual(want, got) ? { at } : null;
 }
 
-export async function factorState(uid: string, email: string, authAt: number): Promise<{ enrolled: boolean; verified: boolean; recent: boolean }> {
+/** Google stands in for the code only where Google owns the mailbox. On any other domain, whoever once read a mail there could open a Google account with that address. */
+export function googleCounts(email: string): boolean {
+  return googleConfigured() && /@(gmail|googlemail)\.com$/i.test(email.trim());
+}
+
+export type Factor = {
+  /** A code is set up on the server for this admin. */
+  enrolled: boolean;
+  /** A Google sign-in counts for this admin. */
+  google: boolean;
+  /** Passed the second factor in this session, or none is needed. Only then does the panel open. */
+  verified: boolean;
+  /** Entered a code or signed in with Google in the last few minutes, so a sensitive action needs nothing more. */
+  recent: boolean;
+  /** What a sensitive action needs now. */
+  ask: "code" | "google" | null;
+};
+
+/** The rules, without cookies or the database. passAt: when a code was entered in this sign-in, if one was. */
+export function decide(f: { enrolled: boolean; google: boolean; viaGoogle: boolean; authAt: number; passAt: number | null; required: boolean; now: number }): Factor {
+  const byGoogle = f.google && f.viaGoogle && f.now - f.authAt < PASS_MS;
+  const byCode = f.enrolled && f.passAt !== null;
+  const verified = byGoogle || byCode || (!f.enrolled && !f.google && !f.required);
+  const recent = (byGoogle && f.now - f.authAt < RECENT_MS) || (byCode && f.now - (f.passAt ?? 0) < RECENT_MS);
+  const ask = recent ? null : f.enrolled ? "code" : f.google ? "google" : null;
+  return { enrolled: f.enrolled, google: f.google, verified, recent, ask };
+}
+
+export async function factorState(uid: string, email: string, authAt: number, viaGoogle: boolean): Promise<Factor> {
   const row = await prisma.adminTotp.findUnique({ where: { email: email.toLowerCase() }, select: { email: true } });
-  if (!row) return { enrolled: false, verified: process.env.ADMIN_2FA_REQUIRED !== "true", recent: false };
-  const pass = readPass((await cookies()).get(COOKIE)?.value, uid, authAt);
-  return { enrolled: true, verified: !!pass, recent: !!pass && Date.now() - pass.at < RECENT_MS };
+  const pass = row ? readPass((await cookies()).get(COOKIE)?.value, uid, authAt) : null;
+  return decide({ enrolled: !!row, google: googleCounts(email), viaGoogle, authAt, passAt: pass?.at ?? null, required: process.env.ADMIN_2FA_REQUIRED === "true", now: Date.now() });
 }
 
 type Result = { ok: true } | { ok: false; error: string };
@@ -92,25 +123,28 @@ export async function passSecondFactor(s: { id: string; email: string; authAt: n
   return r;
 }
 
-/** A new key, published prices or models, a large credit change: a code again, unless one was entered in the last minutes. */
+/** A new key, published prices or models, a large credit change: a code or a Google sign-in again, unless there was one in the last minutes. */
 export async function confirmSensitive(a: Actor, code: string): Promise<void> {
   if (a.kind !== "panel") return;
   const row = await prisma.adminTotp.findUnique({ where: { email: a.email.toLowerCase() }, select: { email: true } });
-  if (!row) return;
+  const google = googleCounts(a.email);
+  if (!row && !google) return;
   const raw = (await cookies()).get(COOKIE)?.value ?? "";
   const session = await sessionOf(a.userId);
-  const pass = readPass(raw, a.userId, session);
-  if (pass && Date.now() - pass.at < RECENT_MS) return;
+  const pass = row ? readPass(raw, a.userId, session.authAt) : null;
+  const f = decide({ enrolled: !!row, google, ...session, passAt: pass?.at ?? null, required: process.env.ADMIN_2FA_REQUIRED === "true", now: Date.now() });
+  if (f.recent) return;
+  if (!row) throw new OpError("This needs a Google sign-in from the last 5 minutes. Use “Confirm with Google first”, then send the form again.", 403);
   if (!code) throw new OpError("Enter the code from your app for this.", 403);
   const r = await checkCode(a.email, code, a);
   if (!r.ok) throw new OpError(r.error, 403);
   const exp = Number(raw.split(".")[0]) || Date.now() + PASS_MS;
-  await setPass(a.userId, session, exp);
+  await setPass(a.userId, session.authAt, exp);
 }
 
 // The same session the pages read.
-async function sessionOf(uid: string): Promise<number> {
+async function sessionOf(uid: string): Promise<{ authAt: number; viaGoogle: boolean }> {
   const { currentSession } = await import("./auth");
   const s = await currentSession();
-  return s?.id === uid ? s.authAt : 0;
+  return s?.id === uid ? { authAt: s.authAt, viaGoogle: s.viaGoogle } : { authAt: 0, viaGoogle: false };
 }
