@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/Chrome";
 import { Crumbs } from "@/components/Crumbs";
-import { abs } from "@/seo";
+import { abs, pageCard } from "@/seo";
 import { STOP_POSTS } from "@/stopPages";
 
 // The blog (family rule, Marcin 30.11.2026: the phone tab bar always has five items; when an app has fewer places, Blog
@@ -10,14 +10,15 @@ import { STOP_POSTS } from "@/stopPages";
 // stopPages.ts): each a look of one time, told with real examples on our sample people.
 const POSTS = STOP_POSTS.map((p) => ({ ...p, href: `/through-time/${p.slug}` }));
 
-// the blog shares the newest post's card, not the placeholder og.png
-const POSTS_CARD = "/examples/stops/school-portrait/1980s-yearbook-photo-card.jpg";
+// the blog's own card: every stop page's portrait on the timeline (brand/render-og.mts)
+const CARD = pageCard("blog", "Stories from the timeline: a portrait of each look, from 1938 to the far future");
 
 export const metadata: Metadata = {
   title: "Blog: Your Photo Through Time | TimeGennie",
   description: "Looks from every time, shown on real examples: 1930s glamour, 1970s instant photos, 1980s yearbook photos, the Y2K digicam, cyberpunk, galaxy portraits, and yourself older or younger.",
   alternates: { canonical: "/blog" },
-  openGraph: { title: "Stories from the timeline | TimeGennie", url: "/blog", type: "website", images: [{ url: POSTS_CARD, width: 1200, height: 630, alt: "A selfie and the same face in another time" }] },
+  openGraph: { title: "Stories from the timeline | TimeGennie", url: "/blog", type: "website", images: [CARD] },
+  twitter: { card: "summary_large_image", images: [CARD.url] },
 };
 
 export default function BlogPage() {

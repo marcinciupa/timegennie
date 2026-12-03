@@ -9,6 +9,7 @@ import SUBJECTS from "@/lib/subjects.json";
 import { stageSeason } from "@/lib/seasons";
 import { effectsFor } from "@/lib/eras/campaigns";
 import { TimeMachine, type TimelineEra } from "./TimeMachine";
+import { shareCard } from "@/lib/shareCards";
 
 // The Timeline: TimeGennie's way in (lib/product.ts PRODUCT_TABS), where the Garage is in NitroGennie. The photo in the
 // middle, the age dial beside it, the era's presets under it and the full-width timeline at the bottom, all above the
@@ -18,6 +19,14 @@ import { TimeMachine, type TimelineEra } from "./TimeMachine";
 export const metadata: Metadata = {
   title: "Timeline: your photo through time | TimeGennie",
   description: "Drag the timeline and see your photo as a cave painting, a mirror plate, an instant square, a neon 2077 or the last light of the universe.",
+  openGraph: {
+    type: "website",
+    siteName: "TimeGennie",
+    url: "/timeline",
+    title: "Your photo through time | TimeGennie",
+    description: "Drag the timeline and see your photo as a cave painting, a mirror plate, an instant square, a neon 2077 or the last light of the universe.",
+    images: [shareCard("og", "TimeGennie, the photo time machine: one face along the timeline").image],
+  },
 };
 
 // an era's example pictures on the sample people (examples/eras, scripts/render-era-examples.mts): every file named

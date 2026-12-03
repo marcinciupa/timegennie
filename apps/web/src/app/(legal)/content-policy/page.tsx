@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { SITE_CARD } from "@/seo";
+import { pageCard } from "@/seo";
+
+const CARD = pageCard("content-policy", "Content policy, TimeGennie");
 import { LegalPage } from "@/legal/LegalPage";
 import { legalDoc } from "@/legal/company";
 import source from "@/legal/docs/content-policy.md";
@@ -12,7 +14,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/content-policy" },
-  openGraph: { title, description, url: "/content-policy", images: [SITE_CARD] },
+  openGraph: { title, description, url: "/content-policy", images: [CARD] },
+  twitter: { card: "summary_large_image", images: [CARD.url] },
 };
 
 export default function ContentPolicyPage() {

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { shareCard } from "@/lib/shareCards";
 import { redirect } from "next/navigation";
 import { currentUserId, devLinksEnabled, googleEnabled } from "@/lib/auth";
 import { Logo } from "@/components/Logo";
@@ -12,7 +14,12 @@ import { HOME } from "@/lib/home";
 // posters replaced (30.11.2026). Right: the form. On phones only the form shows.
 const COLUMNS = [["acid-rain-2019-man-round-2.webp", "afro-future-woman2-round-23-savanna.webp", "baroque-oil-man-round-2.webp", "belle-2000-man-round-23-sea.webp", "blueprint-print-woman2-round-24.webp", "box-snapshot-man-round-2.webp"], ["acid-rain-2019-man2-round-22-blocks.webp", "arena-2018-man2-round-22-lounge.webp", "bay-mech-1999-man2-round-23-hangar.webp", "belle-2000-woman2-round-23-barber.webp", "booth-effects-woman2-round-24.webp", "bronze-stand-man2-round-21.webp"], ["acid-rain-2019-man2-round-22-flat.webp", "atomic-vault-man-round-2.webp", "bay-mech-1999-woman-round-23-alley.webp", "biker-capital-2019-man2-round-22-skyline.webp", "booth-strip-woman2-round-22-booth-color.webp", "candle-georgian-woman2-round-21.webp"], ["afro-future-man2-round-23-hall.webp", "atomic-vault-man2-round-23-shelter.webp", "beauty-filter-woman2-round-25.webp", "biker-capital-2019-woman2-round-22-bar.webp", "borrowed-body-noir-man2-round-21.webp", "candy-regency-woman2-round-21.webp"]];
 
-export const metadata = { title: "Sign in | TimeGennie" };
+const CARD = shareCard("og/login", "Sign in to TimeGennie, the photo time machine");
+export const metadata: Metadata = {
+  title: "Sign in | TimeGennie",
+  openGraph: { type: "website", siteName: "TimeGennie", url: "/login", title: "Sign in to TimeGennie", images: [CARD.image] },
+  twitter: CARD.twitter,
+};
 
 /** Only same-site paths, so the login page can't be used to bounce people to another site. */
 function safeNext(v: string | string[] | undefined): string {

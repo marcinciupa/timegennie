@@ -10,6 +10,7 @@ import { PREVIEW_COOKIE, previewDate } from "@/seasonPreview";
 import { stageSeason } from "@/seasons";
 import { APP } from "@/components/Chrome";
 import { TheDot } from "@/components/TimeDot";
+import { SITE_CARD } from "@/seo";
 
 // Self-hosted at build time: visitors never connect to Google (no IP sent to fonts.googleapis.com — GDPR).
 // TimeGennie's three voices (design-system/README.md, a proposal for Marcin): Hanken Grotesk for text, Instrument Serif
@@ -36,9 +37,9 @@ export const metadata: Metadata = {
     url: site,
     siteName: "TimeGennie",
     type: "website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "TimeGennie" }],
+    images: [SITE_CARD],
   },
-  twitter: { card: "summary_large_image", images: ["/og.png"] },
+  twitter: { card: "summary_large_image", images: [SITE_CARD.url] },
 };
 
 // Phone browsers tint their own bars with this, so the page runs edge to edge.

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareCard } from "@/lib/shareCards";
 import { ExploreFeed } from "./ExploreFeed";
 import { currentUserId } from "@/lib/auth";
 import { exploreCount, exploreKind, explorePage, exploreTab } from "@/lib/explore";
@@ -13,6 +14,7 @@ export const dynamic = "force-dynamic";
 
 type Props = { searchParams: Promise<{ tab?: string; kind?: string }> };
 
+const CARD = shareCard("og/explore", "The Exhibition: faces of the sample people through time, developed with TimeGennie");
 const TITLE = "The Exhibition: AI photos through time made with TimeGennie";
 const DESCRIPTION = "Pictures people developed with TimeGennie and chose to show: themselves as a cave painting, a 1950s slide, a far future and more. Open one, give it a heart, or develop your own.";
 
@@ -26,8 +28,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     description: DESCRIPTION,
     alternates: { canonical: `${APP_URL}/explore` },
     robots: { index, follow: true },
-    openGraph: { type: "website", siteName: "TimeGennie", url: `${APP_URL}/explore`, title: TITLE, description: DESCRIPTION },
-    twitter: { card: "summary", title: TITLE, description: DESCRIPTION },
+    openGraph: { type: "website", siteName: "TimeGennie", url: `${APP_URL}/explore`, title: TITLE, description: DESCRIPTION, images: [CARD.image] },
+    twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [CARD.image.url] },
   };
 }
 

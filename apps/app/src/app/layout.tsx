@@ -11,6 +11,9 @@ import { PromoBar } from "@/components/PromoBar";
 import { currentPromo } from "@/components/promos";
 import { stageSeason } from "@/lib/seasons";
 import { TheDot } from "@/components/TimeDot";
+import { CARD_BASE, shareCard } from "@/lib/shareCards";
+
+const CARD = shareCard("og", "TimeGennie, the photo time machine: one face along the timeline, from a cave painting to the far future");
 
 // Self-hosted at build time: visitors never connect to Google (no IP sent to fonts.googleapis.com — GDPR).
 // TimeGennie's three voices (design-system/README.md, a proposal for Marcin): Hanken Grotesk for text, Instrument Serif
@@ -29,6 +32,10 @@ export const metadata: Metadata = {
   // The app is not indexed: SEO lives on timegennie.ai. Two kinds of page say otherwise themselves (#T1553): Explore, and
   // the page of a creation its owner shared as Public.
   robots: { index: false, follow: false },
+  // a link to any panel page still shows the site's card in a chat or a feed; a page with its own sets it
+  metadataBase: CARD_BASE,
+  openGraph: { type: "website", siteName: "TimeGennie", images: CARD.openGraph!.images },
+  twitter: CARD.twitter,
 };
 
 // Phone browsers tint their own bars with this, so the page runs edge to edge.

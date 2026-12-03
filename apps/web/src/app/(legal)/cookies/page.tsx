@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { SITE_CARD } from "@/seo";
+import { pageCard } from "@/seo";
+
+const CARD = pageCard("cookies", "Cookie policy, TimeGennie");
 import { LegalPage } from "@/legal/LegalPage";
 import { legalDoc } from "@/legal/company";
 import source from "@/legal/docs/cookies.md";
@@ -12,7 +14,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/cookies" },
-  openGraph: { title, description, url: "/cookies", images: [SITE_CARD] },
+  openGraph: { title, description, url: "/cookies", images: [CARD] },
+  twitter: { card: "summary_large_image", images: [CARD.url] },
 };
 
 export default function CookiesPage() {

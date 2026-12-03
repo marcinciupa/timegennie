@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { SITE_CARD } from "@/seo";
+import { pageCard } from "@/seo";
+
+const CARD = pageCard("terms", "Terms of service, TimeGennie");
 import { LegalPage } from "@/legal/LegalPage";
 import { legalDoc } from "@/legal/company";
 import source from "@/legal/docs/terms.md";
@@ -12,7 +14,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/terms" },
-  openGraph: { title, description, url: "/terms", images: [SITE_CARD] },
+  openGraph: { title, description, url: "/terms", images: [CARD] },
+  twitter: { card: "summary_large_image", images: [CARD.url] },
 };
 
 export default function TermsPage() {

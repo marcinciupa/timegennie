@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { SITE_CARD } from "@/seo";
+import { pageCard } from "@/seo";
+
+const CARD = pageCard("legal", "Legal information, TimeGennie");
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/Chrome";
 import { Crumbs } from "@/components/Crumbs";
@@ -13,7 +15,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/legal" },
-  openGraph: { title, description, url: "/legal", images: [SITE_CARD] },
+  openGraph: { title, description, url: "/legal", images: [CARD] },
+  twitter: { card: "summary_large_image", images: [CARD.url] },
 };
 
 const ABOUT: Record<string, string> = {
