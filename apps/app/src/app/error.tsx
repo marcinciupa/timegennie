@@ -1,0 +1,27 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect } from "react";
+import { AppFooter } from "@/components/AppFooter";
+import { ErrorScene } from "@/components/ErrorScene";
+
+// Something broke while a page was shown: the dot owns it with its little shake (an error is never red) and offers to
+// try again.
+export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+  return (
+    <>
+      <ErrorScene title="Something went wrong" mood="oops" line="Something slipped out of time, and it's on my side. Try again in a moment.">
+        <button type="button" onClick={reset} className="btn-primary btn-lg">
+          Try again
+        </button>
+        <Link href="/timeline" className="btn-ghost btn-lg">
+          Back to the timeline
+        </Link>
+      </ErrorScene>
+      <AppFooter />
+    </>
+  );
+}
