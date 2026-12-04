@@ -19,8 +19,9 @@ ENV NEXT_PUBLIC_MEDIA_URL=$NEXT_PUBLIC_MEDIA_URL
 COPY --from=deps /app/node_modules ./node_modules
 COPY apps/app/ ./
 # The server sends these two to the provider for the admin panel's model samples (src/lib/modelConfig.ts).
-COPY examples/fox-snow.p.mp4 ./public/examples/fox-snow.p.mp4
-COPY examples/showcase/talking-face.png ./public/examples/showcase/talking-face.png
+# The skeleton copied two files from examples/ here for the admin panel's model samples (src/lib/modelConfig.ts).
+# TimeGennie's examples/ has neither, and COPY of a missing file stops the build, so they are left out. Until TimeGennie
+# ships its own, Admin -> Models says the sample picture or video is missing on the server for those two samples.
 RUN npx prisma generate && npm run build
 
 FROM base AS runner
