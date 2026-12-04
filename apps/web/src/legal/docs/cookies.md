@@ -65,7 +65,7 @@ If you accept analytics cookies, we use Google Analytics, a service of Google Ir
 | Name | What it does | How long it lasts | Set by |
 |---|---|---|---|
 | `_ga` | Holds a random id, so Google Analytics can tell new visitors from returning ones | 2 years after your last visit | Google Analytics, on .timegennie.app (first party) |
-| `_ga_20NLGMW5DX` | Remembers your current visit, such as when it started | 2 years after your last visit | Google Analytics, on .timegennie.app (first party) |
+| `_ga_9YVN63XRYD` | Remembers your current visit, such as when it started | 2 years after your last visit | Google Analytics, on .timegennie.app (first party) |
 
 Google Analytics receives the pages you open, the page you came from, how long you stay, and your browser, device type, language and screen size. Google works out your approximate location (country and city) from your IP address and doesn't store the address itself. Before a page address reaches Google, we cut out search terms, sign-in details and the codes of share links. We turned off Google signals, ad personalization and all of Google's data-sharing settings, so Google may use the data only to provide the service to us. Google keeps data linked to the random id for 2 months; after that, only totals remain in our reports. More about Google as our service provider, and about transfers outside the EU, is in our [Privacy Policy](/privacy).
 
