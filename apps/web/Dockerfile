@@ -13,7 +13,7 @@ ENV NEXT_PUBLIC_APP_URL=$NEXT_PUBLIC_APP_URL
 ARG NEXT_PUBLIC_GA_ID=
 ENV NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID
 # Where visitors get the public examples. They are not in this image (README → Effect demos).
-ARG NEXT_PUBLIC_MEDIA_URL=https://media.timegennie.ai
+ARG NEXT_PUBLIC_MEDIA_URL=https://media.timegennie.app
 ENV NEXT_PUBLIC_MEDIA_URL=$NEXT_PUBLIC_MEDIA_URL
 COPY --from=deps /app/node_modules ./node_modules
 COPY apps/web/ ./

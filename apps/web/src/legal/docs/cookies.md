@@ -2,7 +2,7 @@
 >
 > We set only the cookies that sign you in, keep sign-in secure and remember your cookie choice, unless you accept analytics cookies.
 >
-> If you accept them, we use Google Analytics on timegennie.ai and app.timegennie.ai to count visits and see which pages people use. Nothing loads from Google until you accept, and "Reject all" is just as easy.
+> If you accept them, we use Google Analytics on timegennie.app and app.timegennie.app to count visits and see which pages people use. Nothing loads from Google until you accept, and "Reject all" is just as easy.
 >
 > We use no advertising cookies, and we store nothing else in your browser.
 >
@@ -18,13 +18,13 @@ Under the EU ePrivacy Directive (article 5(3)) and the Maltese law that implemen
 
 This policy explains what TimeGennie, operated by CoinAxe Ltd in Malta, stores in your browser. How we handle personal data in general is explained in our [Privacy Policy](/privacy).
 
-## 2. Cookies on timegennie.ai
+## 2. Cookies on timegennie.app
 
-Our marketing site, timegennie.ai, sets no cookies until you answer the cookie banner. Then it stores your choice (see [section 4](#the-cookie-that-remembers-your-choice)), and it sets the Google Analytics cookies only if you accept analytics cookies (see [section 6](#analytics-cookies-google-analytics)). You can browse every page, including the examples, pricing and the FAQ, without accepting anything.
+Our marketing site, timegennie.app, sets no cookies until you answer the cookie banner. Then it stores your choice (see [section 4](#the-cookie-that-remembers-your-choice)), and it sets the Google Analytics cookies only if you accept analytics cookies (see [section 6](#analytics-cookies-google-analytics)). You can browse every page, including the examples, pricing and the FAQ, without accepting anything.
 
-## 3. Strictly necessary cookies on app.timegennie.ai
+## 3. Strictly necessary cookies on app.timegennie.app
 
-To sign you in, the app at app.timegennie.ai uses the cookies below. Our sign-in system sets them, on our own domain. They are all first-party cookies: no other company sets or reads them. Without them, you can't sign in.
+To sign you in, the app at app.timegennie.app uses the cookies below. Our sign-in system sets them, on our own domain. They are all first-party cookies: no other company sets or reads them. Without them, you can't sign in.
 
 | Name | What it does | How long it lasts | Set by |
 |---|---|---|---|
@@ -45,14 +45,14 @@ We store your choice in one cookie, so we don't ask you on every page.
 
 | Name | What it does | How long it lasts | Set by |
 |---|---|---|---|
-| `gt_consent` | Remembers which optional cookies you accepted or rejected, and when. Shared by timegennie.ai and app.timegennie.ai so you only choose once | 6 months | TimeGennie (first party), on .timegennie.ai |
+| `gt_consent` | Remembers which optional cookies you accepted or rejected, and when. Shared by timegennie.app and app.timegennie.app so you only choose once | 6 months | TimeGennie (first party), on .timegennie.app |
 
 We set this cookie only when you make a choice in the banner or in "Cookie settings". It is strictly necessary to respect your choice, so it needs no consent.
 
 ## 5. What we don't use
 
 - **No browser storage.** We don't use local storage or session storage.
-- **No third-party cookies.** No other company sets cookies on its own domain through TimeGennie. The Google Analytics cookies are stored on our domain, .timegennie.ai, and only after you accept them.
+- **No third-party cookies.** No other company sets cookies on its own domain through TimeGennie. The Google Analytics cookies are stored on our domain, .timegennie.app, and only after you accept them.
 - **No outside fonts.** Our fonts are served from our own server, so your browser doesn't contact Google Fonts or similar services.
 - **No share-button trackers.** The share buttons (X, WhatsApp, Facebook, Telegram, Reddit and email) are plain links. Nothing loads from those sites until you click one.
 - **No outside media players.** The pictures on our pages are our own files.
@@ -60,12 +60,12 @@ We set this cookie only when you make a choice in the banner or in "Cookie setti
 
 ## 6. Analytics cookies: Google Analytics
 
-If you accept analytics cookies, we use Google Analytics, a service of Google Ireland Limited, on timegennie.ai and app.timegennie.ai. It shows us how many people visit and which pages they use, so we can improve TimeGennie. It sets these cookies:
+If you accept analytics cookies, we use Google Analytics, a service of Google Ireland Limited, on timegennie.app and app.timegennie.app. It shows us how many people visit and which pages they use, so we can improve TimeGennie. It sets these cookies:
 
 | Name | What it does | How long it lasts | Set by |
 |---|---|---|---|
-| `_ga` | Holds a random id, so Google Analytics can tell new visitors from returning ones | 2 years after your last visit | Google Analytics, on .timegennie.ai (first party) |
-| `_ga_20NLGMW5DX` | Remembers your current visit, such as when it started | 2 years after your last visit | Google Analytics, on .timegennie.ai (first party) |
+| `_ga` | Holds a random id, so Google Analytics can tell new visitors from returning ones | 2 years after your last visit | Google Analytics, on .timegennie.app (first party) |
+| `_ga_20NLGMW5DX` | Remembers your current visit, such as when it started | 2 years after your last visit | Google Analytics, on .timegennie.app (first party) |
 
 Google Analytics receives the pages you open, the page you came from, how long you stay, and your browser, device type, language and screen size. Google works out your approximate location (country and city) from your IP address and doesn't store the address itself. Before a page address reaches Google, we cut out search terms, sign-in details and the codes of share links. We turned off Google signals, ad personalization and all of Google's data-sharing settings, so Google may use the data only to provide the service to us. Google keeps data linked to the random id for 2 months; after that, only totals remain in our reports. More about Google as our service provider, and about transfers outside the EU, is in our [Privacy Policy](/privacy).
 
@@ -73,7 +73,7 @@ How we ask for your consent:
 
 1. Nothing loads from Google until you accept analytics cookies. Nothing is pre-ticked, and scrolling or continuing to browse does not count as consent.
 2. "Reject all" is as easy and as visible as "Accept all". "Choose what to allow" shows each category, so you can turn analytics on or off.
-3. One choice covers both timegennie.ai and app.timegennie.ai.
+3. One choice covers both timegennie.app and app.timegennie.app.
 4. You can change your choice at any time through "Cookie settings" at the bottom of every page. When you withdraw consent, Google Analytics stops loading and we delete its cookies from your browser.
 5. We keep your choice for 6 months. After that, or when we change the optional cookies we use, we ask you again.
 
@@ -81,7 +81,7 @@ How we ask for your consent:
 
 You can see, block and delete cookies in your browser's settings. Most browsers also let you block cookies for one site only, or delete them every time you close the browser. Your browser's help pages explain how.
 
-If you block or delete the strictly necessary cookies on app.timegennie.ai, signing in won't work, or you will be signed out. If you delete `gt_consent`, we ask for your choice again.
+If you block or delete the strictly necessary cookies on app.timegennie.app, signing in won't work, or you will be signed out. If you delete `gt_consent`, we ask for your choice again.
 
 ## 8. Changes to this policy
 
@@ -89,4 +89,4 @@ We update this policy when the cookies we use change. The date at the top of the
 
 ## 9. Contact
 
-Questions about cookies or your data: [privacy@timegennie.ai](mailto:privacy@timegennie.ai). CoinAxe Ltd, Dragonara Business Centre, 5th Floor, Dragonara Road, St. Julian's STJ 3141, Malta. More about how we use personal data, and about your rights, is in our [Privacy Policy](/privacy).
+Questions about cookies or your data: [privacy@timegennie.app](mailto:privacy@timegennie.app). CoinAxe Ltd, Dragonara Business Centre, 5th Floor, Dragonara Road, St. Julian's STJ 3141, Malta. More about how we use personal data, and about your rights, is in our [Privacy Policy](/privacy).

@@ -12,7 +12,7 @@
 
 ## 1. Who we are
 
-TimeGennie (timegennie.ai and app.timegennie.ai) is operated by **CoinAxe Ltd**, a company registered in Malta under registration number C 94976, VAT number MT27120603, with its registered office at Dragonara Business Centre, 5th Floor, Dragonara Road, St. Julian's STJ 3141, Malta. "We", "us" and "our" mean CoinAxe Ltd. "You" means the person using TimeGennie.
+TimeGennie (timegennie.app and app.timegennie.app) is operated by **CoinAxe Ltd**, a company registered in Malta under registration number C 94976, VAT number MT27120603, with its registered office at Dragonara Business Centre, 5th Floor, Dragonara Road, St. Julian's STJ 3141, Malta. "We", "us" and "our" mean CoinAxe Ltd. "You" means the person using TimeGennie.
 
 CoinAxe Ltd also runs deAPI (deapi.ai), the AI infrastructure TimeGennie is built on. When these Terms mention deAPI, they mean our own service, not a separate company. Section 29 lists our contact addresses.
 
@@ -20,7 +20,7 @@ CoinAxe Ltd also runs deAPI (deapi.ai), the AI infrastructure TimeGennie is buil
 
 These Terms of Service ("Terms") and our [Content Policy](/content-policy), which is part of these Terms, form the contract between you and us. Our [Privacy Policy](/privacy) and [Cookie Policy](/cookies) explain how we handle personal data and cookies; they inform you and are not contract terms.
 
-You accept these Terms when you sign in for the first time. The sign-in page says: "By continuing, you confirm you are 18 or older and agree to our Terms of Service and Content Policy." We record on your account the date and the version of the Terms you accepted. If you do not agree, do not create an account. If you browse timegennie.ai without an account, the rules in section 17 still apply.
+You accept these Terms when you sign in for the first time. The sign-in page says: "By continuing, you confirm you are 18 or older and agree to our Terms of Service and Content Policy." We record on your account the date and the version of the Terms you accepted. If you do not agree, do not create an account. If you browse timegennie.app without an account, the rules in section 17 still apply.
 
 A **consumer** is a person using TimeGennie mainly for purposes outside their trade, business, craft or profession. A **business user** is anyone else, including a person acting for a company. If you are a consumer, nothing in these Terms takes away rights that consumer law gives you and that a contract cannot exclude.
 
@@ -40,7 +40,7 @@ Signing in creates your account. You can sign in with a one-time link we send to
 
 Your account is personal: one person per account, not shared with others. Use a real email address that you control; we send sign-in links, purchase confirmations, notices and moderation decisions there. Anyone who controls your inbox, or your Google account, can sign in to TimeGennie, so keep them secure.
 
-If you think someone else has used your account, tell us at [hello@timegennie.ai](mailto:hello@timegennie.ai) straight away. You are responsible for what happens in your account, unless it happened through our fault or even though you took reasonable care.
+If you think someone else has used your account, tell us at [hello@timegennie.app](mailto:hello@timegennie.app) straight away. You are responsible for what happens in your account, unless it happened through our fault or even though you took reasonable care.
 
 Our staff can see your account details, balance, credit history, uploads, choices and creations when they need to, for support, refunds, fixing failed jobs and handling abuse (see our [Privacy Policy](/privacy)).
 
@@ -74,7 +74,7 @@ Credits pay for jobs in TimeGennie. **1 credit is worth $0.01 (USD).**
 
 **Validity.** Credits you buy are valid for 12 months from the date of purchase. Bonus credits from a pack expire with the credits they came with. Promo credits are valid for the period shown with the code, or otherwise for 12 months from the day you redeem it. We always use the credits that expire first, and we email you before credits expire. Expired credits are removed from your balance and are not refunded.
 
-**No cash value.** Credits are not money, e-money or a deposit. They have no cash value and cannot be transferred, sold or exchanged for money, except for the refunds in section 11. Your balance and credit history are at [app.timegennie.ai/credits](https://app.timegennie.ai/credits).
+**No cash value.** Credits are not money, e-money or a deposit. They have no cash value and cannot be transferred, sold or exchanged for money, except for the refunds in section 11. Your balance and credit history are at [app.timegennie.app/credits](https://app.timegennie.app/credits).
 
 ## 8. Free credits and promo codes
 
@@ -96,7 +96,7 @@ Credits pay for jobs in TimeGennie. **1 credit is worth $0.01 (USD).**
 
 **Subscriptions.** We may offer subscriptions later. If we do, their price, renewal and cancellation terms will be shown at checkout before you agree to anything, and you will only have a subscription if you choose one.
 
-**Payment problems.** If a payment is reversed or charged back, we may remove the credits it bought and pause further purchases until this is sorted out. If you think a charge is wrong, contacting [hello@timegennie.ai](mailto:hello@timegennie.ai) is usually the fastest fix; this does not limit your rights with your bank.
+**Payment problems.** If a payment is reversed or charged back, we may remove the credits it bought and pause further purchases until this is sorted out. If you think a charge is wrong, contacting [hello@timegennie.app](mailto:hello@timegennie.app) is usually the fastest fix; this does not limit your rights with your bank.
 
 ## 10. Your right of withdrawal
 
@@ -121,7 +121,7 @@ Once credits have been added, they are not refundable just because you changed y
 
 When we refund unused purchased credits, we refund the price you paid for them, to the original payment method where possible. Bonus and promo credits have no cash value and are not refunded in money. To work out how many purchased credits are unused, we count the credits you spent as coming first from bonus and promo credits. Credits for failed jobs go back to your balance as credits (section 7).
 
-To ask for a refund, email [hello@timegennie.ai](mailto:hello@timegennie.ai) from your account's email address, with the date and amount of the purchase.
+To ask for a refund, email [hello@timegennie.app](mailto:hello@timegennie.app) from your account's email address, with the date and amount of the purchase.
 
 ## 12. Your content and your creations
 
@@ -165,7 +165,7 @@ You are responsible for your content and for what you do with your creations, in
 
 Sharing is off by default. You can create a public link, with a random code, for a single creation. When you share, you choose who can find it:
 
-- **Public.** The creation is listed on the Exhibition, the page of creations at app.timegennie.ai/explore that anyone can browse without an account, and search engines such as Google may list its share page and its picture. Share as Public only what you are happy for anyone to see, and only if everyone who can be recognized in it agreed to that.
+- **Public.** The creation is listed on the Exhibition, the page of creations at app.timegennie.app/explore that anyone can browse without an account, and search engines such as Google may list its share page and its picture. Share as Public only what you are happy for anyone to see, and only if everyone who can be recognized in it agreed to that.
 - **Link only.** The creation is not listed on the Exhibition, and we ask search engines not to index its share page. A link is still no longer secret once you give it out.
 
 You see this choice before the link is created and can change it at any time. A creation made from a photo you uploaded starts on Link only, and in TimeGennie every creation is made from your photo. Links created before 12 November 2026 are Link only unless you change them.
@@ -182,13 +182,13 @@ You can stop sharing at any time: the link stops working, the creation leaves th
 
 ## 16. Connectors (Claude, ChatGPT and other assistants)
 
-You can connect TimeGennie to an AI assistant, such as Claude, ChatGPT or Claude Code, through our connector (an MCP server at https://app.timegennie.ai/mcp). You sign in and approve access on our consent page.
+You can connect TimeGennie to an AI assistant, such as Claude, ChatGPT or Claude Code, through our connector (an MCP server at https://app.timegennie.app/mcp). You sign in and approve access on our consent page.
 
 Once connected, the assistant can act for you: get price quotes, start jobs, and see your results, their file links and your balance. Connector jobs follow the same rules and cost the same credits as in the app. You are responsible for what the assistant does with your account, so connect only assistants you trust.
 
 The assistant is provided by its own company (for example Anthropic or OpenAI) under its own terms and privacy policy, and that company is responsible for how it handles what you share with the assistant.
 
-To disconnect, remove the TimeGennie connector in your assistant. To cut the connection on our side too, open Profile → Connected apps in the app and press Disconnect: the assistant's access ends at once. You can also email [hello@timegennie.ai](mailto:hello@timegennie.ai) and we will do it for you.
+To disconnect, remove the TimeGennie connector in your assistant. To cut the connection on our side too, open Profile → Connected apps in the app and press Disconnect: the assistant's access ends at once. You can also email [hello@timegennie.app](mailto:hello@timegennie.app) and we will do it for you.
 
 ## 17. Rules of use
 
@@ -215,7 +215,7 @@ This section summarizes how we moderate TimeGennie, as the Digital Services Act 
 
 **How we moderate.** TimeGennie does not currently run an automated filter on photos or results, though the AI models and deAPI may refuse some requests on their own. Decisions on reports and on restricting accounts are made by people on our team, not by automated systems. If we add automated tools to detect prohibited content, we will update these Terms and the Content Policy first, and tell you when automated means were used in a decision about you.
 
-**Reports.** Anyone can report a shared creation with the report form on its share page, without an account, or report any illegal or prohibited content by email to [hello@timegennie.ai](mailto:hello@timegennie.ai).
+**Reports.** Anyone can report a shared creation with the report form on its share page, without an account, or report any illegal or prohibited content by email to [hello@timegennie.app](mailto:hello@timegennie.app).
 
 **What we may do.** If content is illegal or breaks the Content Policy, we act in proportion to the problem: we may take a creation off the Exhibition, turn off a share link, remove content, warn you, limit features, suspend or close your account, or report the matter to the authorities.
 
@@ -229,7 +229,7 @@ This section summarizes how we moderate TimeGennie, as the Digital Services Act 
 
 ### If you want to leave
 
-You can stop using TimeGennie at any time. To close your account and have your data deleted, email [privacy@timegennie.ai](mailto:privacy@timegennie.ai) from your account's email address. We delete it within 30 days, and database backups roll off within about 15 days after that. Download your creations first: after deletion they are gone and your share links stop working. If you close your account, you can ask us to refund your unused purchased credits (section 11).
+You can stop using TimeGennie at any time. To close your account and have your data deleted, email [privacy@timegennie.app](mailto:privacy@timegennie.app) from your account's email address. We delete it within 30 days, and database backups roll off within about 15 days after that. Download your creations first: after deletion they are gone and your share links stop working. If you close your account, you can ask us to refund your unused purchased credits (section 11).
 
 ### If we suspend or close your account
 
@@ -266,7 +266,7 @@ TimeGennie works with services run by other companies, such as Google sign-in, S
 
 ## 23. Our promises and the legal guarantee
 
-**Legal guarantee for consumers.** If you are a consumer, the law guarantees that TimeGennie conforms to the contract for as long as we supply it (Digital Content Directive (EU) 2019/770, implemented in Malta in the Consumer Affairs Act, Cap. 378). If it does not, for example a job you paid for delivers an empty or corrupted file or ignores the length or format you chose, you can ask us to put it right, for example by running the job again or returning the credits. If that is not possible, or we don't do it within a reasonable time and without significant inconvenience to you, you can ask for a price reduction or end the contract. Tell us at [hello@timegennie.ai](mailto:hello@timegennie.ai). Nothing in these Terms limits this guarantee.
+**Legal guarantee for consumers.** If you are a consumer, the law guarantees that TimeGennie conforms to the contract for as long as we supply it (Digital Content Directive (EU) 2019/770, implemented in Malta in the Consumer Affairs Act, Cap. 378). If it does not, for example a job you paid for delivers an empty or corrupted file or ignores the length or format you chose, you can ask us to put it right, for example by running the job again or returning the credits. If that is not possible, or we don't do it within a reasonable time and without significant inconvenience to you, you can ask for a price reduction or end the contract. Tell us at [hello@timegennie.app](mailto:hello@timegennie.app). Nothing in these Terms limits this guarantee.
 
 The nature of AI described in section 6 is part of what we offer: a result that is unexpected, imperfect or different from what you imagined is not, on its own, a lack of conformity.
 
@@ -302,7 +302,7 @@ We may update these Terms, for example for new features, changes in the law or t
 
 **Governing law.** Maltese law governs these Terms and any dispute about them or about TimeGennie. If you are a consumer living in another country, you also keep the protection of the mandatory consumer law of your country.
 
-**Courts.** Please contact [hello@timegennie.ai](mailto:hello@timegennie.ai) first; most problems are solved quickly that way. If you are a consumer, you can bring a claim in the courts of Malta or of the country where you live, and we can bring a claim against you only in the courts of the country where you live. For business users, the courts of Malta have exclusive jurisdiction.
+**Courts.** Please contact [hello@timegennie.app](mailto:hello@timegennie.app) first; most problems are solved quickly that way. If you are a consumer, you can bring a claim in the courts of Malta or of the country where you live, and we can bring a claim against you only in the courts of the country where you live. For business users, the courts of Malta have exclusive jurisdiction.
 
 **Out-of-court help for consumers.** You can also contact the Office for Consumer Affairs at the Malta Competition and Consumer Affairs Authority (MCCAA), at [mccaa.org.mt](https://mccaa.org.mt), or the European Consumer Centre in your country (ECC-Net) for free advice on cross-border disputes. This does not affect your right to go to court.
 
@@ -317,7 +317,7 @@ We may update these Terms, for example for new features, changes in the law or t
 
 ## 29. Contact
 
-- Personal data and privacy requests: [privacy@timegennie.ai](mailto:privacy@timegennie.ai)
-- Everything else, including help, billing, refunds, reports of illegal content, appeals, legal notices and contact for authorities: [hello@timegennie.ai](mailto:hello@timegennie.ai)
+- Personal data and privacy requests: [privacy@timegennie.app](mailto:privacy@timegennie.app)
+- Everything else, including help, billing, refunds, reports of illegal content, appeals, legal notices and contact for authorities: [hello@timegennie.app](mailto:hello@timegennie.app)
 
 By post: CoinAxe Ltd, Dragonara Business Centre, 5th Floor, Dragonara Road, St. Julian's STJ 3141, Malta. We reply in English.

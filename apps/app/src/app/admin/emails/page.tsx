@@ -14,7 +14,7 @@ export default async function Emails() {
   const sent = [...stats.values()].reduce((a, s) => a + s.sent, 0);
   const failed = [...stats.values()].reduce((a, s) => a + s.failed, 0);
   const smtp = Boolean(process.env.EMAIL_SERVER);
-  const from = (process.env.EMAIL_FROM || "TimeGennie <hello@timegennie.ai>").replace(/^.*<|>.*$/g, "");
+  const from = (process.env.EMAIL_FROM || "TimeGennie <hello@timegennie.app>").replace(/^.*<|>.*$/g, "");
 
   return (
     <>

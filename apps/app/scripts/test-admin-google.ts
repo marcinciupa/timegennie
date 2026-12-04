@@ -28,7 +28,7 @@ async function main() {
 
   await step("Google counts only for @gmail.com, and only once Google sign-in is set up", () => {
     for (const a of ["kim@gmail.com", "Kim.Lee@GMAIL.com", "kim@googlemail.com", " kim@gmail.com "]) assert.equal(googleCounts(a), true, a);
-    for (const a of ["kim@timegennie.ai", "kim@gmail.com.example.com", "kim@sub.gmail.com", "kim@gmail.co", "gmail.com"]) assert.equal(googleCounts(a), false, a);
+    for (const a of ["kim@timegennie.app", "kim@gmail.com.example.com", "kim@sub.gmail.com", "kim@gmail.co", "gmail.com"]) assert.equal(googleCounts(a), false, a);
     const id = process.env.GOOGLE_CLIENT_ID;
     delete process.env.GOOGLE_CLIENT_ID;
     assert.equal(googleCounts("kim@gmail.com"), false);

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { APP_URL } from "@/lib/share";
 
-// What search engines may read on app.timegennie.ai (#T1553). Explore and the pages of creations shared as Public are
+// What search engines may read on app.timegennie.app (#T1553). Explore and the pages of creations shared as Public are
 // for them; every other page says "noindex" itself (the layout), and a Link only page does too, so they stay readable:
 // a crawler that may not open a page never sees that word. Closed: the API, the panel, sign-in for chat apps, and the
 // files people did not share.

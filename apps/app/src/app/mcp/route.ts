@@ -11,7 +11,7 @@ import { freeStardustLeft } from "@/lib/allowance";
 import { OWNER_VISIBLE, toDto } from "@/lib/dto";
 
 // TimeGennie MCP server (Streamable HTTP, stateless, JSON responses).
-// Claude / ChatGPT add https://app.timegennie.ai/mcp as a connector; OAuth (see lib/oauth.ts) links it to a TimeGennie account.
+// Claude / ChatGPT add https://app.timegennie.app/mcp as a connector; OAuth (see lib/oauth.ts) links it to a TimeGennie account.
 // Jobs go through startGeneration — the same pricing, free allowance and credit checks as the web form.
 //
 // Two generations of the protocol are answered on this one address (a "dual-era" server in the specification's words):
@@ -26,7 +26,7 @@ const SUPPORTED = [...MODERN, ...LEGACY];
 const META_VERSION = "io.modelcontextprotocol/protocolVersion";
 const META_CLIENT = "io.modelcontextprotocol/clientInfo";
 const META_SERVER = "io.modelcontextprotocol/serverInfo";
-const SERVER_INFO = { name: "timegennie", title: "TimeGennie", version: "1.1.0", websiteUrl: "https://timegennie.ai" };
+const SERVER_INFO = { name: "timegennie", title: "TimeGennie", version: "1.1.0", websiteUrl: "https://timegennie.app" };
 
 // How long check_status may hold a request. nginx gives the app 60 s to answer; Claude allows 240 s a tool call.
 const MAX_WAIT = 50;

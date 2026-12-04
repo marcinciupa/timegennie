@@ -1,4 +1,4 @@
-// Example prompts shown in the app ("Try this") and on timegennie.ai.
+// Example prompts shown in the app ("Try this") and on timegennie.app.
 // Videos are in /examples at the repo root and reach visitors through exampleUrl().
 // Each was generated with exactly this prompt + settings through TimeGennie itself.
 

@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { ErrorScene } from "@/components/ErrorScene";
 import { PoweredByDeapi } from "@/components/PoweredByDeapi";
 
-// Something broke on a page of timegennie.ai: the dot owns it with its little shake (never red) and offers to try again.
+// Something broke on a page of timegennie.app: the dot owns it with its little shake (never red) and offers to try again.
 export default function ErrorPage({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
   useEffect(() => {
     console.error(error);

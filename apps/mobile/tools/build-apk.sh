@@ -8,7 +8,7 @@
 #   ./tools/build-apk.sh --api URL       → bake this API base URL into the bundle (EXPO_PUBLIC_API_URL)
 #   ./tools/build-apk.sh --site URL      → the landing's URL (EXPO_PUBLIC_SITE_URL: the blog, the legal pages); by
 #                                          default the API's host on the landing's dev port 3208 when the API is
-#                                          the panel's dev port 3218, else https://timegennie.ai
+#                                          the panel's dev port 3218, else https://timegennie.app
 #   ./tools/build-apk.sh --verify a,b    → also check that the strings "a" and "b" are in the APK bundle
 #   ./tools/build-apk.sh --no-deliver    → build, do not copy to the share
 #   ./tools/build-apk.sh --skip-checks   → skip tsc (only when you know why)
@@ -46,9 +46,9 @@ while [ $# -gt 0 ]; do
   shift
 done
 if [ -z "$API" ] && [ -f "$API_FILE" ]; then API="$(head -1 "$API_FILE" | tr -d '[:space:]')"; fi
-API="${API:-https://app.timegennie.ai}"
+API="${API:-https://app.timegennie.app}"
 case "$API" in *:3218) SITE="${SITE:-${API%:3218}:3208}" ;; esac
-SITE="${SITE:-https://timegennie.ai}"
+SITE="${SITE:-https://timegennie.app}"
 
 step() { echo -e "\n▸ $*"; }
 T0=$(date +%s)

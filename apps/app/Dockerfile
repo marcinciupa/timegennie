@@ -10,11 +10,11 @@ COPY apps/app/prisma ./prisma
 RUN rm -f package-lock.json && npm install --no-audit --no-fund
 
 FROM base AS builder
-ARG NEXT_PUBLIC_SITE_URL=https://timegennie.ai
+ARG NEXT_PUBLIC_SITE_URL=https://timegennie.app
 ARG NEXT_PUBLIC_GA_ID=
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL NEXT_PUBLIC_GA_ID=$NEXT_PUBLIC_GA_ID
 # Where visitors get the public examples. They are not in this image (README → Effect demos).
-ARG NEXT_PUBLIC_MEDIA_URL=https://media.timegennie.ai
+ARG NEXT_PUBLIC_MEDIA_URL=https://media.timegennie.app
 ENV NEXT_PUBLIC_MEDIA_URL=$NEXT_PUBLIC_MEDIA_URL
 COPY --from=deps /app/node_modules ./node_modules
 COPY apps/app/ ./

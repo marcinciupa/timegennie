@@ -45,7 +45,7 @@ step("every email: subject, preheader, title, HTML and text, nothing left unfill
     assert.ok(r.html.includes(email.preheader.replace(/&/g, "&amp;").replace(/'/g, "&#39;")), `${where}: preheader`);
     // the footer: who we are, in both versions
     assert.ok(r.html.includes("CoinAxe Ltd") && r.text.includes("CoinAxe Ltd"), where);
-    assert.ok(r.text.includes("Questions: hello@timegennie.ai"), where);
+    assert.ok(r.text.includes("Questions: hello@timegennie.app"), where);
   }
 });
 
@@ -105,10 +105,10 @@ step("what people typed stays text: escaped in HTML, never turned into links or 
 });
 
 step("sign-in: the button and the written-out link are the link; no fallback line in plain text", () => {
-  const url = "https://app.timegennie.ai/api/auth/callback/email?callbackUrl=https%3A%2F%2Fapp.timegennie.ai%2Fcreate&token=abc&email=a%40b.c";
+  const url = "https://app.timegennie.app/api/auth/callback/email?callbackUrl=https%3A%2F%2Fapp.timegennie.app%2Fcreate&token=abc&email=a%40b.c";
   const r = render(signInEmail({ url, email: "a@b.c" }));
   assert.deepEqual(
-    hrefs(r.html).filter((h) => h.startsWith("https://app.timegennie.ai/api/auth")),
+    hrefs(r.html).filter((h) => h.startsWith("https://app.timegennie.app/api/auth")),
     [url, url],
   );
   assert.ok(r.html.includes("word-break:break-all"), "the long link can break on a phone");
@@ -130,7 +130,7 @@ step("purchase: VAT only when there is some, bonus only when there is one, [TEST
     withdrawalAckAt: new Date("2026-11-12T09:40:00Z"),
     withdrawalText: "Add my credits right away.",
     termsVersion: "2026-11-11",
-    app: "https://app.timegennie.ai",
+    app: "https://app.timegennie.app",
   };
   const plain = render(purchaseEmail(base));
   assert.equal(plain.subject, "500 credits added to your TimeGennie balance");
@@ -142,7 +142,7 @@ step("purchase: VAT only when there is some, bonus only when there is one, [TEST
   const full = render(purchaseEmail({ ...base, test: true, bonusCredits: 50, taxCents: 90, invoiceWanted: true }));
   assert.equal(full.subject, "[TEST] 550 credits added to your TimeGennie balance");
   assert.ok(full.text.includes("Credits: 500 + 50 bonus") && full.text.includes("Paid: $5.00, including $0.90 VAT"));
-  assert.ok(full.text.includes("Payments (https://app.timegennie.ai/payments)"));
+  assert.ok(full.text.includes("Payments (https://app.timegennie.app/payments)"));
 });
 
 step("statements of reasons: what, why, the rule, what it was based on, a person decided, how to appeal", () => {
@@ -151,7 +151,7 @@ step("statements of reasons: what, why, the rule, what it was based on, a person
     assert.ok(r.text.includes("Decided by: A person on our team, not an automated system"), kind);
     assert.ok(/Reply to this email within 6 months \(by \w+ \d+, \d{4}\)/.test(r.text), kind);
     assert.ok(r.text.includes("certified out-of-court dispute settlement body or go to court"), kind);
-    assert.ok(r.text.includes("Content Policy (https://timegennie.ai/content-policy)"), kind);
+    assert.ok(r.text.includes("Content Policy (https://timegennie.app/content-policy)"), kind);
     assert.ok(/^Why: /m.test(r.text), kind);
   }
   assert.ok(render(EMAILS.find((e) => e.kind === "link-off")!.samples[0].email()).text.includes("How we found it: Someone who watched its public link reported it"));

@@ -14,7 +14,7 @@ import { exampleUrl } from "@/exampleUrl";
 import { GROUP_ANCHOR } from "@/seo";
 import { EFFECTS, effectGroups, groupSlug } from "@/effects";
 
-export const APP = process.env.NEXT_PUBLIC_APP_URL || "https://app.timegennie.ai";
+export const APP = process.env.NEXT_PUBLIC_APP_URL || "https://app.timegennie.app";
 
 export function SiteHeader() {
   return (
@@ -81,7 +81,7 @@ export function SiteHeader() {
 }
 
 // The footer: the simple one (13.11.2026) and, last, the bar: (c), the legal links, deAPI's badge.
-/** A footer link: timegennie.ai's own pages stay relative (client-side navigation), the app's and outside ones absolute. */
+/** A footer link: timegennie.app's own pages stay relative (client-side navigation), the app's and outside ones absolute. */
 function FooterItem({ l }: { l: FooterLink }) {
   // A real space before the note, so it is read as two words ("LTX-2.5 Fast"), not one.
   const inner = (

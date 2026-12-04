@@ -3,7 +3,7 @@
 # Why its own log: fail2ban reads the main log and bans after 40 errors a minute, so a script with an old key would lose the
 # whole service for an hour. The limit stops guessing long before that matters.
 set -euo pipefail
-F="${1:-/etc/nginx/sites-available/timegennie.ai}"
+F="${1:-/etc/nginx/sites-available/timegennie.app}"
 if grep -q timegennie_admin_api "$F"; then
   echo "Already set up in $F."
   exit 0

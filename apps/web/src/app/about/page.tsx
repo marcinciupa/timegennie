@@ -92,8 +92,8 @@ export default async function AboutPage() {
           </h2>
           <p className="mt-3 leading-relaxed text-muted">
             Questions, ideas or trouble with an order:{" "}
-            <a href="mailto:hello@timegennie.ai" className="text-ink underline decoration-white/30 underline-offset-4 hover:decoration-accent">
-              hello@timegennie.ai
+            <a href="mailto:hello@timegennie.app" className="text-ink underline decoration-white/30 underline-offset-4 hover:decoration-accent">
+              hello@timegennie.app
             </a>
             . Your data:{" "}
             <a href={`mailto:${COMPANY.privacyEmail}`} className="text-ink underline decoration-white/30 underline-offset-4 hover:decoration-accent">

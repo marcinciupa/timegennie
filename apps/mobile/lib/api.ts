@@ -3,8 +3,8 @@ import { Platform } from 'react-native';
 
 // The mobile app talks to the panel's API (timegennie/apps/app). One base URL, one token (Bearer, lib/auth.ts there).
 // Dev: EXPO_PUBLIC_API_URL in .env.local (the panel's dev server, localhost inside the emulator via adb reverse).
-export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'https://app.timegennie.ai').replace(/\/$/, '');
-export const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL ?? 'https://timegennie.ai').replace(/\/$/, '');
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? 'https://app.timegennie.app').replace(/\/$/, '');
+export const SITE_URL = (process.env.EXPO_PUBLIC_SITE_URL ?? 'https://timegennie.app').replace(/\/$/, '');
 /** An example picture or any path the panel serves. */
 export const media = (p: string) => (/^https?:/.test(p) ? p : `${API_URL}${p}`);
 

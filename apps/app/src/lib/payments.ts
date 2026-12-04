@@ -19,7 +19,7 @@ export { APP_TAG };
 const DAY = 86_400_000;
 const MAX_OPEN_PER_10_MIN = 10;
 
-const appUrl = () => (process.env.NEXTAUTH_URL || "https://app.timegennie.ai").replace(/\/$/, "");
+const appUrl = () => (process.env.NEXTAUTH_URL || "https://app.timegennie.app").replace(/\/$/, "");
 const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
 export type CheckoutResult = { url: string } | { error: string; status: number };

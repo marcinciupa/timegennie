@@ -113,7 +113,7 @@ function getJson(url: string): Promise<unknown> {
     };
     const req = request(
       url,
-      { method: "GET", lookup: publicLookup as never, timeout: 5000, headers: { Accept: "application/json", "User-Agent": "TimeGennie-OAuth/1.0 (+https://timegennie.ai/mcp)" } },
+      { method: "GET", lookup: publicLookup as never, timeout: 5000, headers: { Accept: "application/json", "User-Agent": "TimeGennie-OAuth/1.0 (+https://timegennie.app/mcp)" } },
       (res) => {
         // No redirects are followed: the address names the document, so the document must be there.
         if (res.statusCode !== 200) {

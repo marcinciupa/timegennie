@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sends examples/ to the public bucket behind media.timegennie.ai (Cloudflare R2), then compares both sides.
+# Sends examples/ to the public bucket behind media.timegennie.app (Cloudflare R2), then compares both sides.
 # It adds and replaces, never deletes, so old links keep working. --check only compares.
 # Key file: R2_ENV_FILE, by default /etc/timegennie/r2.env. The apps never get this key.
 set -euo pipefail

@@ -46,7 +46,7 @@ The keyword part below is a judgment, not data.
 | 10 | Low | **The Exhibition (`/explore`) has no share image** and uses `twitter:card` summary, so a shared link shows no picture. | The site card, or the newest public picture. |
 | 11 | Low | **The sitemap's `lastModified` is "now" on every request,** so every page always looks freshly changed, and search engines learn to ignore it. | A real date per page (`stopPages.ts` can hold an `updated` field; the legal pages already have one). |
 | 12 | Low | **Short titles:** the About page's title is 16 characters, "About TimeGennie". | "About TimeGennie: the AI time machine for your photo". |
-| 13 | Low | **The landing and the Exhibition are on two hosts:** `timegennie.ai` and `app.timegennie.ai`. Links and public pictures on the app host do not build up the landing's authority. | Nothing now. If the Exhibition becomes a real source of visits, consider serving it under the landing host (`/exhibition`). |
+| 13 | Low | **The landing and the Exhibition are on two hosts:** `timegennie.app` and `app.timegennie.app`. Links and public pictures on the app host do not build up the landing's authority. | Nothing now. If the Exhibition becomes a real source of visits, consider serving it under the landing host (`/exhibition`). |
 | 14 | Low | **Dead code:** `seo.ts` still carries the skeleton's video effect copy ("AI tornado video generator", FAQ about videos). No page uses it, but it is easy to call by mistake. | Leave it while video is only paused (Marcin: "photo animation will come back"); mark it in a comment. |
 
 Fixed already, found during the crawl: the ruler's haptics no longer fire before the first touch. A `?stop=` link

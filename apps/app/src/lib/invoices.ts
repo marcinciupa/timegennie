@@ -34,7 +34,7 @@ async function alertOnce(key: string, subject: string, text: string) {
   if (last && Date.now() - last < DAY) return;
   alerted.set(key, Date.now());
   console.error(`[invoices] ${subject}: ${text}`);
-  const app = (process.env.NEXTAUTH_URL || "https://app.timegennie.ai").replace(/\/$/, "");
+  const app = (process.env.NEXTAUTH_URL || "https://app.timegennie.app").replace(/\/$/, "");
   await sendMail(mailOf(COMPANY.email, render(paymentsAlertEmail({ subject, text, app })))).catch(() => false);
 }
 

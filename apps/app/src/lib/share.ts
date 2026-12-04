@@ -18,7 +18,7 @@ export function newShareId(): string {
 }
 
 export const APP_URL = BASE; // absolute, for Open Graph tags
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://timegennie.ai").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://timegennie.app").replace(/\/$/, "");
 
 /** Only finished work with a file can have a public link. */
 export const canShare = (g: Pick<Generation, "status" | "resultPath">) => g.status === "DONE" && !!g.resultPath;

@@ -23,7 +23,7 @@ const title = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["nor
 const titleFuture = Saira_Condensed({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-title-future", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-mono-face", display: "swap" });
 
-const site = process.env.NEXT_PUBLIC_SITE_URL || "https://timegennie.ai";
+const site = process.env.NEXT_PUBLIC_SITE_URL || "https://timegennie.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),
