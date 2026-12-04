@@ -21,7 +21,7 @@ export default async function Codes({ searchParams }: { searchParams: Promise<{ 
       <PageHeader
         title="Codes"
         description={campaigns.length ? `${campaigns.length === 1 ? "One campaign has" : `${num(campaigns.length)} campaigns have`} given away ${usd(total / 100)} in credits so far.` : "Give people credits with a code they type on the credits page."}
-        actions={<NewCampaign openOnLoad={!!err} error={err} askCode={admin.enrolled && !admin.recent} />}
+        actions={<NewCampaign openOnLoad={!!err} error={err} ask={admin.ask} email={admin.email} />}
       />
       <Flash msg={msg} err={err} />
       <Panel flush>

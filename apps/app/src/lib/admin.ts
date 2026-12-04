@@ -3,7 +3,7 @@ import { clientIp } from "./clientIp";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import type { Prisma } from "@prisma/client";
-import { factorState } from "./adminFactor";
+import { factorState, type Factor } from "./adminFactor";
 import { currentSession } from "./auth";
 import { prisma } from "./prisma";
 
@@ -11,16 +11,13 @@ import { prisma } from "./prisma";
 import { isAdminEmail } from "./adminEmails";
 export { isAdminEmail };
 
-export interface AdminState {
+/** The second factor (enrolled, google, verified, recent, ask) is explained in lib/adminFactor.ts. */
+export interface AdminState extends Factor {
   id: string;
   email: string;
   authAt: number;
-  /** Set up on the server for this admin. */
-  enrolled: boolean;
-  /** Passed the second factor in this session, or none is needed. Only then does the panel open. */
-  verified: boolean;
-  /** Entered a code in the last few minutes, so a sensitive action needs no new one. */
-  recent: boolean;
+  /** This session began with a Google sign-in that confirmed the address. */
+  viaGoogle: boolean;
 }
 
 /** Who is at the panel, before asking whether they have passed the second factor. */
@@ -29,8 +26,8 @@ export async function adminState(): Promise<AdminState | null> {
   if (!s) return null;
   const u = await prisma.user.findUnique({ where: { id: s.id }, select: { email: true } });
   if (!u?.email || !isAdminEmail(u.email)) return null;
-  const f = await factorState(s.id, u.email, s.authAt);
-  return { id: s.id, email: u.email, authAt: s.authAt, ...f };
+  const f = await factorState(s.id, u.email, s.authAt, s.viaGoogle);
+  return { id: s.id, email: u.email, authAt: s.authAt, viaGoogle: s.viaGoogle, ...f };
 }
 
 /** The admin, only when the second factor has passed. Every action and download goes through this, not just the pages. */

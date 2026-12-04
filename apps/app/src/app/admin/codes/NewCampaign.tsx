@@ -2,11 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createCampaign } from "../actions";
+import { GoogleConfirm } from "../GoogleConfirm";
 import { input } from "../ui";
 import { RewardFields } from "./RewardFields";
 
 // "New campaign" opens a side sheet; the list of campaigns stays the page.
-export function NewCampaign({ openOnLoad = false, error, askCode = false }: { openOnLoad?: boolean; error?: string; askCode?: boolean }) {
+export function NewCampaign({ openOnLoad = false, error, ask = null, email = "" }: { openOnLoad?: boolean; error?: string; ask?: "code" | "google" | null; email?: string }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(openOnLoad);
   useEffect(() => {
@@ -53,7 +54,8 @@ export function NewCampaign({ openOnLoad = false, error, askCode = false }: { op
             <p className="rounded-lg bg-bg px-4 py-3 text-[13px] text-muted">Each account can use one code from a campaign, so nobody collects a whole batch.</p>
           </div>
           <div className="sticky bottom-0 flex justify-end gap-2 border-t border-line/70 bg-panel px-6 py-4">
-            {askCode && <input name="code" required aria-label="Code from your app" inputMode="numeric" pattern="[0-9]{6}" autoComplete="one-time-code" placeholder="Code from your app" className={`${input} mr-auto w-44`} />}
+            {ask === "google" && <GoogleConfirm email={email} className="btn-ghost mr-auto" />}
+            {ask === "code" && <input name="code" required aria-label="Code from your app" inputMode="numeric" pattern="[0-9]{6}" autoComplete="one-time-code" placeholder="Code from your app" className={`${input} mr-auto w-44`} />}
             <button type="button" onClick={() => setOpen(false)} className="btn-ghost">
               Cancel
             </button>

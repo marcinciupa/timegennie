@@ -7,6 +7,7 @@ import EmailProvider from "next-auth/providers/email";
 import GoogleProvider from "next-auth/providers/google";
 import { prisma } from "./prisma";
 import { clientIp } from "./clientIp";
+import { confirmedByGoogle, googleConfigured, sameAddressLinksOnly } from "./googleSignIn";
 import { credit } from "./credits";
 import { signInEmail } from "./email/kinds";
 import { render } from "./email/render";
@@ -52,7 +53,8 @@ if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
 }
 
 export const authOptions: NextAuthOptions = {
-  adapter: PrismaAdapter(prisma),
+  // A Google account joins only the account with its own address: lib/googleSignIn.ts.
+  adapter: sameAddressLinksOnly(PrismaAdapter(prisma)),
   session: { strategy: "jwt" },
   pages: { signIn: "/login", verifyRequest: "/login?sent=1" },
   providers,
@@ -62,19 +64,22 @@ export const authOptions: NextAuthOptions = {
       if (account?.provider === "google") return (profile as { email_verified?: boolean } | undefined)?.email_verified === true;
       return true;
     },
-    async jwt({ token, user }) {
+    async jwt({ token, user, account, profile }) {
       // authAt is set once, at sign-in. iat will not do: reading the session renews it, so a signed-out device could refresh itself.
       if (user) {
         token.uid = user.id;
         token.authAt = Date.now();
+        // The panel takes a Google sign-in in place of the code (lib/adminFactor.ts), but only one where Google confirmed this account's address.
+        token.viaGoogle = account?.provider === "google" && confirmedByGoogle(profile, user.email);
       }
       return token;
     },
     async session({ session, token }) {
       if (session.user && token.uid) {
-        const u = session.user as { id?: string; authAt?: number };
+        const u = session.user as { id?: string; authAt?: number; viaGoogle?: boolean };
         u.id = token.uid as string;
         u.authAt = token.authAt as number | undefined;
+        u.viaGoogle = token.viaGoogle === true;
       }
       return session;
     },
@@ -138,13 +143,13 @@ async function isActive(id: string): Promise<boolean> {
   return ok;
 }
 
-/** The signed-in account and when this session began. */
-export async function currentSession(): Promise<{ id: string; authAt: number } | null> {
+/** The signed-in account, when this session began, and whether Google confirmed the address at that sign-in. */
+export async function currentSession(): Promise<{ id: string; authAt: number; viaGoogle: boolean } | null> {
   // Mobile sends a Bearer token: check it first and skip the cookie/session work entirely.
   const mobile = await bearerUserId();
-  if (mobile) return (await isActive(mobile)) ? { id: mobile, authAt: 0 } : null;
+  if (mobile) return (await isActive(mobile)) ? { id: mobile, authAt: 0, viaGoogle: false } : null;
   const s = await getServerSession(authOptions);
-  const me = s?.user as { id?: string; authAt?: number } | undefined;
+  const me = s?.user as { id?: string; authAt?: number; viaGoogle?: boolean } | undefined;
   const id = me?.id;
   if (!id) return null;
   // A blocked (or deleted) account is treated as signed out everywhere, and so is a session from before "Sign out everywhere".
@@ -152,11 +157,11 @@ export async function currentSession(): Promise<{ id: string; authAt: number } |
   if (!u || u.blockedAt) return null;
   const authAt = me?.authAt ?? 0;
   if (u.sessionsValidFrom && authAt < u.sessionsValidFrom.getTime()) return null;
-  return { id, authAt };
+  return { id, authAt, viaGoogle: me?.viaGoogle === true };
 }
 
 export async function currentUserId(): Promise<string | null> {
   return (await currentSession())?.id ?? null;
 }
 
-export const googleEnabled = Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET);
+export const googleEnabled = googleConfigured();

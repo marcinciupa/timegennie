@@ -99,7 +99,7 @@ export default async function Payments({ searchParams }: { searchParams: Promise
                           Unused purchased credits on the account: {num(owed)} ({usd(owed / 100)}).
                         </span>
                         <input name="note" required placeholder="Why, e.g. request of 10 Nov" className={input} />
-                        <CodeField needed={admin.enrolled && !admin.recent} />
+                        <CodeField admin={admin} />
                         <button className={dangerButton}>Refund through Stripe</button>
                       </form>
                     </details>

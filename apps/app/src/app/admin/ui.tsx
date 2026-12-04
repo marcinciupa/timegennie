@@ -1,5 +1,7 @@
 import Link from "next/link";
+import type { AdminState } from "@/lib/admin";
 import { countryName, flagOf } from "@/lib/countries";
+import { GoogleConfirm } from "./GoogleConfirm";
 
 // Building blocks of the admin panel. Quiet, dense, numbers right-aligned.
 // The brand gradient is kept for two things only: where you are (nav) and money.
@@ -166,9 +168,10 @@ export function Avatar({ email }: { email: string | null }) {
 export const input =
   "rounded-md border border-line-strong bg-bg px-3 py-2 text-sm text-ink placeholder:text-faint focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
 
-/** For a sensitive form: the code from the app, when the admin has a second factor and has not just entered a code. */
-export function CodeField({ needed, hint = "Code from your app" }: { needed: boolean; hint?: string }) {
-  if (!needed) return null;
+/** For a sensitive form: the code from the app, or a fresh Google sign-in, when the admin has a second factor and has not just used it. */
+export function CodeField({ admin, hint = "Code from your app", googleHint }: { admin: Pick<AdminState, "ask" | "email">; hint?: string; googleHint?: string }) {
+  if (admin.ask === "google") return <GoogleConfirm email={admin.email}>{googleHint}</GoogleConfirm>;
+  if (admin.ask !== "code") return null;
   return (
     <label className="text-[13px] text-muted">
       {hint}
