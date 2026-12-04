@@ -79,7 +79,7 @@ const TABS: { href: string; label: string; glyph: TabGlyphName; desktop?: boolea
 ];
 // The phone bar always has five items (family rule, Marcin 30.11.2026): the places and the account; short of places,
 // Blog takes the second one (the landing's /blog).
-const BLOG = { href: `${process.env.NEXT_PUBLIC_SITE_URL || "https://timegennie.ai"}/blog`, label: "Blog", glyph: "blog" as TabGlyphName, external: true };
+const BLOG = { href: `${process.env.NEXT_PUBLIC_SITE_URL || "https://timegennie.app"}/blog`, label: "Blog", glyph: "blog" as TabGlyphName, external: true };
 const PHONE_PLACES = TABS.filter((t) => !t.desktop);
 const PHONE_TABS = PHONE_PLACES.length + 1 < 5 ? [PHONE_PLACES[0], BLOG, ...PHONE_PLACES.slice(1)] : PHONE_PLACES;
 

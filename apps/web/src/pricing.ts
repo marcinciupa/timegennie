@@ -25,7 +25,7 @@ export const FALLBACK_PRICING: PublicPricing = {
   customMaxUsd: 1000,
 };
 
-const SOURCE = process.env.APP_INTERNAL_URL || process.env.NEXT_PUBLIC_APP_URL || "https://app.timegennie.ai";
+const SOURCE = process.env.APP_INTERNAL_URL || process.env.NEXT_PUBLIC_APP_URL || "https://app.timegennie.app";
 
 const looksRight = (j: Partial<PublicPricing> | null): j is PublicPricing =>
   typeof j?.freeImagesPerDay === "number" && typeof j?.items?.fast5 === "number" && typeof j?.items?.premium5 === "number" && Array.isArray(j?.packs) && j.packs.length > 0;

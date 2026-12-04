@@ -6,7 +6,7 @@
 >
 > What you share as Public appears on the Exhibition, where anyone can see it. Share that way only what you would show to anyone.
 >
-> Anyone can report content, with the form on a share page or by email to hello@timegennie.ai. People on our team review every report, and you can appeal our decisions.
+> Anyone can report content, with the form on a share page or by email to hello@timegennie.app. People on our team review every report, and you can appeal our decisions.
 >
 > This summary helps you read the policy. It does not replace it: the full text below is what applies.
 
@@ -14,7 +14,7 @@
 
 This Content Policy explains what you may and may not create, upload and share with TimeGennie, how to report content, and how we handle reports. TimeGennie is operated by CoinAxe Ltd, Malta. This policy is part of our [Terms of Service](/terms).
 
-It applies to everyone who uses TimeGennie, on timegennie.ai, on app.timegennie.ai and through connectors such as Claude or ChatGPT. It covers uploaded photos, your choices, creations, public share links and the Exhibition, the page that lists creations their makers shared as Public. If you use TimeGennie creations elsewhere in a way that breaks these rules, for example to deceive or harass someone, we may act on your account too.
+It applies to everyone who uses TimeGennie, on timegennie.app, on app.timegennie.app and through connectors such as Claude or ChatGPT. It covers uploaded photos, your choices, creations, public share links and the Exhibition, the page that lists creations their makers shared as Public. If you use TimeGennie creations elsewhere in a way that breaks these rules, for example to deceive or harass someone, we may act on your account too.
 
 Most creative work is welcome: you as a cave painting, a Victorian portrait, a 1990s snapshot, a far future or a world from the screen, older or younger, and much more. These rules are about preventing harm to real people. When in doubt, ask yourself whether someone shown or affected would object, or whether a viewer could be fooled in a harmful way.
 
@@ -101,7 +101,7 @@ Every public share page has a report form, and every creation opened on the Exhi
 
 ### By email
 
-For anything else, write to [hello@timegennie.ai](mailto:hello@timegennie.ai). For example, if the content is not on a share page, if you want to send a formal legal notice (such as a copyright notice), or if you want to give more detail.
+For anything else, write to [hello@timegennie.app](mailto:hello@timegennie.app). For example, if the content is not on a share page, if you want to send a formal legal notice (such as a copyright notice), or if you want to give more detail.
 
 ### What a complete notice contains
 
@@ -151,7 +151,7 @@ In both cases, we look at how often it happened, how serious it was and what the
 
 ## 10. Contact points
 
-Write to [hello@timegennie.ai](mailto:hello@timegennie.ai), in English. This one address is our point of contact under the Digital Services Act for authorities, courts and the European Commission, for anyone reporting content, and for users with questions.
+Write to [hello@timegennie.app](mailto:hello@timegennie.app), in English. This one address is our point of contact under the Digital Services Act for authorities, courts and the European Commission, for anyone reporting content, and for users with questions.
 
 TimeGennie is operated by CoinAxe Ltd, registered in Malta under number C 94976, Dragonara Business Centre, 5th Floor, Dragonara Road, St. Julian's STJ 3141, Malta.
 

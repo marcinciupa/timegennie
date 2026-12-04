@@ -28,7 +28,7 @@ const devMode = devLinksEnabled;
 const providers: NextAuthOptions["providers"] = [
   EmailProvider({
     server: process.env.EMAIL_SERVER || "smtp://localhost:25",
-    from: process.env.EMAIL_FROM || "TimeGennie <hello@timegennie.ai>",
+    from: process.env.EMAIL_FROM || "TimeGennie <hello@timegennie.app>",
     maxAge: 30 * 60,
     async sendVerificationRequest({ identifier, url }) {
       if (devMode) {

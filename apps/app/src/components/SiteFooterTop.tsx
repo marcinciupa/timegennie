@@ -12,8 +12,8 @@ import { ScrollRow } from "./ScrollRow";
 import { HOME } from "@/lib/home";
 
 // The upper part of the full footer on the app's public pages: effects, a shared link (/s/), the create page for a
-// visitor (#T1490). The same as timegennie.ai's footer (apps/web Chrome.tsx), from the same links (lib/footerLinks.ts);
-// here the app's pages stay relative (effects open their maker page) and timegennie.ai's are absolute.
+// visitor (#T1490). The same as timegennie.app's footer (apps/web Chrome.tsx), from the same links (lib/footerLinks.ts);
+// here the app's pages stay relative (effects open their maker page) and timegennie.app's are absolute.
 
 function FooterItem({ l }: { l: FooterLink }) {
   // A real space before the note, so it is read as two words ("LTX-2.5 Fast"), not one.
@@ -55,7 +55,7 @@ function FooterColumn({ title, links, className = "" }: { title: string; links: 
   );
 }
 
-// The same layout as timegennie.ai's, see the note there: two bands on one 12-column grid, a rail on the left saying what
+// The same layout as timegennie.app's, see the note there: two bands on one 12-column grid, a rail on the left saying what
 // the band is. The effects (featured, then every other one by category, none twice), then the directory lower, with
 // TimeGennie and Start free in its rail. The bar under it (©, legal links, deAPI's badge) is AppFooter's.
 export function SiteFooterTop() {

@@ -286,7 +286,7 @@ export interface EmailInfo {
   samples: { label: string; email: () => Email }[];
 }
 
-const SAMPLE_APP = "https://app.timegennie.ai";
+const SAMPLE_APP = "https://app.timegennie.app";
 const day = 86_400_000;
 const ago = (days: number) => new Date(Date.now() - days * day);
 const ground = (rule: string, label: string): Ground => ({ rule, label });

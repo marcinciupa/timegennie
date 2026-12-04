@@ -39,8 +39,8 @@ export default async function EmailPage({ params, searchParams }: { params: Prom
   const tab = (on: boolean) => `rounded-[9px] px-3 py-1.5 ${on ? "bg-raised text-ink" : "text-muted hover:text-ink"}`;
   const details: [string, React.ReactNode][] = [
     ["Goes to", info.to],
-    ["From", process.env.EMAIL_FROM || "TimeGennie <hello@timegennie.ai>"],
-    ["Replies go to", process.env.MODERATION_REPLY_TO || "hello@timegennie.ai"],
+    ["From", process.env.EMAIL_FROM || "TimeGennie <hello@timegennie.app>"],
+    ["Replies go to", process.env.MODERATION_REPLY_TO || "hello@timegennie.app"],
     ["Subject", r.subject],
     ["Inbox preview", email.preheader],
     ["Sent, 30 days", s ? `${num(s.sent)}${s.failed ? `, ${num(s.failed)} failed` : ""}` : "0"],

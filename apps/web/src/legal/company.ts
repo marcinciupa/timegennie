@@ -6,8 +6,8 @@ export const COMPANY = {
   address: "Dragonara Business Centre, 5th Floor, Dragonara Road, St. Julian's STJ 3141, Malta",
   registration: "C 94976",
   vat: "MT27120603",
-  email: "hello@timegennie.ai", // everything else: help, billing, reports, legal notices, DSA point of contact
-  privacyEmail: "privacy@timegennie.ai", // data protection requests
+  email: "hello@timegennie.app", // everything else: help, billing, reports, legal notices, DSA point of contact
+  privacyEmail: "privacy@timegennie.app", // data protection requests
 };
 
 export type LegalDoc = { slug: string; title: string; short: string; updated: string; effective: string };

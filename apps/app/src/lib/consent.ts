@@ -6,7 +6,7 @@
 // - Everything else stays off until the visitor says yes. No pre-ticked boxes, no "by scrolling you agree".
 // - "Reject all" is as easy and as visible as "Accept all"; changing your mind is one link away (footer).
 // - The banner only shows when an optional category is actually in use (analytics, once NEXT_PUBLIC_GA_ID is set).
-// - The choice lives in one first-party cookie on .timegennie.ai, shared by timegennie.ai and app.timegennie.ai,
+// - The choice lives in one first-party cookie on .timegennie.app, shared by timegennie.app and app.timegennie.app,
 //   kept 6 months, then we ask again. A new COOKIE_POLICY_VERSION also asks again.
 
 // The Cookie Policy's `updated` date in apps/web/src/legal/company.ts.
@@ -50,7 +50,7 @@ export function gaAddress(href: string): string {
   } catch {
     return "";
   }
-  const ours = /(^|\.)timegennie\.ai$/.test(u.hostname) || u.origin === location.origin;
+  const ours = /(^|\.)timegennie\.app$/.test(u.hostname) || u.origin === location.origin;
   if (!ours) return `${u.origin}/`;
   if (!gaMeasured(u.pathname)) return `${u.origin}/admin`;
   const q = new URLSearchParams();
@@ -65,7 +65,7 @@ export const OPEN_SETTINGS_EVENT = "gt:cookie-settings";
 function cookieDomain() {
   if (typeof location === "undefined") return "";
   const h = location.hostname;
-  return h === "timegennie.ai" || h.endsWith(".timegennie.ai") ? "; domain=.timegennie.ai" : "";
+  return h === "timegennie.app" || h.endsWith(".timegennie.app") ? "; domain=.timegennie.app" : "";
 }
 
 export function readConsent(): Consent | null {
@@ -90,7 +90,7 @@ export function saveConsent(choice: { analytics: boolean; marketing: boolean }) 
     if (GA_ID) (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = true;
     for (const name of document.cookie.split("; ").map((x) => x.split("=")[0])) {
       if (name === "_ga" || name.startsWith("_ga_") || name === "_gid") {
-        for (const d of ["", "; domain=.timegennie.ai", `; domain=${location.hostname}`])
+        for (const d of ["", "; domain=.timegennie.app", `; domain=${location.hostname}`])
           document.cookie = `${name}=; path=/; max-age=0${d}`;
       }
     }

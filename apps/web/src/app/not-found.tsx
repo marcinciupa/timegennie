@@ -4,7 +4,7 @@ import { ErrorScene } from "@/components/ErrorScene";
 
 export const metadata = { title: "Page not found | TimeGennie", robots: { index: false } };
 
-// A page that is not on timegennie.ai: the code stands like a year on the timeline, and the dot says it got lost there.
+// A page that is not on timegennie.app: the code stands like a year on the timeline, and the dot says it got lost there.
 export default function NotFound() {
   return (
     <>

@@ -15,9 +15,9 @@ async function deliver(m: Mail) {
   const { createTransport } = await import("nodemailer");
   await createTransport(process.env.EMAIL_SERVER || "smtp://localhost:25").sendMail({
     to: m.to,
-    from: process.env.EMAIL_FROM || "TimeGennie <hello@timegennie.ai>",
+    from: process.env.EMAIL_FROM || "TimeGennie <hello@timegennie.app>",
     // Appeals and questions arrive here (statements of reasons ask people to reply).
-    replyTo: process.env.MODERATION_REPLY_TO || "hello@timegennie.ai",
+    replyTo: process.env.MODERATION_REPLY_TO || "hello@timegennie.app",
     subject: m.subject,
     text: m.text,
     html: m.html,

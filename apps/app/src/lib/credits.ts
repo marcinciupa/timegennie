@@ -188,7 +188,7 @@ export async function sendExpiryReminders(now = new Date(), send: typeof sendMai
   });
   const byUser = new Map<string, typeof lots>();
   for (const l of lots) byUser.set(l.userId, [...(byUser.get(l.userId) ?? []), l]);
-  const app = (process.env.NEXTAUTH_URL || "https://app.timegennie.ai").replace(/\/$/, "");
+  const app = (process.env.NEXTAUTH_URL || "https://app.timegennie.app").replace(/\/$/, "");
   let sent = 0;
   for (const mine of byUser.values()) {
     const to = mine[0].user.email;

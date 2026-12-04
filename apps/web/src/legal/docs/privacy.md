@@ -8,7 +8,7 @@
 >
 > Your creations stay in your account unless you share them: by a link only, or as Public, which also lists them on our Exhibition and lets search engines find them. We set only the cookies needed to sign you in and to remember your cookie choice, and we use Google Analytics only if you accept analytics cookies.
 >
-> You can see, correct, download or delete your data, and you can **object to any use based on our legitimate interests** (see [section 4](#your-right-to-object)). Write to [privacy@timegennie.ai](mailto:privacy@timegennie.ai).
+> You can see, correct, download or delete your data, and you can **object to any use based on our legitimate interests** (see [section 4](#your-right-to-object)). Write to [privacy@timegennie.app](mailto:privacy@timegennie.app).
 >
 > This is a summary. The full policy below is what applies.
 
@@ -18,20 +18,20 @@ TimeGennie is operated by **CoinAxe Ltd**, the controller of your personal data 
 
 - Company: CoinAxe Ltd, registered in Malta under number C 94976, VAT number MT27120603
 - Registered office: Dragonara Business Centre, 5th Floor, Dragonara Road, St. Julian's STJ 3141, Malta
-- Privacy requests and questions: [privacy@timegennie.ai](mailto:privacy@timegennie.ai)
-- Everything else (help, billing, reports, legal notices): [hello@timegennie.ai](mailto:hello@timegennie.ai)
+- Privacy requests and questions: [privacy@timegennie.app](mailto:privacy@timegennie.app)
+- Everything else (help, billing, reports, legal notices): [hello@timegennie.app](mailto:hello@timegennie.app)
 
-We have not appointed a data protection officer, because the law does not require one for a business like ours. Messages to [privacy@timegennie.ai](mailto:privacy@timegennie.ai) go to the people at CoinAxe who handle data protection. We communicate in English.
+We have not appointed a data protection officer, because the law does not require one for a business like ours. Messages to [privacy@timegennie.app](mailto:privacy@timegennie.app) go to the people at CoinAxe who handle data protection. We communicate in English.
 
 Our lead supervisory authority is the Information and Data Protection Commissioner (IDPC) in Malta, [idpc.org.mt](https://idpc.org.mt).
 
-This policy covers timegennie.ai, the app at app.timegennie.ai, public share pages, the TimeGennie connector for AI assistants and the emails we send. CoinAxe also runs deAPI (deapi.ai), the AI service TimeGennie is built on; if you use deAPI directly as a developer, deAPI's own privacy policy applies. See also our [Terms of Service](/terms), [Content Policy](/content-policy) and [Cookie Policy](/cookies).
+This policy covers timegennie.app, the app at app.timegennie.app, public share pages, the TimeGennie connector for AI assistants and the emails we send. CoinAxe also runs deAPI (deapi.ai), the AI service TimeGennie is built on; if you use deAPI directly as a developer, deAPI's own privacy policy applies. See also our [Terms of Service](/terms), [Content Policy](/content-policy) and [Cookie Policy](/cookies).
 
 ## 2. What we collect, and when
 
-### When you visit timegennie.ai
+### When you visit timegennie.app
 
-timegennie.ai uses no ad trackers. It sets no cookies until you answer the cookie banner. Then it stores your choice, and it loads Google Analytics only if you accept analytics cookies (see "Analytics, only if you accept" below). Fonts are served from our own server. Example pictures are delivered by Cloudflare, so it sees the IP address of the device loading them (see [section 8](#who-we-share-your-data-with)). Our web server records basic technical data about each request (see "Server logs and security" below).
+timegennie.app uses no ad trackers. It sets no cookies until you answer the cookie banner. Then it stores your choice, and it loads Google Analytics only if you accept analytics cookies (see "Analytics, only if you accept" below). Fonts are served from our own server. Example pictures are delivered by Cloudflare, so it sees the IP address of the device loading them (see [section 8](#who-we-share-your-data-with)). Our web server records basic technical data about each request (see "Server logs and security" below).
 
 ### When you sign in
 
@@ -88,13 +88,13 @@ Anyone can report a public share page with its report form, without an account. 
 
 We use that code only to limit reports to 5 an hour from one address and to avoid storing the same report twice. We don't give your name or email address to the person who made the picture, unless the law requires it.
 
-If you report by email to [hello@timegennie.ai](mailto:hello@timegennie.ai), we receive your name, email address and message. The [Content Policy](/content-policy) explains how reports work.
+If you report by email to [hello@timegennie.app](mailto:hello@timegennie.app), we receive your name, email address and message. The [Content Policy](/content-policy) explains how reports work.
 
 ### When you connect TimeGennie to Claude, ChatGPT or Claude Code
 
-You can connect TimeGennie to an AI assistant through our connector at `https://app.timegennie.ai/mcp`. You approve the connection on our own consent page. We store the name and return address of the app you connected, the access tokens (only as SHA-256 hashes, never in readable form) and timestamps. Access tokens last 1 hour; refresh tokens last 90 days and are replaced each time they are used.
+You can connect TimeGennie to an AI assistant through our connector at `https://app.timegennie.app/mcp`. You approve the connection on our own consent page. We store the name and return address of the app you connected, the access tokens (only as SHA-256 hashes, never in readable form) and timestamps. Access tokens last 1 hour; refresh tokens last 90 days and are replaced each time they are used.
 
-Once connected, the assistant sends us the jobs you ask it for and receives price quotes, your results with their file addresses, your credit balance and your free credits left today. Creations made this way are marked as made through the connector. The assistant's provider (for example Anthropic or OpenAI) is your choice and an independent controller; its privacy policy covers your chat. To end access, remove the TimeGennie connector in your assistant. To cut it off on our side too, open Profile → Connected apps in the app and press Disconnect, which ends that app's access at once. You can also write to [hello@timegennie.ai](mailto:hello@timegennie.ai) and we will cut off every connected app.
+Once connected, the assistant sends us the jobs you ask it for and receives price quotes, your results with their file addresses, your credit balance and your free credits left today. Creations made this way are marked as made through the connector. The assistant's provider (for example Anthropic or OpenAI) is your choice and an independent controller; its privacy policy covers your chat. To end access, remove the TimeGennie connector in your assistant. To cut it off on our side too, open Profile → Connected apps in the app and press Disconnect, which ends that app's access at once. You can also write to [hello@timegennie.app](mailto:hello@timegennie.app) and we will cut off every connected app.
 
 ### When you contact us
 
@@ -102,13 +102,13 @@ If you email us, we receive your email address, your message and any attachments
 
 ### Server logs and security
 
-Our web server logs the IP address, time, page requested and browser type (user agent) of each request, including visits to timegennie.ai and share pages. We use these logs to keep the service secure and running, and to block addresses that flood the server with bad requests automatically. The app also logs technical errors and job ids.
+Our web server logs the IP address, time, page requested and browser type (user agent) of each request, including visits to timegennie.app and share pages. We use these logs to keep the service secure and running, and to block addresses that flood the server with bad requests automatically. The app also logs technical errors and job ids.
 
 When a staff member changes credits, blocks an account, issues a refund or decides on a public link, we log who did what to which account.
 
 ### Analytics, only if you accept
 
-If you accept analytics cookies in our cookie banner, on timegennie.ai or app.timegennie.ai, your browser loads Google Analytics. It sets cookies with a random id (see the [Cookie Policy](/cookies)) and sends Google the pages you open, the page you came from, how long you stay, and your browser, device type, language and screen size. Google works out your approximate location (country and city) from your IP address and doesn't store the address itself. Before a page address reaches Google, we cut out search terms, sign-in details and the codes of share links. We use the reports only to count visits and see which pages people use.
+If you accept analytics cookies in our cookie banner, on timegennie.app or app.timegennie.app, your browser loads Google Analytics. It sets cookies with a random id (see the [Cookie Policy](/cookies)) and sends Google the pages you open, the page you came from, how long you stay, and your browser, device type, language and screen size. Google works out your approximate location (country and city) from your IP address and doesn't store the address itself. Before a page address reaches Google, we cut out search terms, sign-in details and the codes of share links. We use the reports only to count visits and see which pages people use.
 
 If you don't accept, nothing loads from Google. You can withdraw your consent at any time through "Cookie settings" at the bottom of every page.
 
@@ -155,7 +155,7 @@ If you object, we stop that use, unless we have compelling legitimate grounds th
 
 We don't use your data for direct marketing. If we ever do, you will be able to object at any time, without giving a reason, and we will stop.
 
-To object, write to [privacy@timegennie.ai](mailto:privacy@timegennie.ai).
+To object, write to [privacy@timegennie.app](mailto:privacy@timegennie.app).
 
 ## 5. How AI generation works with your data
 
@@ -192,7 +192,7 @@ You may upload a photo of another person only if every identifiable person in it
 
 When a photo shows a face, the AI model uses it only to make the creation you asked for. We don't create face templates, we don't compare faces and we don't identify anyone. This is not processing of biometric data to identify a person under GDPR article 9.
 
-People shown in uploaded photos or named in reports did not give us their data themselves; it comes from the user who uploaded or wrote it. We usually can't tell who they are, so this policy is how we inform them (GDPR article 14(5)(b)). If you appear in a TimeGennie creation without your consent, report it on the share page or write to [hello@timegennie.ai](mailto:hello@timegennie.ai). You can also use your rights under GDPR by writing to [privacy@timegennie.ai](mailto:privacy@timegennie.ai).
+People shown in uploaded photos or named in reports did not give us their data themselves; it comes from the user who uploaded or wrote it. We usually can't tell who they are, so this policy is how we inform them (GDPR article 14(5)(b)). If you appear in a TimeGennie creation without your consent, report it on the share page or write to [hello@timegennie.app](mailto:hello@timegennie.app). You can also use your rights under GDPR by writing to [privacy@timegennie.app](mailto:privacy@timegennie.app).
 
 ## 8. Who we share your data with
 
@@ -204,7 +204,7 @@ These companies process data on our behalf, under contracts that bind them to GD
 |---|---|---|---|
 | Hetzner Online GmbH | Hosts our servers, database, files and backups | German company; our servers are in Finland (EU) | Data processing agreement; data stays in the EU |
 | Resend, Inc. | Sends our emails: sign-in links, moderation decisions, and report receipts and decisions. Receives the recipient's address and the email content | US company; emails are sent from its EU region | Data processing agreement and Standard Contractual Clauses, or the EU–US Data Privacy Framework where Resend is certified |
-| Cloudflare, Inc. | Delivers the public example pictures on our pages and provides our domain name service. May also store your creations and uploads for us in its R2 storage, and deliver them when you, or people you share them with, open them. Receives the IP address of the device loading files from it and what the browser sends with each request, including the cookies set on timegennie.ai: your cookie choice and, if you accepted analytics cookies, the Google Analytics cookies | US company; stored files stay in the EU, and files are delivered from its worldwide network | Data processing agreement and Standard Contractual Clauses, or the EU–US Data Privacy Framework where Cloudflare is certified |
+| Cloudflare, Inc. | Delivers the public example pictures on our pages and provides our domain name service. May also store your creations and uploads for us in its R2 storage, and deliver them when you, or people you share them with, open them. Receives the IP address of the device loading files from it and what the browser sends with each request, including the cookies set on timegennie.app: your cookie choice and, if you accepted analytics cookies, the Google Analytics cookies | US company; stored files stay in the EU, and files are delivered from its worldwide network | Data processing agreement and Standard Contractual Clauses, or the EU–US Data Privacy Framework where Cloudflare is certified |
 | Google Ireland Limited | Google Analytics: counts visits and page views, only for visitors who accept analytics cookies. Receives the data described in "Analytics, only if you accept" in [section 2](#what-we-collect-and-when) | Irish company; Google may process the data in its data centers worldwide, including the USA | Google's data processing terms with Standard Contractual Clauses, and the EU–US Data Privacy Framework, under which Google LLC is certified |
 | AI model and GPU compute providers (through deAPI) | Run AI jobs, for example OpenAI for GPT Image 2. Receive only the job content described in [section 5](#how-ai-generation-works-with-your-data), never your identity | May be outside the EEA | Contracts with deAPI and, outside the EEA, the safeguards in [section 9](#international-transfers) |
 | Stripe Payments Europe Ltd | Processes card payments and issues our invoices, receipts and credit notes | Ireland (EU) | Data processing agreement |
@@ -237,7 +237,7 @@ Some recipients are, or may be, outside the EEA: Resend and Cloudflare are US co
 - an adequacy decision of the European Commission (article 45), including the EU–US Data Privacy Framework for certified US companies, or
 - Standard Contractual Clauses approved by the European Commission (article 46(2)(c)).
 
-You can ask for a copy of the safeguards that apply by writing to [privacy@timegennie.ai](mailto:privacy@timegennie.ai). Independent controllers, such as Google for Google sign-in, Stripe and the provider of your AI assistant, handle their own transfers under their own policies.
+You can ask for a copy of the safeguards that apply by writing to [privacy@timegennie.app](mailto:privacy@timegennie.app). Independent controllers, such as Google for Google sign-in, Stripe and the provider of your AI assistant, handle their own transfers under their own policies.
 
 ## 10. How long we keep your data
 
@@ -259,7 +259,7 @@ We keep data only as long as we need it for the purposes in [section 3](#why-we-
 | Database backups | About 15 days, replaced nightly |
 | Support emails | Until your request is resolved and follow-up is unlikely, unless they concern a payment or a legal claim |
 
-**Deleting your account.** The app has no delete button yet. Email [privacy@timegennie.ai](mailto:privacy@timegennie.ai) from the address of your account and we will delete your account, creations and uploads within 30 days. Copies in database backups disappear within about 15 more days. We keep only what the law requires (such as payment records) and the staff action log (24 months). Reports about your content are deleted together with it.
+**Deleting your account.** The app has no delete button yet. Email [privacy@timegennie.app](mailto:privacy@timegennie.app) from the address of your account and we will delete your account, creations and uploads within 30 days. Copies in database backups disappear within about 15 more days. We keep only what the law requires (such as payment records) and the staff action log (24 months). Reports about your content are deleted together with it.
 
 To delete single creations or uploaded photos, write to us.
 
@@ -291,20 +291,20 @@ Under GDPR you have these rights:
 - **No automated decisions (article 22):** we don't make decisions about you based solely on automated processing.
 - **Complaint (article 77):** you can complain to the IDPC in Malta at [idpc.org.mt](https://idpc.org.mt), or to the data protection authority in the EU country where you live or work, or where you think the problem happened.
 
-**How to use your rights.** Write to [privacy@timegennie.ai](mailto:privacy@timegennie.ai) from the email address of your TimeGennie account. That is how we confirm your identity. If you write from another address, we may ask you to confirm that you control the account's address before we act. If you don't have an account (for example, you reported a picture or appear in someone's creation), tell us enough to find the data, such as the share link.
+**How to use your rights.** Write to [privacy@timegennie.app](mailto:privacy@timegennie.app) from the email address of your TimeGennie account. That is how we confirm your identity. If you write from another address, we may ask you to confirm that you control the account's address before we act. If you don't have an account (for example, you reported a picture or appear in someone's creation), tell us enough to find the data, such as the share link.
 
 We reply within one month. If a request is complex or you send many, we may need up to two more months; we will tell you within the first month. Using your rights is free. If a request is clearly unfounded or excessive, we may refuse it or charge a reasonable fee, and we will explain why.
 
 ## 13. Age requirement
 
-TimeGennie is for adults only. You must be 18 or older to create an account or use the app. We don't knowingly collect data from anyone under 18. If we learn that a minor has an account, we close it and delete the data. If you think a minor is using TimeGennie, write to [privacy@timegennie.ai](mailto:privacy@timegennie.ai).
+TimeGennie is for adults only. You must be 18 or older to create an account or use the app. We don't knowingly collect data from anyone under 18. If we learn that a minor has an account, we close it and delete the data. If you think a minor is using TimeGennie, write to [privacy@timegennie.app](mailto:privacy@timegennie.app).
 
 ## 14. Public share links: what viewers see
 
-A public link is optional and off by default. You make it for one creation at a time, at an address like `app.timegennie.ai/s/` followed by 10 random characters. When you make it, you choose who can find it, Public or Link only, and you can change that at any time.
+A public link is optional and off by default. You make it for one creation at a time, at an address like `app.timegennie.app/s/` followed by 10 random characters. When you make it, you choose who can find it, Public or Link only, and you can change that at any time.
 
 - **Who can see it:** anyone who has the link can see and download the creation.
-- **Public:** the creation is also listed on the Exhibition (`app.timegennie.ai/explore`), which anyone can browse without an account, and search engines such as Google may index its page and its picture. When you change it to Link only or stop sharing, it leaves the Exhibition at once and we tell search engines that the page is no longer theirs to list, but how fast it leaves their results is in their hands.
+- **Public:** the creation is also listed on the Exhibition (`app.timegennie.app/explore`), which anyone can browse without an account, and search engines such as Google may index its page and its picture. When you change it to Link only or stop sharing, it leaves the Exhibition at once and we tell search engines that the page is no longer theirs to list, but how fast it leaves their results is in their hands.
 - **Link only:** the creation is not listed on the Exhibition, and we ask search engines not to index its page or its files. A creation made from a photo you uploaded starts on Link only, and in TimeGennie every creation is; so does every link made before 12 November 2026.
 - **What viewers see:** the creation, an "AI-generated" label, a title, the number of likes, and an invitation to make their own. If you chose a nickname and show it, they also see that nickname and your picture. They don't see the photo you uploaded, your real name, your email address or anything else about your account.
 - **Likes:** people signed in to TimeGennie can like a shared creation. Everyone sees the number; nobody sees who liked it.
@@ -321,6 +321,6 @@ We update this policy when TimeGennie or the law changes. The date at the top of
 
 ## 16. Contact
 
-For anything about your personal data, write to [privacy@timegennie.ai](mailto:privacy@timegennie.ai). For anything else, write to [hello@timegennie.ai](mailto:hello@timegennie.ai).
+For anything about your personal data, write to [privacy@timegennie.app](mailto:privacy@timegennie.app). For anything else, write to [hello@timegennie.app](mailto:hello@timegennie.app).
 
 By post: CoinAxe Ltd, Dragonara Business Centre, 5th Floor, Dragonara Road, St. Julian's STJ 3141, Malta.

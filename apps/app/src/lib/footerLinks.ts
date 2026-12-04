@@ -1,5 +1,5 @@
 // The footer's links (#T1490, Patryk 11.11: "porządna stopka (…) pomoże wypromować modele, które mamy, filtry, efekty",
-// after higgsfield.ai). One list for both footers: timegennie.ai (apps/web) and the app's public pages (apps/app). Each link
+// after higgsfield.ai). One list for both footers: timegennie.app (apps/web) and the app's public pages (apps/app). Each link
 // says where it lives, so each app keeps its own links short and makes the other's absolute.
 // apps/web/src/footerLinks.ts is an identical copy: edit this one, then copy it over (like effects.ts).
 
@@ -32,5 +32,5 @@ export const COMPANY_LINKS: FooterLink[] = [
   { label: "FAQ", to: "site", path: "/#faq" },
   { label: "Blog", note: "stories from the timeline", to: "site", path: "/blog" }, // SEO audit 30.11.2026, finding 1
   { label: "About", to: "site", path: "/about" },
-  { label: "Contact", to: "out", path: "mailto:hello@timegennie.ai" },
+  { label: "Contact", to: "out", path: "mailto:hello@timegennie.app" },
 ];

@@ -23,7 +23,7 @@ export interface GridAbout {
   path: string; // this page, e.g. /effects/tornado: an open example's address is path?example=<n>
 }
 
-// An effect's examples (Patryk 11.11: on timegennie.ai/effects/tornado a click should open "ta karta (…) z tym ekranem,
+// An effect's examples (Patryk 11.11: on timegennie.app/effects/tornado a click should open "ta karta (…) z tym ekranem,
 // który robiliśmy wczoraj": the effect on the left, the details and sharing on the right). Muted previews in a grid; a
 // click opens the example in the same view as in the app (ClipView): the clip big on its own colours, and beside it
 // TimeGennie, the effect, what went in, the words, one button to make one like it, sharing, and Previous / Next (← and →).

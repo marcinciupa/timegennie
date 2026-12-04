@@ -4,7 +4,7 @@ import { recountLikes, tidyExplore } from "./explore";
 import { sendPendingReceipts } from "./payments";
 import { prisma } from "./prisma";
 
-// Retention promised in the Privacy Policy (timegennie.ai/privacy). Runs once a day from the job poller.
+// Retention promised in the Privacy Policy (timegennie.app/privacy). Runs once a day from the job poller.
 // - sign-in links: purged 24 h after they expire
 // - connector (OAuth) codes and tokens: purged 30 days after they expire or are revoked
 // - reports: the IP code (only for the 5-an-hour limit and duplicate check) goes a day after the decision, or after

@@ -1,7 +1,7 @@
 "use client";
 // The theme switch: the default palette, or the second one (theme.css, [data-theme="dark"]; design-system/tokens).
 // The choice is kept in a first-party preference cookie that the visitor sets by pressing the switch, shared by
-// timegennie.ai and app.timegennie.ai (and by both local ports), so the landing and the app match.
+// timegennie.app and app.timegennie.app (and by both local ports), so the landing and the app match.
 import { useEffect, useState } from "react";
 import { Moon, Sparkle } from "@phosphor-icons/react/dist/ssr";
 
@@ -12,7 +12,7 @@ export const themeBootScript = `try{if(/(?:^|; )${THEME_COOKIE}=dark/.test(docum
 
 function save(dark: boolean) {
   const host = location.hostname;
-  const domain = host === "timegennie.ai" || host.endsWith(".timegennie.ai") ? "; domain=.timegennie.ai" : "";
+  const domain = host === "timegennie.app" || host.endsWith(".timegennie.app") ? "; domain=.timegennie.app" : "";
   document.cookie = `${THEME_COOKIE}=${dark ? "dark" : "default"}; path=/; max-age=31536000; samesite=lax${domain}`;
 }
 

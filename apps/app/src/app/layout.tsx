@@ -29,7 +29,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["500", "700"], variab
 export const metadata: Metadata = {
   title: "TimeGennie",
   description: "TimeGennie: sign in and make something of your own.",
-  // The app is not indexed: SEO lives on timegennie.ai. Two kinds of page say otherwise themselves (#T1553): Explore, and
+  // The app is not indexed: SEO lives on timegennie.app. Two kinds of page say otherwise themselves (#T1553): Explore, and
   // the page of a creation its owner shared as Public.
   robots: { index: false, follow: false },
   // a link to any panel page still shows the site's card in a chat or a feed; a page with its own sets it
