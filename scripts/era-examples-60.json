@@ -1,0 +1,8 @@
+{
+  "$comment": "Round 60 (04.12.2026): the desert planet page (/through-time/desert-planet-portrait, live 05.12 ahead of the desert film premiere, docs/seo-stop-pages-plan.md). Round 18 gave Ivy on the dune crest; here the other two places, one picture each. The Game VI pattern: the look, never the film's costumes, creatures or machines.",
+  "round": 60,
+  "items": [
+    { "era": "desert-nobility", "who": "man2", "preset": "desert-nobility-palace", "test": "Palace hall on Samuel (50): brutalist stone and a low sun, the robe plain, no costume that reads as the film's." },
+    { "era": "desert-nobility", "who": "man", "preset": "desert-nobility-cave", "test": "Rock cave on Leo (30): a shelter in the rock, light from the opening, the face kept his own." }
+  ]
+}

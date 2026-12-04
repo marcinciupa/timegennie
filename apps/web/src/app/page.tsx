@@ -7,7 +7,7 @@ import { promoOf } from "@/components/promos";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { abs } from "@/seo";
-import { STOP_POSTS } from "@/stopPages";
+import { livePosts } from "@/stopPages";
 import { DotSays } from "@/components/TimeDot";
 import { HeroTimeline } from "@/components/HeroTimeline";
 import { ClockCounterClockwise, ImageSquare, MagicWand } from "@phosphor-icons/react/dist/ssr";
@@ -365,7 +365,7 @@ export default async function Home() {
             </Link>
           </div>
           <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {STOP_POSTS.slice(0, 4).map((p) => (
+            {livePosts().slice(0, 4).map((p) => (
               <li key={p.slug}>
                 <Link href={`/through-time/${p.slug}`} className="group block h-full overflow-hidden rounded-lg bg-panel transition hover:bg-raised">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

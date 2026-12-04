@@ -3,12 +3,12 @@ import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/Chrome";
 import { Crumbs } from "@/components/Crumbs";
 import { abs, pageCard } from "@/seo";
-import { STOP_POSTS } from "@/stopPages";
+import { livePosts } from "@/stopPages";
 
 // The blog (family rule, Marcin 30.11.2026: the phone tab bar always has five items; when an app has fewer places, Blog
 // takes the second one and links here). TimeGennie's articles are its stop pages for now (app/through-time/*, listed in
 // stopPages.ts): each a look of one time, told with real examples on our sample people.
-const POSTS = STOP_POSTS.map((p) => ({ ...p, href: `/through-time/${p.slug}` }));
+const posts = () => livePosts().map((p) => ({ ...p, href: `/through-time/${p.slug}` }));
 
 // the blog's own card: every stop page's portrait on the timeline (brand/render-og.mts)
 const CARD = pageCard("blog", "Stories from the timeline: a portrait of each look, from 1938 to the far future");
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
+  const POSTS = posts();
   return (
     <>
       <SiteHeader />

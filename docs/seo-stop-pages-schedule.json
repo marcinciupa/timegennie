@@ -1,0 +1,1890 @@
+{
+ "comment": "Publishing plan for the stop pages (docs/seo-stop-pages-plan.md). One entry per page; a hub covers several stops. Dates are the day the page goes live.",
+ "pace": "2 a week, Tue and Thu",
+ "pages": [
+  {
+   "date": "2026-12-05",
+   "stops": [
+    "desert-nobility"
+   ],
+   "hub": false,
+   "slug": "desert-planet-portrait",
+   "phrase": "desert planet portrait",
+   "event": "premiere-desert-2026",
+   "hook": "moved up from 15.12 to be indexed before the premiere; the Game VI pattern",
+   "years": [
+    26000
+   ],
+   "kind": [
+    "book"
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "stops": [
+    "cabinet-card"
+   ],
+   "hub": false,
+   "slug": "victorian-portrait",
+   "phrase": "victorian portrait from a photo",
+   "event": "christmas-2026",
+   "hook": "the campaign \"Every Christmas since 1890\"",
+   "years": [
+    1890
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "stops": [
+    "frontier"
+   ],
+   "hub": false,
+   "slug": "wild-west-portrait",
+   "phrase": "wild west portrait",
+   "event": "game-awards-2026",
+   "hook": "a game-inspired stop on the awards day",
+   "years": [
+    1899
+   ],
+   "kind": [
+    "game"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "stops": [
+    "flashcube-square"
+   ],
+   "hub": false,
+   "slug": "1960s-christmas-photo",
+   "phrase": "1960s christmas photo",
+   "event": "christmas-2026",
+   "hook": "Christmas morning with a flashcube",
+   "years": [
+    1968
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "stops": [
+    "camcorder"
+   ],
+   "hub": false,
+   "slug": "90s-camcorder-look",
+   "phrase": "90s camcorder video look",
+   "event": "new-year-2027",
+   "hook": "New Year's Eve party tapes",
+   "years": [
+    1992
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "stops": [
+    "grey-exodus",
+    "gilded-augment",
+    "deco-machine-2026"
+   ],
+   "hub": true,
+   "slug": "what-2027-was-supposed-to-look-like",
+   "phrase": "the future in 2027",
+   "event": "new-year-2027",
+   "hook": "hub: the futures set in 2027 turn real",
+   "years": [
+    2027,
+    2027,
+    2026
+   ],
+   "kind": [
+    "film",
+    "game",
+    "film"
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "stops": [
+    "jazz-lawn"
+   ],
+   "hub": false,
+   "slug": "1920s-portrait",
+   "phrase": "1920s portrait",
+   "event": "awards-2027",
+   "hook": "roaring twenties, awards season begins",
+   "years": [
+    1922
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "stops": [
+    "mirror-plate"
+   ],
+   "hub": false,
+   "slug": "daguerreotype-portrait",
+   "phrase": "daguerreotype photo",
+   "event": null,
+   "hook": "7 Jan 1839: the first process announced",
+   "years": [
+    1845
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "stops": [
+    "ash-fjord"
+   ],
+   "hub": false,
+   "slug": "viking-portrait",
+   "phrase": "viking portrait",
+   "event": "winter-2026",
+   "hook": "winter, firelit north",
+   "years": [
+    914
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-01-14",
+   "stops": [
+    "iron-plate"
+   ],
+   "hub": false,
+   "slug": "tintype-portrait",
+   "phrase": "tintype photo",
+   "event": null,
+   "hook": "evergreen, high demand",
+   "years": [
+    1863
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-01-19",
+   "stops": [
+    "lantern-court"
+   ],
+   "hub": false,
+   "slug": "red-lantern-portrait",
+   "phrase": "red lantern portrait",
+   "event": "lunar-new-year-2027",
+   "hook": "red lanterns before the new year",
+   "years": [
+    1925
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-01-21",
+   "stops": [
+    "press-flash"
+   ],
+   "hub": false,
+   "slug": "1940s-noir-press-photo",
+   "phrase": "1940s noir photo",
+   "event": "awards-2027",
+   "hook": "noir in awards season",
+   "years": [
+    1945
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-01-26",
+   "stops": [
+    "hand-colored"
+   ],
+   "hub": false,
+   "slug": "hand-colored-vintage-photo",
+   "phrase": "hand colored old photo",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    1925
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-01-28",
+   "stops": [
+    "portrait-miniature"
+   ],
+   "hub": false,
+   "slug": "locket-portrait",
+   "phrase": "locket miniature portrait",
+   "event": "valentines-2027",
+   "hook": "the love token you wore",
+   "years": [
+    1720
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-02-02",
+   "stops": [
+    "silhouette"
+   ],
+   "hub": false,
+   "slug": "silhouette-portrait",
+   "phrase": "silhouette portrait",
+   "event": "valentines-2027",
+   "hook": "Georgian keepsakes",
+   "years": [
+    1780
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "stops": [
+    "booth-strip"
+   ],
+   "hub": false,
+   "slug": "1950s-photo-booth-strip",
+   "phrase": "vintage photo booth strip",
+   "event": "valentines-2027",
+   "hook": "couples in the booth",
+   "years": [
+    1955
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-02-09",
+   "stops": [
+    "woodblock-print"
+   ],
+   "hub": false,
+   "slug": "ukiyo-e-portrait",
+   "phrase": "ukiyo-e portrait",
+   "event": null,
+   "hook": "evergreen, high demand",
+   "years": [
+    1795
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-02-11",
+   "stops": [
+    "candy-regency"
+   ],
+   "hub": false,
+   "slug": "regency-portrait",
+   "phrase": "regency era portrait",
+   "event": "valentines-2027",
+   "hook": "ballroom romance season",
+   "years": [
+    1813
+   ],
+   "kind": [
+    "series"
+   ]
+  },
+  {
+   "date": "2027-02-16",
+   "stops": [
+    "dutch-portrait"
+   ],
+   "hub": false,
+   "slug": "dutch-golden-age-portrait",
+   "phrase": "dutch golden age portrait",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    1650
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-02-18",
+   "stops": [
+    "mall-glamour"
+   ],
+   "hub": false,
+   "slug": "90s-glamour-shot",
+   "phrase": "90s glamour shot",
+   "event": null,
+   "hook": "evergreen, high demand",
+   "years": [
+    1993
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-02-23",
+   "stops": [
+    "disposable"
+   ],
+   "hub": false,
+   "slug": "disposable-camera-photo",
+   "phrase": "disposable camera photo",
+   "event": null,
+   "hook": "evergreen, high demand",
+   "years": [
+    1996
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-02-25",
+   "stops": [
+    "color-dots"
+   ],
+   "hub": false,
+   "slug": "first-color-photo",
+   "phrase": "first color photograph",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    1912
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-03-02",
+   "stops": [
+    "persian-miniature"
+   ],
+   "hub": false,
+   "slug": "persian-miniature-portrait",
+   "phrase": "persian miniature portrait",
+   "event": "nowruz-2027",
+   "hook": "Persian New Year",
+   "years": [
+    1550
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-03-04",
+   "stops": [
+    "haveli"
+   ],
+   "hub": false,
+   "slug": "1900s-indian-portrait",
+   "phrase": "vintage indian portrait",
+   "event": "holi-2027",
+   "hook": "festive season",
+   "years": [
+    1905
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-03-09",
+   "stops": [
+    "painterly-print"
+   ],
+   "hub": false,
+   "slug": "soft-focus-vintage-portrait",
+   "phrase": "soft focus vintage portrait",
+   "event": "easter-2027",
+   "hook": "spring",
+   "years": [
+    1900
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-03-11",
+   "stops": [
+    "flash-date"
+   ],
+   "hub": false,
+   "slug": "80s-flash-photo",
+   "phrase": "80s flash photo with date stamp",
+   "event": "prom-2027",
+   "hook": "prom season lead",
+   "years": [
+    1989
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-03-16",
+   "stops": [
+    "pastel-portrait"
+   ],
+   "hub": false,
+   "slug": "18th-century-pastel-portrait",
+   "phrase": "pastel portrait",
+   "event": "easter-2027",
+   "hook": "spring pastels",
+   "years": [
+    1750
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-03-18",
+   "stops": [
+    "maiden-voyage"
+   ],
+   "hub": false,
+   "slug": "1912-ocean-liner-portrait",
+   "phrase": "1912 ocean liner portrait",
+   "event": null,
+   "hook": "15 Apr, 115 years since the 1912 voyage",
+   "years": [
+    1912
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-03-23",
+   "stops": [
+    "sticker-booth"
+   ],
+   "hub": false,
+   "slug": "sticker-photo-booth",
+   "phrase": "sticker photo booth",
+   "event": "prom-2027",
+   "hook": "friends' booth photos",
+   "years": [
+    1997
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-03-25",
+   "stops": [
+    "groovy-40000",
+    "retro-3000",
+    "trash-mountain-city"
+   ],
+   "hub": true,
+   "slug": "silliest-futures",
+   "phrase": "funny future portrait",
+   "event": "april-fools-2027",
+   "hook": "hub: the silliest futures fiction imagined",
+   "years": [
+    40000,
+    3000,
+    2505
+   ],
+   "kind": [
+    "film",
+    "series",
+    "film"
+   ]
+  },
+  {
+   "date": "2027-03-30",
+   "stops": [
+    "toy-camera"
+   ],
+   "hub": false,
+   "slug": "toy-camera-photo",
+   "phrase": "toy camera photo",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    1994
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-04-01",
+   "stops": [
+    "sfumato-oil"
+   ],
+   "hub": false,
+   "slug": "renaissance-portrait",
+   "phrase": "renaissance portrait of yourself",
+   "event": null,
+   "hook": "World Art Day, 15 Apr",
+   "years": [
+    1505
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-04-06",
+   "stops": [
+    "green-commons"
+   ],
+   "hub": false,
+   "slug": "solarpunk-portrait",
+   "phrase": "solarpunk portrait",
+   "event": null,
+   "hook": "Earth Day, 22 Apr",
+   "years": [
+    2050
+   ],
+   "kind": [
+    "book"
+   ]
+  },
+  {
+   "date": "2027-04-08",
+   "stops": [
+    "embroidery-frieze"
+   ],
+   "hub": false,
+   "slug": "medieval-tapestry-portrait",
+   "phrase": "medieval tapestry portrait",
+   "event": null,
+   "hook": "a famous embroidered frieze on loan abroad (2026-27)",
+   "years": [
+    1070
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-04-13",
+   "stops": [
+    "mall-glamour",
+    "disposable",
+    "flash-date",
+    "y2k-digicam",
+    "school-portrait"
+   ],
+   "hub": true,
+   "slug": "prom-photo-through-the-decades",
+   "phrase": "prom photo 80s 90s 2000s",
+   "event": "prom-2027",
+   "hook": "hub",
+   "years": [
+    1993,
+    1996,
+    1989,
+    2006,
+    1986
+   ],
+   "kind": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2027-04-15",
+   "stops": [
+    "seventies-print"
+   ],
+   "hub": false,
+   "slug": "1970s-family-photo",
+   "phrase": "1970s family photo",
+   "event": "mothers-day-2027",
+   "hook": "Mother's Day lead",
+   "years": [
+    1976
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-04-20",
+   "stops": [
+    "photo-postcard",
+    "box-snapshot",
+    "color-slide",
+    "seventies-print"
+   ],
+   "hub": true,
+   "slug": "your-mom-in-every-decade",
+   "phrase": "mom photo through the decades",
+   "event": "mothers-day-2027",
+   "hook": "hub",
+   "years": [
+    1912,
+    1935,
+    1958,
+    1976
+   ],
+   "kind": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2027-04-22",
+   "stops": [
+    "candle-tudor"
+   ],
+   "hub": false,
+   "slug": "tudor-portrait",
+   "phrase": "tudor portrait",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    1533
+   ],
+   "kind": [
+    "series"
+   ]
+  },
+  {
+   "date": "2027-04-27",
+   "stops": [
+    "cabinet-card",
+    "studio-glamour",
+    "peel-apart",
+    "seventies-print"
+   ],
+   "hub": true,
+   "slug": "wedding-portrait-through-time",
+   "phrase": "vintage wedding portrait",
+   "event": "wedding-2027",
+   "hook": "hub",
+   "years": [
+    1890,
+    1938,
+    1965,
+    1976
+   ],
+   "kind": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2027-04-29",
+   "stops": [
+    "stained-glass"
+   ],
+   "hub": false,
+   "slug": "stained-glass-portrait",
+   "phrase": "stained glass portrait",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    1250
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-05-04",
+   "stops": [
+    "neoclassical-oil"
+   ],
+   "hub": false,
+   "slug": "neoclassical-portrait",
+   "phrase": "neoclassical portrait",
+   "event": null,
+   "hook": "Museum Day, 18 May",
+   "years": [
+    1800
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-05-06",
+   "stops": [
+    "roman-fresco"
+   ],
+   "hub": false,
+   "slug": "roman-fresco-portrait",
+   "phrase": "roman portrait",
+   "event": null,
+   "hook": "Museum Day, 18 May",
+   "years": [
+    50
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-05-11",
+   "stops": [
+    "mummy-portrait"
+   ],
+   "hub": false,
+   "slug": "first-lifelike-portraits",
+   "phrase": "ancient encaustic portrait",
+   "event": null,
+   "hook": "Museum Day; \"the first lifelike portraits\" (RESEARCH section 7)",
+   "years": [
+    150
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-05-13",
+   "stops": [
+    "gold-mosaic"
+   ],
+   "hub": false,
+   "slug": "byzantine-mosaic-portrait",
+   "phrase": "mosaic portrait",
+   "event": null,
+   "hook": "Museum Day",
+   "years": [
+    550
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-05-18",
+   "stops": [
+    "manuscript"
+   ],
+   "hub": false,
+   "slug": "medieval-manuscript-portrait",
+   "phrase": "medieval portrait",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    1300
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-05-20",
+   "stops": [
+    "telescreen-1984"
+   ],
+   "hub": false,
+   "slug": "dystopian-1984-portrait",
+   "phrase": "1984 dystopia portrait",
+   "event": null,
+   "hook": "8 Jun, the 1949 novel's anniversary",
+   "years": [
+    1984
+   ],
+   "kind": [
+    "book"
+   ]
+  },
+  {
+   "date": "2027-05-25",
+   "stops": [
+    "neon-bay"
+   ],
+   "hub": false,
+   "slug": "80s-neon-portrait",
+   "phrase": "80s neon portrait",
+   "event": "summer-2027",
+   "hook": "summer lead",
+   "years": [
+    1986
+   ],
+   "kind": [
+    "game"
+   ]
+  },
+  {
+   "date": "2027-05-27",
+   "stops": [
+    "press-flash",
+    "box-snapshot",
+    "pocket-grain",
+    "camcorder"
+   ],
+   "hub": true,
+   "slug": "your-dad-in-every-decade",
+   "phrase": "dad photo through the decades",
+   "event": "fathers-day-2027",
+   "hook": "hub",
+   "years": [
+    1945,
+    1935,
+    1975,
+    1992
+   ],
+   "kind": [
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2027-06-01",
+   "stops": [
+    "pocket-grain"
+   ],
+   "hub": false,
+   "slug": "1970s-pocket-camera-photo",
+   "phrase": "70s pocket camera photo",
+   "event": "fathers-day-2027",
+   "hook": "Father's Day",
+   "years": [
+    1975
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-06-03",
+   "stops": [
+    "webcam-chat",
+    "flip-phone",
+    "mirror-selfie",
+    "front-camera",
+    "ultrawide",
+    "profile-angle"
+   ],
+   "hub": true,
+   "slug": "selfie-through-time",
+   "phrase": "history of the selfie",
+   "event": "selfie-day-2027",
+   "hook": "hub",
+   "years": [
+    2002,
+    2003,
+    2007,
+    2014,
+    2022,
+    2006
+   ],
+   "kind": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2027-06-08",
+   "stops": [
+    "color-slide"
+   ],
+   "hub": false,
+   "slug": "1950s-color-slide",
+   "phrase": "1950s color slide photo",
+   "event": "summer-2027",
+   "hook": "summer holiday slides",
+   "years": [
+    1958
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-06-10",
+   "stops": [
+    "salt-swashbuckle"
+   ],
+   "hub": false,
+   "slug": "pirate-portrait",
+   "phrase": "pirate portrait",
+   "event": "summer-2027",
+   "hook": "summer",
+   "years": [
+    1720
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-06-15",
+   "stops": [
+    "motorway-1960"
+   ],
+   "hub": false,
+   "slug": "1960s-retro-futurism",
+   "phrase": "retro futurism portrait",
+   "event": "summer-2027",
+   "hook": "road trips of tomorrow",
+   "years": [
+    1960
+   ],
+   "kind": [
+    "fair"
+   ]
+  },
+  {
+   "date": "2027-06-17",
+   "stops": [
+    "acid-rain-2019"
+   ],
+   "hub": false,
+   "slug": "neo-noir-megacity-portrait",
+   "phrase": "neo noir cyberpunk portrait",
+   "event": null,
+   "hook": "25 Jun, 45 years since the 1982 film",
+   "years": [
+    2019
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-06-22",
+   "stops": [
+    "black-figure",
+    "red-figure",
+    "aegean-sun"
+   ],
+   "hub": true,
+   "slug": "ancient-greek-portrait",
+   "phrase": "ancient greek portrait",
+   "event": "summer-2027",
+   "hook": "hub",
+   "years": [
+    -550,
+    -450,
+    -431
+   ],
+   "kind": [
+    null,
+    null,
+    "game"
+   ]
+  },
+  {
+   "date": "2027-06-24",
+   "stops": [
+    "scorched-highway"
+   ],
+   "hub": false,
+   "slug": "post-apocalyptic-portrait",
+   "phrase": "post apocalyptic portrait",
+   "event": "summer-2027",
+   "hook": "desert summer",
+   "years": [
+    2035
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-06-29",
+   "stops": [
+    "flashlight"
+   ],
+   "hub": false,
+   "slug": "80s-small-town-summer",
+   "phrase": "80s summer photo",
+   "event": "summer-2027",
+   "hook": "summer",
+   "years": [
+    1983
+   ],
+   "kind": [
+    "series"
+   ]
+  },
+  {
+   "date": "2027-07-01",
+   "stops": [
+    "rocket-1970",
+    "moonbase-1999",
+    "white-orbit-2001"
+   ],
+   "hub": true,
+   "slug": "space-age-portrait",
+   "phrase": "space age portrait",
+   "event": null,
+   "hook": "hub; Moon landing, 20 Jul",
+   "years": [
+    1970,
+    1999,
+    2001
+   ],
+   "kind": [
+    "film",
+    "series",
+    "film"
+   ]
+  },
+  {
+   "date": "2027-07-06",
+   "stops": [
+    "baroque-oil"
+   ],
+   "hub": false,
+   "slug": "chiaroscuro-portrait",
+   "phrase": "chiaroscuro portrait",
+   "event": null,
+   "hook": "15 Jul, a Dutch master's birthday",
+   "years": [
+    1620
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-07-08",
+   "stops": [
+    "red-mars-colony"
+   ],
+   "hub": false,
+   "slug": "mars-colonist-portrait",
+   "phrase": "mars colony portrait",
+   "event": null,
+   "hook": "space month",
+   "years": [
+    2084
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-07-13",
+   "stops": [
+    "last-light",
+    "last-glow",
+    "red-sun-shore",
+    "first-light-again"
+   ],
+   "hub": true,
+   "slug": "end-of-the-sun",
+   "phrase": "what the end of the sun looks like",
+   "event": "eclipse-2027",
+   "hook": "hub",
+   "years": [
+    9007199254740991,
+    9007199254740991,
+    9007199254740991,
+    9007199254740991
+   ],
+   "kind": [
+    "series",
+    "science",
+    "book",
+    "science"
+   ]
+  },
+  {
+   "date": "2027-07-15",
+   "stops": [
+    "green-gold-cafe"
+   ],
+   "hub": false,
+   "slug": "montmartre-portrait",
+   "phrase": "paris portrait",
+   "event": "summer-2027",
+   "hook": "summer travel",
+   "years": [
+    1997
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-07-20",
+   "stops": [
+    "glow-jungle"
+   ],
+   "hub": false,
+   "slug": "glowing-jungle-portrait",
+   "phrase": "bioluminescent portrait",
+   "event": "summer-2027",
+   "hook": "summer nights",
+   "years": [
+    2154
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-07-22",
+   "stops": [
+    "square-filter"
+   ],
+   "hub": false,
+   "slug": "2010s-square-filter-photo",
+   "phrase": "2011 filter photo",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    2011
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-07-27",
+   "stops": [
+    "first-light-plate"
+   ],
+   "hub": false,
+   "slug": "first-photograph",
+   "phrase": "the first photograph",
+   "event": "photo-day-2027",
+   "hook": "200 years since it was made",
+   "years": [
+    1827
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-07-29",
+   "stops": [
+    "salt-print"
+   ],
+   "hub": false,
+   "slug": "1840s-salt-print",
+   "phrase": "salt print portrait",
+   "event": "photo-day-2027",
+   "hook": "the photograph's first decade",
+   "years": [
+    1844
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-08-03",
+   "stops": [
+    "glass-positive"
+   ],
+   "hub": false,
+   "slug": "ambrotype-portrait",
+   "phrase": "ambrotype photo",
+   "event": "photo-day-2027",
+   "hook": "portraits on glass",
+   "years": [
+    1858
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-08-05",
+   "stops": [
+    "stereo-card"
+   ],
+   "hub": false,
+   "slug": "stereoview-portrait",
+   "phrase": "stereoview photo",
+   "event": "photo-day-2027",
+   "hook": "photos in 3D, 1870s",
+   "years": [
+    1875
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-08-10",
+   "stops": [
+    "round-snapshot"
+   ],
+   "hub": false,
+   "slug": "1880s-first-snapshot",
+   "phrase": "first snapshot camera photo",
+   "event": "photo-day-2027",
+   "hook": "the first snapshot",
+   "years": [
+    1889
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-08-12",
+   "stops": [
+    "first-light-plate",
+    "mirror-plate",
+    "cabinet-card",
+    "color-dots",
+    "instant-square",
+    "now"
+   ],
+   "hub": true,
+   "slug": "200-years-of-the-photograph",
+   "phrase": "history of photography",
+   "event": "photo-day-2027",
+   "hook": "hub; 200 years since the first photograph",
+   "years": [
+    1827,
+    1845,
+    1890,
+    1912,
+    1978,
+    2026
+   ],
+   "kind": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2027-08-17",
+   "stops": [
+    "pastel-blog"
+   ],
+   "hub": false,
+   "slug": "2014-pastel-photo-edit",
+   "phrase": "2014 photo edit",
+   "event": "back-to-school-2027",
+   "hook": "nostalgia for school years",
+   "years": [
+    2014
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-08-19",
+   "stops": [
+    "first-digicam"
+   ],
+   "hub": false,
+   "slug": "first-digital-camera-photo",
+   "phrase": "first digital camera photo",
+   "event": "photo-day-2027",
+   "hook": "on the day",
+   "years": [
+    1996
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-08-24",
+   "stops": [
+    "frost-joseon"
+   ],
+   "hub": false,
+   "slug": "joseon-portrait",
+   "phrase": "joseon portrait",
+   "event": "chuseok-2027",
+   "hook": "harvest festival",
+   "years": [
+    1601
+   ],
+   "kind": [
+    "series"
+   ]
+  },
+  {
+   "date": "2027-08-26",
+   "stops": [
+    "madison-smoke"
+   ],
+   "hub": false,
+   "slug": "1960s-office-style-portrait",
+   "phrase": "1960s office style portrait",
+   "event": "fashion-week-2027",
+   "hook": "fashion month",
+   "years": [
+    1960
+   ],
+   "kind": [
+    "series"
+   ]
+  },
+  {
+   "date": "2027-08-31",
+   "stops": [
+    "belle-2000",
+    "gilded-utopia-2000",
+    "red-star-2000",
+    "capsule-expo-2000"
+   ],
+   "hub": true,
+   "slug": "how-1900-imagined-2000",
+   "phrase": "how people imagined the year 2000",
+   "event": null,
+   "hook": "hub, evergreen",
+   "years": [
+    2000,
+    2000,
+    2000,
+    2000
+   ],
+   "kind": [
+    "ad",
+    "book",
+    "magazine",
+    "fair"
+   ]
+  },
+  {
+   "date": "2027-09-02",
+   "stops": [
+    "gel-light-frontier"
+   ],
+   "hub": false,
+   "slug": "1960s-tv-space-crew",
+   "phrase": "60s sci-fi portrait",
+   "event": null,
+   "hook": "8 Sep, the 1966 series' day",
+   "years": [
+    2265
+   ],
+   "kind": [
+    "series"
+   ]
+  },
+  {
+   "date": "2027-09-07",
+   "stops": [
+    "cave-ochre"
+   ],
+   "hub": false,
+   "slug": "cave-painting-portrait",
+   "phrase": "cave painting portrait",
+   "event": null,
+   "hook": "12 Sep 1940, a painted cave found",
+   "years": [
+    -36000
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-09-09",
+   "stops": [
+    "push-button-sky"
+   ],
+   "hub": false,
+   "slug": "1960s-cartoon-future",
+   "phrase": "60s cartoon future",
+   "event": null,
+   "hook": "23 Sep, 65 years since the 1962 series",
+   "years": [
+    2062
+   ],
+   "kind": [
+    "series"
+   ]
+  },
+  {
+   "date": "2027-09-14",
+   "stops": [
+    "gene-perfect-modern"
+   ],
+   "hub": false,
+   "slug": "retro-modern-future-portrait",
+   "phrase": "retro modern future fashion",
+   "event": "fashion-week-2027",
+   "hook": "fashion month",
+   "years": [
+    2045
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-09-16",
+   "stops": [
+    "engraving"
+   ],
+   "hub": false,
+   "slug": "woodcut-portrait",
+   "phrase": "woodcut portrait",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    1510
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-09-21",
+   "stops": [
+    "northern-oil"
+   ],
+   "hub": false,
+   "slug": "flemish-portrait",
+   "phrase": "flemish portrait",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    1435
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-09-23",
+   "stops": [
+    "used-future"
+   ],
+   "hub": false,
+   "slug": "70s-space-freighter-crew",
+   "phrase": "70s sci-fi horror portrait",
+   "event": "halloween-2027",
+   "hook": "Halloween lead",
+   "years": [
+    2122
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-09-28",
+   "stops": [
+    "crimson-gothic"
+   ],
+   "hub": false,
+   "slug": "gothic-vampire-portrait",
+   "phrase": "gothic vampire portrait",
+   "event": "halloween-2027",
+   "hook": "Halloween",
+   "years": [
+    1897
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-09-30",
+   "stops": [
+    "plague-mono"
+   ],
+   "hub": false,
+   "slug": "medieval-black-and-white",
+   "phrase": "dark medieval portrait",
+   "event": "halloween-2027",
+   "hook": "Halloween",
+   "years": [
+    1349
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-10-05",
+   "stops": [
+    "mars-drifter"
+   ],
+   "hub": false,
+   "slug": "space-bounty-hunter-portrait",
+   "phrase": "space bounty hunter portrait",
+   "event": null,
+   "hook": "World Space Week, 4-10 Oct",
+   "years": [
+    2071
+   ],
+   "kind": [
+    "anime"
+   ]
+  },
+  {
+   "date": "2027-10-07",
+   "stops": [
+    "chola-lamps"
+   ],
+   "hub": false,
+   "slug": "lamp-lit-south-indian-portrait",
+   "phrase": "south indian portrait",
+   "event": "diwali-2027",
+   "hook": "festival of lights",
+   "years": [
+    969
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-10-12",
+   "stops": [
+    "hover-2015"
+   ],
+   "hub": false,
+   "slug": "the-2015-we-were-promised",
+   "phrase": "2015 future portrait",
+   "event": null,
+   "hook": "21 Oct, the film's day",
+   "years": [
+    2015
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-10-14",
+   "stops": [
+    "atomic-vault"
+   ],
+   "hub": false,
+   "slug": "1950s-atomic-retro-future",
+   "phrase": "atomic age portrait",
+   "event": null,
+   "hook": "23 Oct, the game's day",
+   "years": [
+    2077
+   ],
+   "kind": [
+    "game"
+   ]
+  },
+  {
+   "date": "2027-10-19",
+   "stops": [
+    "drowned-deco"
+   ],
+   "hub": false,
+   "slug": "art-deco-underwater-city",
+   "phrase": "art deco portrait",
+   "event": "halloween-2027",
+   "hook": "Halloween",
+   "years": [
+    1960
+   ],
+   "kind": [
+    "game"
+   ]
+  },
+  {
+   "date": "2027-10-21",
+   "stops": [
+    "egyptian-wall"
+   ],
+   "hub": false,
+   "slug": "ancient-egyptian-portrait",
+   "phrase": "ancient egyptian portrait",
+   "event": null,
+   "hook": "4 Nov 1922, a famous tomb found (105 years)",
+   "years": [
+    -1350
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-10-26",
+   "stops": [
+    "star-officer"
+   ],
+   "hub": false,
+   "slug": "space-officer-portrait",
+   "phrase": "space officer portrait",
+   "event": null,
+   "hook": "7 Nov, the game's fan day",
+   "years": [
+    2183
+   ],
+   "kind": [
+    "game"
+   ]
+  },
+  {
+   "date": "2027-10-28",
+   "stops": [
+    "skyways-1980"
+   ],
+   "hub": false,
+   "slug": "art-deco-flying-car-city",
+   "phrase": "flying car city portrait",
+   "event": "car-show-2027",
+   "hook": "car show season",
+   "years": [
+    1980
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-11-02",
+   "stops": [
+    "box-snapshot"
+   ],
+   "hub": false,
+   "slug": "1930s-box-camera-snapshot",
+   "phrase": "1930s family snapshot",
+   "event": "thanksgiving-2027",
+   "hook": "family albums",
+   "years": [
+    1935
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-11-04",
+   "stops": [
+    "visiting-card"
+   ],
+   "hub": false,
+   "slug": "carte-de-visite-portrait",
+   "phrase": "carte de visite",
+   "event": "christmas-2027",
+   "hook": "Victorian Christmas lead",
+   "years": [
+    1865
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-11-09",
+   "stops": [
+    "film-presets"
+   ],
+   "hub": false,
+   "slug": "film-preset-look",
+   "phrase": "film look photo",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    2018
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-11-11",
+   "stops": [
+    "cabinet-card",
+    "flashcube-square",
+    "instant-square",
+    "disposable",
+    "front-camera"
+   ],
+   "hub": true,
+   "slug": "christmas-through-time",
+   "phrase": "christmas photo through the decades",
+   "event": "christmas-2027",
+   "hook": "hub",
+   "years": [
+    1890,
+    1968,
+    1978,
+    1996,
+    2014
+   ],
+   "kind": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "date": "2027-11-16",
+   "stops": [
+    "peel-apart"
+   ],
+   "hub": false,
+   "slug": "1960s-peel-apart-instant",
+   "phrase": "60s instant photo",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    1965
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-11-18",
+   "stops": [
+    "hdr-craze"
+   ],
+   "hub": false,
+   "slug": "2012-hdr-photo",
+   "phrase": "hdr photo look",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    2012
+   ],
+   "kind": [
+    null
+   ]
+  },
+  {
+   "date": "2027-11-23",
+   "stops": [
+    "pink-hotel"
+   ],
+   "hub": false,
+   "slug": "1930s-grand-hotel-portrait",
+   "phrase": "1930s hotel portrait",
+   "event": "winter-2027",
+   "hook": "a grand hotel in the snow",
+   "years": [
+    1932
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-11-25",
+   "stops": [
+    "frost-train"
+   ],
+   "hub": false,
+   "slug": "eternal-winter-portrait",
+   "phrase": "winter future portrait",
+   "event": "winter-2027",
+   "hook": "winter",
+   "years": [
+    2031
+   ],
+   "kind": [
+    "film"
+   ]
+  },
+  {
+   "date": "2027-11-30",
+   "stops": [
+    "silk-scroll"
+   ],
+   "hub": false,
+   "slug": "chinese-silk-painting-portrait",
+   "phrase": "chinese painting portrait",
+   "event": null,
+   "hook": "evergreen",
+   "years": [
+    1400
+   ],
+   "kind": [
+    null
+   ]
+  }
+ ],
+ "refresh": [
+  {
+   "date": "2027-02-08",
+   "stop": "studio-glamour",
+   "event": "awards-2027",
+   "hook": "Old Hollywood before the awards night"
+  },
+  {
+   "date": "2027-04-12",
+   "stop": "y2k-digicam",
+   "event": "prom-2027",
+   "hook": "prom and party season"
+  },
+  {
+   "date": "2027-05-03",
+   "stop": "now",
+   "event": "mothers-day-2027",
+   "hook": "see your mom younger, older"
+  },
+  {
+   "date": "2027-08-09",
+   "stop": "school-portrait",
+   "event": "back-to-school-2027",
+   "hook": "picture day"
+  },
+  {
+   "date": "2027-10-04",
+   "stop": "street-chrome",
+   "event": "halloween-2027",
+   "hook": "costume season"
+  },
+  {
+   "date": "2027-11-29",
+   "stop": "instant-square",
+   "event": "christmas-2027",
+   "hook": "Christmas morning"
+  },
+  {
+   "date": "2027-12-02",
+   "stop": "mind-of-stars",
+   "event": null,
+   "hook": "year's end, the far future"
+  }
+ ]
+}

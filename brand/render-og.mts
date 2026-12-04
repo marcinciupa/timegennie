@@ -227,23 +227,25 @@ const WALL = [
 ].map((f) => `app:examples/eras/${f}.webp`);
 
 const all = stops();
-const jobs: { name: string; out: string; html: string }[] = [];
-const site = timelineHtml("Your face,<br><em>in any time</em>", IVY);
+// each card's page is laid out only when it is rendered, so one card never needs every other card's pictures (04.12.2026:
+// the site card's strip went stale when the landing's examples changed, and it stopped every --only run)
+const jobs: { name: string; out: string; html: () => string }[] = [];
+const site = () => timelineHtml("Your face,<br><em>in any time</em>", IVY);
 jobs.push({ name: "site", out: join(web, "og.jpg"), html: site });
 jobs.push({ name: "app", out: join(app, "og.jpg"), html: site });
 jobs.push({
   name: "blog",
   out: join(web, "og/blog.jpg"),
-  html: timelineHtml("Stories from<br><em>the timeline</em>", all.map((s) => ({
+  html: () => timelineHtml("Stories from<br><em>the timeline</em>", all.map((s) => ({
     f: `examples/stops/${s.stop}/${s.look}.webp`,
     year: s.year.includes("years") ? "Far future" : s.year,
     now: s.stop === "now",
   }))),
 });
-for (const [name, [title, line]] of Object.entries(PLAIN)) jobs.push({ name, out: join(web, `og/${name}.jpg`), html: plainHtml(title, line) });
-jobs.push({ name: "login", out: join(app, "og/login.jpg"), html: plainHtml("Sign in to <em>TimeGennie</em>", "Free Moments every day. Try it on our sample people first.") });
-jobs.push({ name: "explore", out: join(app, "og/explore.jpg"), html: wallHtml("The <em>Exhibition</em>", "Faces through time, developed with TimeGennie.", WALL) });
-for (const s of all) jobs.push({ name: s.slug, out: join(web, `examples/stops/${s.stop}/${s.card}.jpg`), html: stopHtml(s) });
+for (const [name, [title, line]] of Object.entries(PLAIN)) jobs.push({ name, out: join(web, `og/${name}.jpg`), html: () => plainHtml(title, line) });
+jobs.push({ name: "login", out: join(app, "og/login.jpg"), html: () => plainHtml("Sign in to <em>TimeGennie</em>", "Free Moments every day. Try it on our sample people first.") });
+jobs.push({ name: "explore", out: join(app, "og/explore.jpg"), html: () => wallHtml("The <em>Exhibition</em>", "Faces through time, developed with TimeGennie.", WALL) });
+for (const s of all) jobs.push({ name: s.slug, out: join(web, `examples/stops/${s.stop}/${s.card}.jpg`), html: () => stopHtml(s) });
 
 const browser = await chromium.launch();
 const tab = await browser.newPage({ viewport: { width: W, height: H } });
@@ -251,7 +253,7 @@ for (const { name, out, html } of jobs) {
   if (only && only !== name) continue;
   const path = outDir ? join(outDir, `${name}.jpg`) : out;
   mkdirSync(dirname(path), { recursive: true });
-  await tab.setContent(html, { waitUntil: "networkidle" });
+  await tab.setContent(html(), { waitUntil: "networkidle" });
   await tab.evaluate(() => document.fonts.ready);
   await tab.screenshot({ path, type: "jpeg", quality: 84 });
   console.log(path);

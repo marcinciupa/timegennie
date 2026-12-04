@@ -1,0 +1,8 @@
+{
+  "$comment": "Round 59 (04.12.2026): the Victorian portrait page (/through-time/victorian-portrait, docs/seo-stop-pages-plan.md) needs three looks on three people. Round 12 gave Mira in the garden; here the other two presets, one picture each.",
+  "round": 59,
+  "items": [
+    { "era": "cabinet-card", "who": "man2", "preset": "cabinet-gilt", "test": "Black and gilt, bust framing on Samuel (50): does the gilt mount read without any text on it?" },
+    { "era": "cabinet-card", "who": "man", "preset": "cabinet-library", "test": "Library portrait on Leo (30): books and a maroon mount, a serious 1890s face kept his own." }
+  ]
+}

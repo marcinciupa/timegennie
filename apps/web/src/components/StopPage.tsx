@@ -3,7 +3,8 @@ import { APP, SiteFooter, SiteHeader } from "@/components/Chrome";
 import { Crumbs } from "@/components/Crumbs";
 import { publicPricing } from "@/pricing";
 import { abs } from "@/seo";
-import { stopPageOf } from "@/stopPages";
+import { notFound } from "next/navigation";
+import { isLive, stopPageOf, stopPostBySlug } from "@/stopPages";
 import { toneCss } from "@/timeTone";
 
 // A stop's own search page (Marcin, 30.11.2026; the first was the 1930s glamour portrait). The template:
@@ -69,6 +70,9 @@ export function stopMetadata(c: StopConfig): Metadata {
 }
 
 export async function StopPage({ c }: { c: StopConfig }) {
+  // a page written ahead of its day is not out yet (stopPages.ts `publish`)
+  const post = stopPostBySlug(c.slug);
+  if (!post || !isLive(post)) notFound();
   const pricing = await publicPricing();
   const FAQ = c.faq.items(pricing.items.edit);
   const HERO = c.looks[c.hero.look];

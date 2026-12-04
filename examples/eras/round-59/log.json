@@ -1,0 +1,15 @@
+[
+  {
+    "era": "cabinet-card",
+    "who": "man2",
+    "preset": "cabinet-gilt",
+    "test": "Black and gilt, bust framing on Samuel (50): does the gilt mount read without any text on it?",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. An 1890s cabinet card studio portrait: warm sepia-brown monochrome, a soft vignette fading to cream around the head and shoulders, a hand-painted backdrop, even north-skylight lighting, composed serious expression, fine detail. A hand-painted garden backdrop and a wicker chair. Dressed and styled for the time: painted backdrops, wicker or rustic props, a fur rug; high collars; serious faces even with faster plates. Naturally aged as a surviving original, gentle wear typical of the medium. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 362675605,
+    "cost": 0.0505218,
+    "seconds": 27,
+    "file": "examples/eras/round-59/cabinet-card-man2.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-12-04T09:56:24.772Z"
+  }
+]

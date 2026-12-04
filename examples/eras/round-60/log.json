@@ -1,0 +1,15 @@
+[
+  {
+    "era": "desert-nobility",
+    "who": "man",
+    "preset": "desert-nobility-cave",
+    "test": "Rock cave on Leo (30): a shelter in the rock, light from the opening, the face kept his own.",
+    "prompt": "Keep the same person: the same face, identity, facial features, face shape and skin tone, clearly recognizable. The person is alone in the picture, the only person in it. Keep the framing close to the original photo, head and shoulders, unless the medium itself needs a full figure. Portrait of a noble of a feudal star empire on a vast desert planet tens of thousands of years from now, head and shoulders: a hooded flowing sand-colored robe of fine heavy linen over a high-collared tunic of deep indigo cloth with a thin gold edge, the face open to the light, sun-narrowed eyes, brutal low sun, wind-blown sand, endless ochre dunes, a brutalist stone palace in the distance, muted desaturated sand palette, epic restrained grandeur. The background is a rock cave shelter instead of the one described above. Dressed and styled for the time: hooded desert robes over dark bodysuits, sun-narrowed eyes. The image fills the frame, seen flat and straight on. Keep the person's expression. No text, no readable words anywhere (not on clothes, signs or walls), no letters, no logos, no watermark, no signature.",
+    "seed": 1582386889,
+    "cost": 0.05052106,
+    "seconds": 28,
+    "file": "examples/eras/round-60/desert-nobility-man.jpg",
+    "model": "nano-banana-2.1",
+    "at": "2026-12-04T10:04:12.494Z"
+  }
+]
