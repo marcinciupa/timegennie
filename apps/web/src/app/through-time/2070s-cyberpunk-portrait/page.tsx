@@ -10,7 +10,7 @@ const C: StopConfig = {
   slug: "2070s-cyberpunk-portrait",
   crumb: "2077 cyber chrome",
   title: "Cyberpunk Portrait of You, from a Selfie",
-  description: "Turn one selfie into a cyberpunk portrait: chrome set into your face and a corner of the neon megacity, from a street of skull murals to a desert raider's road. Still you. One free a day.",
+  description: "Turn one selfie into a cyberpunk portrait: chrome set into your face and a corner of the neon megacity. Still you. One free a day.",
   card: { f: "2070s-cyberpunk-portrait-card", alt: "A selfie turned into a cyberpunk portrait" },
   eyebrow: "Forward to 2077",
   h1: "You, in a cyberpunk portrait",

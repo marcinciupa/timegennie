@@ -3,6 +3,10 @@ import { LEGAL_DOCS } from "@/legal/company";
 import { abs } from "@/seo";
 import { livePosts } from "@/stopPages";
 
+// The stop pages go live on their publish day without a deploy (stopPages.ts), so the sitemap is made again every hour like
+// the pages: without this it was fixed at build time and a page that came out stayed out of it (5.12: desert-planet-portrait).
+export const revalidate = 3600;
+
 export default function sitemap(): MetadataRoute.Sitemap {
   // the day the pages last changed, not the request's (SEO audit 30.11.2026): move it when the home, About or the blog change
   const now = new Date("2026-11-30T00:00:00Z");

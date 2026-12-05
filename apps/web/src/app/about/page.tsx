@@ -12,7 +12,7 @@ const CARD = pageCard("about", "About TimeGennie, the photo time machine");
 
 export const metadata: Metadata = {
   title: "About TimeGennie: the AI Time Machine for Your Photo",
-  description: "TimeGennie is an AI time machine for your photo: your own face as a picture of any time, from a cave wall to the far future. Run by CoinAxe Ltd in Malta, built on deAPI.",
+  description: "TimeGennie is an AI time machine for your photo: your own face as a picture of any time, from a cave wall to the far future. Run by CoinAxe Ltd in Malta.",
   alternates: { canonical: "/about" },
   openGraph: { title: "About TimeGennie", url: "/about", images: [CARD] },
   twitter: { card: "summary_large_image", images: [CARD.url] },
