@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site),
   // the app's own title and description: the search phrase first (applamp rule)
   title: "TimeGennie: an AI time machine for your photo",
-  description: "See your own face as a cave painting, a daguerreotype, a 1990s snapshot or a picture from a future that never came. Older or younger, in any time. Free Moments every day.",
+  description: "See your own face as a cave painting, a daguerreotype, a 1990s snapshot or a picture from a future that never came. Older or younger. Free Moments every day.",
   // no canonical here: a page without its own (a 404) would point at the home page (SEO audit 30.11.2026)
   openGraph: {
     title: "TimeGennie: your photo through time",

@@ -15,7 +15,7 @@ const CARD = pageCard("blog", "Stories from the timeline: a portrait of each loo
 
 export const metadata: Metadata = {
   title: "Blog: Your Photo Through Time | TimeGennie",
-  description: "Looks from every time, shown on real examples: 1930s glamour, 1970s instant photos, 1980s yearbook photos, the Y2K digicam, cyberpunk, galaxy portraits, and yourself older or younger.",
+  description: "Real examples from every time: 1930s glamour, 1970s instant photos, 1980s yearbook photos, the Y2K digicam, cyberpunk, galaxy portraits, you older or younger.",
   alternates: { canonical: "/blog" },
   openGraph: { title: "Stories from the timeline | TimeGennie", url: "/blog", type: "website", images: [CARD] },
   twitter: { card: "summary_large_image", images: [CARD.url] },
